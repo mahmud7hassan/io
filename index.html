@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>বিসিএস ডেইলি কারেন্ট অ্যাফেয়ার্স ও কুইজ পোর্টাল (সমন্বিত) | ৮ ডিসেম্বর ২০২৬</title>
+    <title>বিসিএস ডেইলি কারেন্ট অ্যাফেয়ার্স ও কুইজ পোর্টাল (সমন্বিত) | ৮ ডিসেম্বর ২০২৬</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,44 +40,50 @@
     <!-- Header -->
     <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div class="flex items-center space-x-3">
                     <div class="bg-amber-500 text-navy-950 p-2 rounded-lg font-bold text-xl shadow">
                         <i class="fa-solid fa-newspaper"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">বিসিএস সমন্বিত পত্রিকা ও মূল্যায়ন পোর্টাল</h1>
-                        <p class="text-xs text-slate-300">বণিক বার্তা + প্রথম আলো • ১০০ MCQ ও ৪০ লিখিত প্রশ্নোত্তর</p>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">বিসিএস পত্রিকা পাঠ ও মূল্যায়ন</h1>
+                        <p class="text-xs text-slate-300">প্রিলিমিনারি ও লিখিত প্রস্তুতির ডিজিটাল আর্কাইভ</p>
                     </div>
                 </div>
 
-                <!-- Date & Newspaper Switcher -->
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-navy-800 p-2 rounded-xl border border-slate-700">
-                    <div class="flex items-center bg-navy-950 px-3 py-1.5 rounded-lg border border-slate-600">
+                    <!-- Date -->
+                    <div class="relative flex items-center bg-navy-950 pl-3 pr-8 py-1.5 rounded-lg border border-slate-600">
                         <i class="fa-regular fa-calendar-days text-amber-400 mr-2"></i>
                         <div>
-                            <span class="text-[10px] uppercase text-slate-400 block leading-none">তারিখ</span>
-                            <input type="date" id="date-picker" value="2026-12-08" onchange="handleDateChange(this.value)" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none">
-                        </div>
-                    </div>
-
-                    <div class="flex items-center bg-navy-950 px-3 py-1.5 rounded-lg border border-emerald-500/60">
-                        <i class="fa-solid fa-book-open text-emerald-400 mr-2"></i>
-                        <div>
-                            <span class="text-[10px] uppercase text-emerald-300 block leading-none">পত্রিকা পরিবর্তন করুন</span>
-                            <select id="newspaper-select" onchange="switchNewspaper(this.value)" class="bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer pr-2">
-                                <option value="bonik_barta" class="bg-navy-900 text-white" selected>দৈনিক বণিক বার্তা (৫০ MCQ + ২০ লিখিত)</option>
-                                <option value="prothom_alo" class="bg-navy-900 text-white">দৈনিক প্রথম আলো (৫০ MCQ + ২০ লিখিত)</option>
+                            <span class="text-[10px] text-slate-400 block leading-none">তারিখ নির্বাচন</span>
+                            <select id="date-picker" onchange="handleDateChange(this.value)" class="appearance-none bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer pr-4">
+                                <option value="2026-12-08" class="bg-navy-900 text-white" selected>৮ ডিসেম্বর ২০২৬</option>
                             </select>
                         </div>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 absolute right-3 pointer-events-none"></i>
                     </div>
 
-                    <div class="hidden lg:flex items-center space-x-2 ml-1">
-                        <a href="#overview-section" class="px-3 py-1.5 text-xs font-medium bg-slate-700 hover:bg-slate-600 rounded-lg transition">সারসংক্ষেপ</a>
-                        <a href="#mcq-section" class="px-3 py-1.5 text-xs font-medium bg-amber-500 text-navy-950 hover:bg-amber-400 font-bold rounded-lg transition">৫০ MCQ</a>
-                        <a href="#written-section" class="px-3 py-1.5 text-xs font-medium bg-slate-700 hover:bg-slate-600 rounded-lg transition">২০ লিখিত</a>
-                        <a href="#pdf-section" class="px-3 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 rounded-lg transition">PDF ভল্ট</a>
+                    <!-- Newspaper -->
+                    <div class="relative flex items-center bg-navy-950 pl-3 pr-8 py-1.5 rounded-lg border border-emerald-500/60">
+                        <i class="fa-solid fa-book-open text-emerald-400 mr-2"></i>
+                        <div>
+                            <span class="text-[10px] text-emerald-300 block leading-none">নির্বাচিত পত্রিকা</span>
+                            <select id="newspaper-select" onchange="handlePaperChange(this.value)" class="appearance-none bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer pr-4">
+                                <option value="bonik_barta" class="bg-navy-900 text-white" selected>বণিক বার্তা (Bonik Barta)</option>
+                                <option value="prothom_alo" class="bg-navy-900 text-white">প্রথম আলো (Prothom Alo)</option>
+                                <option value="daily_star" class="bg-navy-900 text-white">দ্য ডেইলি স্টার (আর্কাইভ নমুনা)</option>
+                            </select>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 absolute right-3 pointer-events-none"></i>
                     </div>
+
+                    <nav class="flex flex-wrap items-center gap-2">
+                        <a href="#overview-section" class="px-3 py-1.5 text-xs font-medium bg-slate-700 hover:bg-slate-600 rounded-lg transition">সংবাদ সারসংক্ষেপ</a>
+                        <a href="#mcq-section" class="px-3 py-1.5 text-xs font-bold bg-amber-500 text-navy-950 hover:bg-amber-400 rounded-lg transition">৫০ MCQ পরীক্ষা</a>
+                        <a href="#written-section" class="px-3 py-1.5 text-xs font-medium bg-slate-700 hover:bg-slate-600 rounded-lg transition">২০ লিখিত প্রশ্ন</a>
+                        <a href="#pdf-section" class="px-3 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 rounded-lg transition">PDF সমাধান</a>
+                    </nav>
                 </div>
             </div>
         </div>
@@ -91,17 +97,17 @@
                 <div class="space-y-2 max-w-3xl">
                     <div class="inline-flex items-center space-x-2 bg-white/10 px-3 py-1 rounded-full text-xs font-medium text-amber-300 border border-white/10">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span id="banner-paper-badge">সক্রিয় পত্রিকা: দৈনিক বণিক বার্তা | ৮ ডিসেম্বর ২০২৬</span>
+                        <span id="banner-paper-badge">আজকের পাঠ: দৈনিক বণিক বার্তা | ৮ ডিসেম্বর ২০২৬</span>
                     </div>
-                    <h2 id="banner-title" class="text-2xl sm:text-3xl font-bold leading-snug">দৈনিক বণিক বার্তা ভিত্তিক বিসিএস প্রস্তুতি ও পূর্ণাঙ্গ মডেল টেস্ট</h2>
+                    <h2 id="banner-title" class="text-2xl sm:text-3xl font-bold leading-snug">বিসিএস উপযোগী বাছাইকৃত সংবাদ বিশ্লেষণ ও পূর্ণাঙ্গ মডেল টেস্ট</h2>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        উপরের ড্রপডাউন মেনু থেকে <strong>দৈনিক বণিক বার্তা</strong> অথবা <strong>দৈনিক প্রথম আলো</strong> নির্বাচন করলে সম্পূর্ণ ওভারভিউ, ৫০টি MCQ প্রশ্ন এবং ২০টি লিখিত প্রশ্নোত্তর তাৎক্ষণিকভাবে পরিবর্তিত হবে।
+                        অপ্রাসঙ্গিক সংবাদ (ক্রাইম, বিনোদন, দুর্ঘটনা বা বিজ্ঞাপন) সম্পূর্ণ বর্জন করে শুধুমাত্র <strong>প্রথম পাতা, সম্পাদকীয়, মতামত, আন্তর্জাতিক এবং অর্থনীতি ও পুঁজিবাজার</strong> পাতার তথ্যনির্ভর বিশ্লেষণ থেকে ৫০টি মানসম্মত MCQ এবং ২০টি লিখিত প্রশ্নোত্তর সাজানো হয়েছে।
                     </p>
                 </div>
                 <div class="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
                     <div class="bg-white/10 border border-white/15 rounded-xl p-4 text-center min-w-[95px]">
                         <span class="block text-2xl font-bold text-amber-400">৫০</span>
-                        <span class="text-xs text-slate-300">MCQ / পত্রিকা</span>
+                        <span class="text-xs text-slate-300">স্ট্যান্ডার্ড MCQ</span>
                     </div>
                     <div class="bg-white/10 border border-white/15 rounded-xl p-4 text-center min-w-[95px]">
                         <span class="block text-2xl font-bold text-emerald-400">৩০ মি.</span>
@@ -109,7 +115,7 @@
                     </div>
                     <div class="bg-white/10 border border-white/15 rounded-xl p-4 text-center min-w-[95px]">
                         <span class="block text-2xl font-bold text-sky-400">২০</span>
-                        <span class="text-xs text-slate-300">লিখিত / পত্রিকা</span>
+                        <span class="text-xs text-slate-300">লিখিত প্রশ্নোত্তর</span>
                     </div>
                 </div>
             </div>
@@ -123,13 +129,13 @@
                         <i class="fa-solid fa-layer-group text-blue-600 mr-2.5"></i>
                         আজকের গুরুত্বপূর্ণ সংবাদের সারসংক্ষেপ (Overview)
                     </h2>
-                    <p id="overview-subtitle" class="text-sm text-slate-500 mt-1">সূত্র: দৈনিক বণিক বার্তা | ৮ ডিসেম্বর ২০২৬</p>
+                    <p id="overview-subtitle" class="text-sm text-slate-500 mt-1">বিসিএস সিলেবাসের সাথে প্রাসঙ্গিক ৪টি ক্যাটাগরির মূল তথ্যসমূহ ক্লিক করে পড়ুন</p>
                 </div>
                 <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-3 py-1.5 rounded-lg border border-blue-200">
-                    <i class="fa-solid fa-filter mr-1"></i> ক্রাইম ও বিনোদন সংবাদমুক্ত
+                    <i class="fa-solid fa-filter mr-1"></i> ফিল্টারকৃত: ১০০% একাডেমিক ও তথ্যভিত্তিক
                 </span>
             </div>
-            <div id="overview-tabs" class="flex overflow-x-auto bg-slate-100 border-b border-slate-200 text-sm font-medium text-slate-600"></div>
+            <div id="overview-tabs" class="flex overflow-x-auto bg-slate-50 border-y border-slate-200 text-sm font-medium text-slate-600"></div>
             <div id="news-overview-content" class="p-6"></div>
         </section>
 
@@ -139,16 +145,16 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="bg-amber-500 text-navy-950 text-xs font-extrabold px-2.5 py-0.5 rounded uppercase">BCS Model Test</span>
-                        <span id="mcq-paper-label" class="text-xs text-amber-300 font-semibold">দৈনিক বণিক বার্তা সেট</span>
+                        <span id="mcq-paper-label" class="text-xs text-amber-300 font-semibold">পূর্ণমান: ৫০ | নেগেটিভ মার্কিং: ০.৫০ (প্রতি ভুল উত্তরে)</span>
                     </div>
-                    <h2 class="text-xl sm:text-2xl font-bold mt-1">৫০টি স্ট্যান্ডার্ড MCQ যাচাই পরীক্ষা</h2>
+                    <h2 class="text-xl sm:text-2xl font-bold mt-1">আজকের পত্রিকা ভিত্তিক ৫০টি স্ট্যান্ডার্ড MCQ যাচাই</h2>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
                     <div class="bg-navy-950 border border-slate-700 px-4 py-2 rounded-xl flex items-center gap-3">
                         <i class="fa-solid fa-stopwatch text-amber-400 text-xl"></i>
                         <div>
-                            <span class="text-[10px] text-slate-400 block uppercase">অবশিষ্ট সময়</span>
+                            <span class="text-[10px] text-slate-400 block uppercase">অবশিষ্ট সময়</span>
                             <span id="quiz-timer" class="text-xl font-mono font-bold text-white tracking-wider">30:00</span>
                         </div>
                     </div>
@@ -157,10 +163,10 @@
                         <span id="answered-count" class="text-lg font-bold text-emerald-400">০ / ৫০</span>
                     </div>
                     <button id="start-timer-btn" onclick="startQuizTimer()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
-                        <i class="fa-solid fa-play"></i> টাইমার শুরু
+                        <i class="fa-solid fa-play"></i> টাইমার শুরু করুন
                     </button>
                     <button onclick="submitQuiz()" class="bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
-                        <i class="fa-solid fa-check-double"></i> সাবমিট
+                        <i class="fa-solid fa-check-double"></i> সাবমিট ও ফলাফল
                     </button>
                 </div>
             </div>
@@ -174,6 +180,7 @@
                     <button onclick="togglePracticeMode()" id="practice-mode-btn" class="bg-white border border-slate-300 hover:bg-slate-100 rounded-lg px-3 py-1 text-xs font-bold text-slate-700">
                         মোড: এক্সাম মোড (সাবমিটের পর উত্তর)
                     </button>
+                    <span class="text-xs font-semibold text-slate-600">ক্যাটাগরি ফিল্টার:</span>
                     <select id="mcq-category-filter" onchange="renderMCQs(this.value)" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-700">
                         <option value="all">সকল প্রশ্ন (৫০টি)</option>
                     </select>
@@ -184,18 +191,18 @@
             <div id="quiz-result-box" class="hidden m-6 p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-navy-900 text-white border border-slate-700 shadow-lg">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                     <div>
-                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold">মূল্যায়ন সম্পন্ন</span>
-                        <h3 class="text-2xl font-bold mt-2">প্রাপ্ত নম্বর: <span id="final-score" class="text-amber-400 text-3xl">0.00</span> / ৫০</h3>
+                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold">মূল্যায়ন সম্পন্ন হয়েছে</span>
+                        <h3 class="text-2xl font-bold mt-2">আপনার প্রাপ্ত নম্বর: <span id="final-score" class="text-amber-400 text-3xl">0.00</span> / ৫০</h3>
                         <p id="performance-remark" class="text-slate-300 text-sm mt-1"></p>
                     </div>
                     <div class="grid grid-cols-3 gap-3 text-center">
                         <div class="bg-emerald-950/60 border border-emerald-700/50 p-3 rounded-xl">
                             <span id="correct-total" class="block text-xl font-bold text-emerald-400">০</span>
-                            <span class="text-xs text-slate-300">সঠিক</span>
+                            <span class="text-xs text-slate-300">সঠিক উত্তর</span>
                         </div>
                         <div class="bg-rose-950/60 border border-rose-700/50 p-3 rounded-xl">
                             <span id="wrong-total" class="block text-xl font-bold text-rose-400">০</span>
-                            <span class="text-xs text-slate-300">ভুল</span>
+                            <span class="text-xs text-slate-300">ভুল উত্তর</span>
                         </div>
                         <div class="bg-slate-800 border border-slate-700 p-3 rounded-xl">
                             <span id="skipped-total" class="block text-xl font-bold text-slate-300">০</span>
@@ -203,7 +210,7 @@
                         </div>
                     </div>
                     <button onclick="resetQuiz()" class="bg-white text-navy-900 hover:bg-slate-100 font-bold px-4 py-2.5 rounded-xl text-sm transition">
-                        <i class="fa-solid fa-rotate-right mr-1"></i> রিসেট
+                        <i class="fa-solid fa-rotate-right mr-1"></i> পুনরায় পরীক্ষা দিন
                     </button>
                 </div>
             </div>
@@ -217,9 +224,9 @@
                 <div>
                     <h2 class="text-xl sm:text-2xl font-bold text-navy-900 flex items-center">
                         <i class="fa-solid fa-file-pen text-emerald-600 mr-2.5"></i>
-                        ২০টি সংক্ষিপ্ত ও বিশ্লেষণধর্মী প্রশ্নোত্তর (লিখিত ও ভাইভা)
+                        ২০টি সংক্ষিপ্ত ও বিশ্লেষণধর্মী প্রশ্নোত্তর (বিসিএস লিখিত ও ভাইভা উপযোগী)
                     </h2>
-                    <p id="written-subtitle" class="text-sm text-slate-500 mt-1">সূত্র: দৈনিক বণিক বার্তা</p>
+                    <p id="written-subtitle" class="text-sm text-slate-500 mt-1">প্রতিটি প্রশ্নের নিচে <strong>"উত্তর দেখুন"</strong> বাটনে ক্লিক করে আদর্শ উত্তর যাচাই করুন</p>
                 </div>
                 <button onclick="toggleAllWrittenAnswers()" id="toggle-all-written-btn" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
                     <i class="fa-solid fa-eye mr-1.5"></i> সব উত্তর একসাথে দেখুন
@@ -233,9 +240,9 @@
             <div class="p-6 bg-gradient-to-r from-slate-900 to-navy-900 text-white">
                 <h2 class="text-xl sm:text-2xl font-bold flex items-center">
                     <i class="fa-solid fa-file-pdf text-rose-400 mr-2.5"></i>
-                    ডান পাশে উত্তরসহ প্র্যাকটিস PDF তৈরি ও স্থায়ী সমাধান ভল্ট
+                    প্র্যাকটিস PDF ডাউনলোড (ডান পাশে উত্তরসহ) ও নিজস্ব সমাধান সংরক্ষণ
                 </h2>
-                <p class="text-sm text-slate-300 mt-1">নির্বাচিত পত্রিকার ডান পাশে উত্তরসহ প্রিন্ট-রেডি PDF তৈরি করুন অথবা আপনার নিজস্ব সমাধান PDF আপলোড করে ব্রাউজারে স্থায়ীভাবে সংরক্ষণ করুন।</p>
+                <p class="text-sm text-slate-300 mt-1">অফলাইনে প্রিন্ট করে অনুশীলনের জন্য ডান পাশে উত্তরসহ প্রশ্নপত্র ডাউনলোড করুন অথবা আপনার তৈরি PDF নোট আপলোড করে রাখুন।</p>
             </div>
 
             <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -245,17 +252,22 @@
                         <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-4">
                             <i class="fa-solid fa-print"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-navy-900">ডান পাশে উত্তরসহ প্র্যাকটিস শিট (PDF)</h3>
+                        <h3 class="text-lg font-bold text-navy-900">ডান পাশে উত্তরসহ প্র্যাকটিস শিট (PDF) তৈরি করুন</h3>
                         <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                            বর্তমানে নির্বাচিত পত্রিকার ৫০টি MCQ প্রশ্ন বাম কলামে এবং সঠিক উত্তর একদম ডান পাশের কলামে সাজিয়ে A4 প্রিন্ট/PDF শিট তৈরি করবে।
+                            আপনার চাহিদা অনুযায়ী এই ফরম্যাটে বাম কলামে ৫০টি MCQ প্রশ্ন এবং <strong>একদম ডান পাশের কলামে উত্তরগুলো</strong> সাজানো থাকবে, যাতে হাত দিয়ে উত্তর ঢেকে সহজেই সেলফ-প্র্যাকটিস করা যায়। সাথে ২০টি লিখিত প্রশ্নোত্তরও যুক্ত থাকবে।
                         </p>
+                        <ul class="mt-3 space-y-1.5 text-sm text-slate-600 list-disc pl-5">
+                            <li>বাম পাশে প্রশ্ন ও ৪টি অপশন, ডান পাশে আলাদা উত্তর কলাম</li>
+                            <li>A4 পেজ প্রিন্ট ও Save as PDF এর জন্য অপ্টিমাইজড</li>
+                            <li>তারিখ: ৮ ডিসেম্বর ২০২৬ | সূত্র: <span id="pdf-source">দৈনিক বণিক বার্তা</span></li>
+                        </ul>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap gap-3">
                         <button onclick="generateRightSideAnswerPDF('current')" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-file-arrow-down"></i> বর্তমান পত্রিকার PDF
+                            <i class="fa-solid fa-file-arrow-down"></i> ডান পাশে উত্তরসহ PDF ডাউনলোড / প্রিন্ট
                         </button>
                         <button onclick="generateRightSideAnswerPDF('both')" class="flex-1 bg-navy-900 hover:bg-navy-800 text-white font-bold px-4 py-3 rounded-xl text-sm transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-layer-group"></i> উভয় পত্রিকা একসাথে (১০০ MCQ)
+                            <i class="fa-solid fa-layer-group"></i> উভয় পত্রিকা একসাথে (১০০ MCQ)
                         </button>
                     </div>
                 </div>
@@ -266,13 +278,14 @@
                         <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-4">
                             <i class="fa-solid fa-cloud-arrow-up"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-navy-900">স্থায়ী PDF সমাধান আপলোড, প্রিভিউ ও ডাউনলোড</h3>
-                        <p class="text-sm text-slate-600 mt-1">আপলোড করা ফাইল ব্রাউজারের IndexedDB-তে সংরক্ষিত থাকবে, পেজ রিলোড করলেও মুছে যাবে না।</p>
+                        <h3 class="text-lg font-bold text-navy-900">আপনার সমাধান বা নোট PDF আপলোড ও সংরক্ষণ</h3>
+                        <p class="text-sm text-slate-600 mt-1">আপনি যদি আলাদা কোনো সমাধান শিট বা হ্যান্ডনোট তৈরি করে থাকেন, তবে তা এখানে আপলোড করে রাখুন। পরবর্তীতে যেকোনো সময় এখান থেকেই ফাইলটি দেখতে ও ডাউনলোড করতে পারবেন।</p>
 
                         <div class="mt-4">
                             <label for="pdf-upload-input" class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 rounded-xl cursor-pointer bg-white hover:bg-slate-100 hover:border-emerald-500 transition">
                                 <i class="fa-solid fa-file-pdf text-2xl text-slate-400 mb-1"></i>
-                                <p class="text-sm text-slate-600 font-semibold">PDF ফাইল নির্বাচন করতে ক্লিক করুন</p>
+                                <p class="text-sm text-slate-600 font-semibold">PDF ফাইল নির্বাচন করতে এখানে ক্লিক করুন</p>
+                                <p class="text-[11px] text-slate-400 mt-1">শুধুমাত্র .PDF ফাইল সমর্থিত (সর্বোচ্চ ১০ MB)</p>
                                 <input id="pdf-upload-input" type="file" accept="application/pdf" class="hidden" onchange="handlePDFUpload(event)">
                             </label>
                         </div>
@@ -292,6 +305,12 @@
             </div>
         </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="no-print bg-navy-900 text-slate-300 text-center py-6 px-4 mt-4">
+        <p class="text-sm font-semibold">বিসিএস ডেইলি কারেন্ট অ্যাফেয়ার্স পোর্টাল • তথ্যসূত্র: <span id="footer-source">দৈনিক বণিক বার্তা</span> (৮ ডিসেম্বর ২০২৬)</p>
+        <p class="text-xs text-slate-400 mt-1">ক্রাইম, বিনোদন ও অপ্রাসঙ্গিক সংবাদমুক্ত বিশুদ্ধ বিসিএস প্রস্তুতি প্ল্যাটফর্ম</p>
+    </footer>
 
     <!-- Hidden Printable Area -->
     <div id="printable-pdf-area" class="hidden"></div>
@@ -313,120 +332,120 @@
                 overview: [
                     {
                         id: "first_page",
-                        title: "প্রথম পেজ (জাতীয় ও প্রশাসন)",
+                        title: "প্রথম পেজ (জাতীয় ও প্রশাসন)",
                         items: [
-                            { title: "২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে সরকারি ব্যয় ৩০% বৃদ্ধি, রাজস্ব প্রবৃদ্ধি মাত্র ০.৪%", tag: "রাজস্ব ও বাজেট", summary: "প্রথম প্রান্তিকে (জুলাই-সেপ্টেম্বর) সরকারের পরিচালন ও উন্নয়ন ব্যয় ৩০ শতাংশ বাড়লেও রাজস্ব আদায়ে প্রবৃদ্ধি হয়েছে মাত্র ০.৪ শতাংশ।", bcsNote: "বিসিএস লিখিত পরীক্ষার 'বাংলাদেশের অর্থনীতি ও বাজেট ব্যবস্থাপনা' অংশের জন্য গুরুত্বপূর্ণ।" },
-                            { title: "৩৬০-ডিগ্রি পাসপোর্ট সূচকে ৪ ধাপ পিছিয়ে বাংলাদেশের অবস্থান ১৫২তম", tag: "আন্তর্জাতিক সূচক", summary: "বৈশ্বিক ভ্রমণ স্বাধীনতা যাচাইকারী '৩৬০-ডিগ্রি পাসপোর্ট ইনডেক্স'-এ বাংলাদেশ ৪ ধাপ পিছিয়ে ১৫২তম স্থানে নেমে এসেছে।", bcsNote: "প্রিলিমিনারি পরীক্ষার সাম্প্রতিক সূচক ও র‍্যাঙ্কিং অংশের জন্য।" },
-                            { title: "মিয়ানমারের চিন রাজ্যে সশস্ত্র সংঘাত ও কেএনএফ (KNF): বাংলাদেশের জাতীয় নিরাপত্তায় নতুন উদ্বেগ", tag: "জাতীয় নিরাপত্তা", summary: "মিয়ানমারের চিন রাজ্যের সংঘাত ও পার্বত্য সীমান্তে কেএনএফের তৎপরতা আঞ্চলিক স্থিতিশীলতার জন্য চ্যালেঞ্জ তৈরি করেছে।", bcsNote: "বাংলাদেশ বিষয়াবলি ও সীমান্ত নিরাপত্তা।" },
-                            { title: "জর্ডান সম্মেলনে যুদ্ধাপরাধ তদন্তের জোরালো আহ্বান রাষ্ট্রপতির", tag: "কূটনীতি", summary: "জর্ডানে অনুষ্ঠিত সম্মেলনে রাষ্ট্রপতি বৈশ্বিক সংঘাতে সংঘটিত যুদ্ধাপরাধের নিরপেক্ষ আন্তর্জাতিক তদন্তের আহ্বান জানিয়েছেন।", bcsNote: "বাংলাদেশের পররাষ্ট্রনীতি ও মানবাধিকার অবস্থান।" },
-                            { title: "একনেকে স্বাস্থ্য খাতের ৬২ হাজার কোটি টাকার মেগা প্রকল্প অনুমোদন", tag: "উন্নয়ন ও একনেক", summary: "স্বাস্থ্য অবকাঠামো উন্নয়ন ও গ্রামীণ স্বাস্থ্যসেবা সম্প্রসারণে ৬২ হাজার কোটি টাকার মেগা প্রকল্প অনুমোদন দিয়েছে একনেক।", bcsNote: "বার্ষিক উন্নয়ন কর্মসূচি (ADP) ও SDG-3।" }
+                            { title: "২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে সরকারি ব্যয় ৩০% বৃদ্ধি, রাজস্ব প্রবৃদ্ধি মাত্র ০.৪%", tag: "রাজস্ব ও বাজেট", summary: "প্রথম প্রান্তিকে (জুলাই-সেপ্টেম্বর) সরকারের পরিচালন ও উন্নয়ন ব্যয় ৩০ শতাংশ বাড়লেও রাজস্ব আদায়ে প্রবৃদ্ধি হয়েছে মাত্র ০.৪ শতাংশ।", bcsNote: "বিসিএস লিখিত পরীক্ষার 'বাংলাদেশের অর্থনীতি ও বাজেট ব্যবস্থাপনা' অংশের জন্য গুরুত্বপূর্ণ।" },
+                            { title: "৩৬০-ডিগ্রি পাসপোর্ট সূচকে ৪ ধাপ পিছিয়ে বাংলাদেশের অবস্থান ১৫২তম", tag: "আন্তর্জাতিক সূচক", summary: "বৈশ্বিক ভ্রমণ স্বাধীনতা যাচাইকারী '৩৬০-ডিগ্রি পাসপোর্ট ইনডেক্স'-এ বাংলাদেশ ৪ ধাপ পিছিয়ে ১৫২তম স্থানে নেমে এসেছে।", bcsNote: "প্রিলিমিনারি পরীক্ষার সাম্প্রতিক সূচক ও র‍্যাঙ্কিং অংশের জন্য।" },
+                            { title: "মিয়ানমারের চিন রাজ্যে সশস্ত্র সংঘাত ও কেএনএফ (KNF): বাংলাদেশের জাতীয় নিরাপত্তায় নতুন উদ্বেগ", tag: "জাতীয় নিরাপত্তা", summary: "মিয়ানমারের চিন রাজ্যের সংঘাত ও পার্বত্য সীমান্তে কেএনএফের তৎপরতা আঞ্চলিক স্থিতিশীলতার জন্য চ্যালেঞ্জ তৈরি করেছে।", bcsNote: "বাংলাদেশ বিষয়াবলি ও সীমান্ত নিরাপত্তা।" },
+                            { title: "জর্ডান সম্মেলনে যুদ্ধাপরাধ তদন্তের জোরালো আহ্বান রাষ্ট্রপতির", tag: "কূটনীতি", summary: "জর্ডানে অনুষ্ঠিত সম্মেলনে রাষ্ট্রপতি বৈশ্বিক সংঘাতে সংঘটিত যুদ্ধাপরাধের নিরপেক্ষ আন্তর্জাতিক তদন্তের আহ্বান জানিয়েছেন।", bcsNote: "বাংলাদেশের পররাষ্ট্রনীতি ও মানবাধিকার অবস্থান।" },
+                            { title: "একনেকে স্বাস্থ্য খাতের ৬২ হাজার কোটি টাকার মেগা প্রকল্প অনুমোদন", tag: "উন্নয়ন ও একনেক", summary: "স্বাস্থ্য অবকাঠামো উন্নয়ন ও গ্রামীণ স্বাস্থ্যসেবা সম্প্রসারণে ৬২ হাজার কোটি টাকার মেগা প্রকল্প অনুমোদন দিয়েছে একনেক।", bcsNote: "বার্ষিক উন্নয়ন কর্মসূচি (ADP) ও SDG-3।" }
                         ]
                     },
                     {
                         id: "editorial",
                         title: "সম্পাদকীয় ও মতামত",
                         items: [
-                            { title: "মূল্যস্ফীতি ৬ শতাংশে নামিয়ে আনার লক্ষ্যমাত্রা ও বাজার ব্যবস্থাপনার চ্যালেঞ্জ", tag: "সম্পাদকীয়", summary: "সংকোচনমূলক মুদ্রানীতি গ্রহণ করলেও সরবরাহ শৃঙ্খলের সিন্ডিকেট ও পরিবহন ব্যয়ের কারণে কাঙ্ক্ষিত সুফল মিলছে না।", bcsNote: "মুদ্রানীতি বনাম রাজস্বনীতির সমন্বয়।" },
-                            { title: "সশস্ত্র সংঘাত ও শিশু অধিকার: জাতিসংঘের ৩০ বছরের মূল্যায়ন প্রতিবেদন", tag: "আন্তর্জাতিক সম্পাদকীয়", summary: "জাতিসংঘের 'চিলড্রেন অ্যান্ড আর্মড কনফ্লিক্ট' প্রতিবেদনের ৩০ বছর পূর্তিতে যুদ্ধক্ষেত্রে শিশুদের ওপর সহিংসতা বৃদ্ধির উদ্বেগ প্রকাশ করা হয়েছে।", bcsNote: "জাতিসংঘ ও মানবাধিকার।" },
-                            { title: "আলুর দরপতন ও কৃষকের সুরক্ষা: ড. জাহাঙ্গীর আলমের বিশ্লেষণ", tag: "কৃষি অর্থনীতি", summary: "হিমাগার সংকট ও রপ্তানি প্রণোদনা না থাকায় কৃষকরা উৎপাদন খরচের চেয়ে কম দামে আলু বিক্রি করতে বাধ্য হচ্ছেন।", bcsNote: "কৃষি বিপণন ও খাদ্য নিরাপত্তা।" },
-                            { title: "বঙ্গোপসাগরে অফশোর বায়ুবিদ্যুতের সম্ভাবনা: শাহরিয়ার আহমেদ চৌধুরীর নিবন্ধ", tag: "জ্বালানি ও ব্লু ইকোনমি", summary: "বঙ্গোপসাগরের উপকূলীয় অঞ্চলে অফশোর উইন্ড পাওয়ার স্থাপনের কারিগরি ও অর্থনৈতিক সম্ভাব্যতা তুলে ধরা হয়েছে।", bcsNote: "ব্লু ইকোনমি ও নবায়নযোগ্য জ্বালানি নীতি।" }
+                            { title: "মূল্যস্ফীতি ৬ শতাংশে নামিয়ে আনার লক্ষ্যমাত্রা ও বাজার ব্যবস্থাপনার চ্যালেঞ্জ", tag: "সম্পাদকীয়", summary: "সংকোচনমূলক মুদ্রানীতি গ্রহণ করলেও সরবরাহ শৃঙ্খলের সিন্ডিকেট ও পরিবহন ব্যয়ের কারণে কাঙ্ক্ষিত সুফল মিলছে না।", bcsNote: "মুদ্রানীতি বনাম রাজস্বনীতির সমন্বয়।" },
+                            { title: "সশস্ত্র সংঘাত ও শিশু অধিকার: জাতিসংঘের ৩০ বছরের মূল্যায়ন প্রতিবেদন", tag: "আন্তর্জাতিক সম্পাদকীয়", summary: "জাতিসংঘের 'চিলড্রেন অ্যান্ড আর্মড কনফ্লিক্ট' প্রতিবেদনের ৩০ বছর পূর্তিতে যুদ্ধক্ষেত্রে শিশুদের ওপর সহিংসতা বৃদ্ধির উদ্বেগ প্রকাশ করা হয়েছে।", bcsNote: "জাতিসংঘ ও মানবাধিকার।" },
+                            { title: "আলুর দরপতন ও কৃষকের সুরক্ষা: ড. জাহাঙ্গীর আলমের বিশ্লেষণ", tag: "কৃষি অর্থনীতি", summary: "হিমাগার সংকট ও রপ্তানি প্রণোদনা না থাকায় কৃষকরা উৎপাদন খরচের চেয়ে কম দামে আলু বিক্রি করতে বাধ্য হচ্ছেন।", bcsNote: "কৃষি বিপণন ও খাদ্য নিরাপত্তা।" },
+                            { title: "বঙ্গোপসাগরে অফশোর বায়ুবিদ্যুতের সম্ভাবনা: শাহরিয়ার আহমেদ চৌধুরীর নিবন্ধ", tag: "জ্বালানি ও ব্লু ইকোনমি", summary: "বঙ্গোপসাগরের উপকূলীয় অঞ্চলে অফশোর উইন্ড পাওয়ার স্থাপনের কারিগরি ও অর্থনৈতিক সম্ভাব্যতা তুলে ধরা হয়েছে।", bcsNote: "ব্লু ইকোনমি ও নবায়নযোগ্য জ্বালানি নীতি।" }
                         ]
                     },
                     {
                         id: "international",
                         title: "আন্তর্জাতিক",
                         items: [
-                            { title: "বিশ্ববাজারে বিটকয়েনের ৯ শতাংশ উত্থান, দাম ছাড়াল ৪৭ হাজার ডলার", tag: "বৈশ্বিক অর্থনীতি", summary: "প্রাতিষ্ঠানিক বিনিয়োগকারীদের আগ্রহ বৃদ্ধিতে বিটকয়েনের দর একদিনেই ৯% বেড়ে ৪৭,০০০ ডলারে পৌঁছেছে।", bcsNote: "ব্লকচেইন ও ডিজিটাল কারেন্সি।" },
-                            { title: "দক্ষিণ কোরিয়া, জাপান ও দক্ষিণ আফ্রিকার শীর্ষ প্রতিষ্ঠানে বড় ধরনের সাইবার হামলা", tag: "সাইবার নিরাপত্তা", summary: "তিন দেশের গুরুত্বপূর্ণ আর্থিক ও প্রযুক্তি প্রতিষ্ঠানে সংঘবদ্ধ র‍্যানসমওয়্যার হামলা চালানো হয়েছে।", bcsNote: "তথ্যপ্রযুক্তি ও সাইবার সিকিউরিটি।" },
-                            { title: "২০২৭ সালে ৪১টি দেশের মানবিক সহায়তায় ৩৭ বিলিয়ন ডলার চাইল জাতিসংঘ", tag: "জাতিসংঘ", summary: "৪১টি দেশের প্রায় ১৯ কোটি মানুষের জরুরি মানবিক সহায়তায় ৩৭ বিলিয়ন ডলার তহবিলের আবেদন জানিয়েছে জাতিসংঘ।", bcsNote: "UNOCHA ও বৈশ্বিক মানবিক তহবিল।" },
-                            { title: "প্যারিসে নিলামে উঠল সম্রাট নেপোলিয়নের ঐতিহাসিক 'মারেঙ্গো' যুদ্ধের তরবারি", tag: "ইতিহাস", summary: "১৮০০ সালে ইতালির মারেঙ্গো যুদ্ধে নেপোলিয়ন বোনাপার্টের ব্যবহৃত স্বর্ণখচিত তরবারিটি প্যারিসে নিলামে তোলা হয়েছে।", bcsNote: "বিশ্ব ইতিহাস: মারেঙ্গো যুদ্ধ (১৮০০)।" }
+                            { title: "বিশ্ববাজারে বিটকয়েনের ৯ শতাংশ উত্থান, দাম ছাড়াল ৪৭ হাজার ডলার", tag: "বৈশ্বিক অর্থনীতি", summary: "প্রাতিষ্ঠানিক বিনিয়োগকারীদের আগ্রহ বৃদ্ধিতে বিটকয়েনের দর একদিনেই ৯% বেড়ে ৪৭,০০০ ডলারে পৌঁছেছে।", bcsNote: "ব্লকচেইন ও ডিজিটাল কারেন্সি।" },
+                            { title: "দক্ষিণ কোরিয়া, জাপান ও দক্ষিণ আফ্রিকার শীর্ষ প্রতিষ্ঠানে বড় ধরনের সাইবার হামলা", tag: "সাইবার নিরাপত্তা", summary: "তিন দেশের গুরুত্বপূর্ণ আর্থিক ও প্রযুক্তি প্রতিষ্ঠানে সংঘবদ্ধ র‍্যানসমওয়্যার হামলা চালানো হয়েছে।", bcsNote: "তথ্যপ্রযুক্তি ও সাইবার সিকিউরিটি।" },
+                            { title: "২০২৭ সালে ৪১টি দেশের মানবিক সহায়তায় ৩৭ বিলিয়ন ডলার চাইল জাতিসংঘ", tag: "জাতিসংঘ", summary: "৪১টি দেশের প্রায় ১৯ কোটি মানুষের জরুরি মানবিক সহায়তায় ৩৭ বিলিয়ন ডলার তহবিলের আবেদন জানিয়েছে জাতিসংঘ।", bcsNote: "UNOCHA ও বৈশ্বিক মানবিক তহবিল।" },
+                            { title: "প্যারিসে নিলামে উঠল সম্রাট নেপোলিয়নের ঐতিহাসিক 'মারেঙ্গো' যুদ্ধের তরবারি", tag: "ইতিহাস", summary: "১৮০০ সালে ইতালির মারেঙ্গো যুদ্ধে নেপোলিয়ন বোনাপার্টের ব্যবহৃত স্বর্ণখচিত তরবারিটি প্যারিসে নিলামে তোলা হয়েছে।", bcsNote: "বিশ্ব ইতিহাস: মারেঙ্গো যুদ্ধ (১৮০০)।" }
                         ]
                     },
                     {
                         id: "economy",
                         title: "অর্থনৈতিক ও পুঁজিবাজার",
                         items: [
-                            { title: "ক্ষুদ্রঋণ গ্রহীতাদের ৯০.৫% নারী, তবে অর্থ ব্যয়ে নিয়ন্ত্রণ নেই: বিইআর (BER) গবেষণা", tag: "উন্নয়ন অর্থনীতি", summary: "ক্ষুদ্রঋণ গ্রহীতাদের ৯০.৫% নারী হলেও অধিকাংশ ক্ষেত্রে ঋণের অর্থ ব্যবহারে তাঁদের প্রকৃত নিয়ন্ত্রণ থাকে না।", bcsNote: "নারীর অর্থনৈতিক ক্ষমতায়ন।" },
-                            { title: "পিপিপির (PPP) আওতায় মাগুরা টেক্সটাইল মিলসে ৫০০ কোটি টাকা বিনিয়োগ করবে প্রাণ-আরএফএল", tag: "শিল্প ও বিনিয়োগ", summary: "সরকারি-বেসরকারি অংশীদারত্বের ভিত্তিতে মাগুরা টেক্সটাইল মিলস পুনরায় চালু করতে ৫০০ কোটি টাকা বিনিয়োগ হবে।", bcsNote: "বাংলাদেশের শিল্পায়ন ও PPP মডেল।" },
-                            { title: "আন্তর্জাতিক কার্ডে ৩০০ ডলার ব্যয়সীমার ব্যতিক্রম স্পষ্ট করল বাংলাদেশ ব্যাংক", tag: "ব্যাংকিং", summary: "জরুরি চিকিৎসা, শিক্ষা ও বৈধ অনলাইন পেমেন্টের ক্ষেত্রে ৩০০ ডলারের ব্যতিক্রম স্পষ্ট করে সার্কুলার জারি করা হয়েছে।", bcsNote: "বৈদেশিক মুদ্রা নিয়ন্ত্রণ ও ট্রাভেল কোটা।" },
-                            { title: "এসএমই (SME) প্ল্যাটফর্মে ব্যক্তি বিনিয়োগকারীদের বিনিয়োগসীমা ১০ লাখ টাকায় নামাল বিএসইসি", tag: "পুঁজিবাজার", summary: "এসএমই প্ল্যাটফর্মে যোগ্য ব্যক্তি বিনিয়োগকারীদের ন্যূনতম বিনিয়োগসীমা ৩০ লাখ থেকে কমিয়ে ১০ লাখ টাকা করা হয়েছে।", bcsNote: "পুঁজিবাজার সংস্কার ও BSEC।" },
-                            { title: "এবি ব্যাংকের পারপেচুয়াল বন্ডের কুপন রেট নির্ধারিত হলো ১০ শতাংশ", tag: "বন্ড মার্কেট", summary: "মূলধন ভিত্তি শক্তিশালী করতে এবি ব্যাংকের পারপেচুয়াল বন্ডের কুপন রেট ১০% নির্ধারিত হয়েছে।", bcsNote: "ব্যাংকিং ও ব্যাসেল-৩ মূলধন।" }
+                            { title: "ক্ষুদ্রঋণ গ্রহীতাদের ৯০.৫% নারী, তবে অর্থ ব্যয়ে নিয়ন্ত্রণ নেই: বিইআর (BER) গবেষণা", tag: "উন্নয়ন অর্থনীতি", summary: "ক্ষুদ্রঋণ গ্রহীতাদের ৯০.৫% নারী হলেও অধিকাংশ ক্ষেত্রে ঋণের অর্থ ব্যবহারে তাঁদের প্রকৃত নিয়ন্ত্রণ থাকে না।", bcsNote: "নারীর অর্থনৈতিক ক্ষমতায়ন।" },
+                            { title: "পিপিপির (PPP) আওতায় মাগুরা টেক্সটাইল মিলসে ৫০০ কোটি টাকা বিনিয়োগ করবে প্রাণ-আরএফএল", tag: "শিল্প ও বিনিয়োগ", summary: "সরকারি-বেসরকারি অংশীদারত্বের ভিত্তিতে মাগুরা টেক্সটাইল মিলস পুনরায় চালু করতে ৫০০ কোটি টাকা বিনিয়োগ হবে।", bcsNote: "বাংলাদেশের শিল্পায়ন ও PPP মডেল।" },
+                            { title: "আন্তর্জাতিক কার্ডে ৩০০ ডলার ব্যয়সীমার ব্যতিক্রম স্পষ্ট করল বাংলাদেশ ব্যাংক", tag: "ব্যাংকিং", summary: "জরুরি চিকিৎসা, শিক্ষা ও বৈধ অনলাইন পেমেন্টের ক্ষেত্রে ৩০০ ডলারের ব্যতিক্রম স্পষ্ট করে সার্কুলার জারি করা হয়েছে।", bcsNote: "বৈদেশিক মুদ্রা নিয়ন্ত্রণ ও ট্রাভেল কোটা।" },
+                            { title: "এসএমই (SME) প্ল্যাটফর্মে ব্যক্তি বিনিয়োগকারীদের বিনিয়োগসীমা ১০ লাখ টাকায় নামাল বিএসইসি", tag: "পুঁজিবাজার", summary: "এসএমই প্ল্যাটফর্মে যোগ্য ব্যক্তি বিনিয়োগকারীদের ন্যূনতম বিনিয়োগসীমা ৩০ লাখ থেকে কমিয়ে ১০ লাখ টাকা করা হয়েছে।", bcsNote: "পুঁজিবাজার সংস্কার ও BSEC।" },
+                            { title: "এবি ব্যাংকের পারপেচুয়াল বন্ডের কুপন রেট নির্ধারিত হলো ১০ শতাংশ", tag: "বন্ড মার্কেট", summary: "মূলধন ভিত্তি শক্তিশালী করতে এবি ব্যাংকের পারপেচুয়াল বন্ডের কুপন রেট ১০% নির্ধারিত হয়েছে।", bcsNote: "ব্যাংকিং ও ব্যাসেল-৩ মূলধন।" }
                         ]
                     }
                 ],
                 mcqs: [
-                    { id: 1, category: "প্রথম পেজ", question: "২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে (জুলাই-সেপ্টেম্বর) সরকারের ব্যয় কত শতাংশ বৃদ্ধি পেয়েছে?", options: ["২০ শতাংশ", "২৫ শতাংশ", "৩০ শতাংশ", "৩৫ শতাংশ"], answer: 2, explanation: "বণিক বার্তার প্রতিবেদন অনুযায়ী, ২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে সরকারি ব্যয় ৩০ শতাংশ বৃদ্ধি পেয়েছে।" },
-                    { id: 2, category: "প্রথম পেজ", question: "২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে দেশের রাজস্ব আদায়ে প্রবৃদ্ধির হার কত ছিল?", options: ["০.৪ শতাংশ", "১.৪ শতাংশ", "২.৫ শতাংশ", "৪.০ শতাংশ"], answer: 0, explanation: "সরকারি ব্যয় ৩০ শতাংশ বাড়লেও প্রথম প্রান্তিকে রাজস্ব প্রবৃদ্ধি হয়েছে মাত্র ০.৪ শতাংশ।" },
-                    { id: 3, category: "প্রথম পেজ", question: "সর্বশেষ প্রকাশিত '৩৬০-ডিগ্রি পাসপোর্ট সূচকে' বাংলাদেশের অবস্থান কততম?", options: ["১৪৮তম", "১৫০তম", "১৫২তম", "১৫৬তম"], answer: 2, explanation: "৩৬০-ডিগ্রি পাসপোর্ট ইনডেক্সে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৫২তম অবস্থানে নেমে এসেছে।" },
-                    { id: 4, category: "প্রথম পেজ", question: "৩৬০-ডিগ্রি পাসপোর্ট সূচকে বাংলাদেশ পূর্ববর্তী অবস্থান থেকে কত ধাপ পিছিয়েছে?", options: ["২ ধাপ", "৩ ধাপ", "৪ ধাপ", "৬ ধাপ"], answer: 2, explanation: "সূচকটিতে বাংলাদেশ আগের তুলনায় ৪ ধাপ পিছিয়ে ১৫২তম হয়েছে।" },
-                    { id: 5, category: "প্রথম পেজ", question: "মিয়ানমারের কোন রাজ্যের সশস্ত্র সংঘাত বাংলাদেশের পার্বত্য সীমান্তের নিরাপত্তায় নতুন উদ্বেগ তৈরি করেছে?", options: ["শান রাজ্য", "চিন রাজ্য", "কাচিন রাজ্য", "মন রাজ্য"], answer: 1, explanation: "মিয়ানমারের চিন রাজ্যের সশস্ত্র সংঘাত ও সীমান্ত অস্থিরতা বাংলাদেশের জাতীয় নিরাপত্তায় উদ্বেগ সৃষ্টি করেছে।" },
-                    { id: 6, category: "প্রথম পেজ", question: "পার্বত্য চট্টগ্রামে সক্রিয় সশস্ত্র গোষ্ঠী 'KNF'-এর পূর্ণরূপ কী?", options: ["Kuki-Chin National Force", "Kuki-Chin National Front", "Karen National Front", "Kachin National Federation"], answer: 1, explanation: "KNF-এর পূর্ণরূপ হলো Kuki-Chin National Front (কুকি-চিন ন্যাশনাল ফ্রন্ট)।" },
-                    { id: 7, category: "প্রথম পেজ", question: "সম্প্রতি কোন দেশে অনুষ্ঠিত আন্তর্জাতিক সম্মেলনে বাংলাদেশের রাষ্ট্রপতি যুদ্ধাপরাধ তদন্তের জোরালো আহ্বান জানিয়েছেন?", options: ["কাতার", "মিশর", "জর্ডান", "তুরস্ক"], answer: 2, explanation: "জর্ডানে অনুষ্ঠিত সম্মেলনে রাষ্ট্রপতি বৈশ্বিক সংঘাতে সংঘটিত যুদ্ধাপরাধের নিরপেক্ষ তদন্তের আহ্বান জানান।" },
-                    { id: 8, category: "প্রথম পেজ", question: "জাতীয় অর্থনৈতিক পরিষদের নির্বাহী কমিটি (একনেক) সম্প্রতি স্বাস্থ্য খাতের উন্নয়নে কত কোটি টাকার প্রকল্প অনুমোদন করেছে?", options: ["৪৫ হাজার কোটি টাকা", "৫২ হাজার কোটি টাকা", "৬২ হাজার কোটি টাকা", "৭০ হাজার কোটি টাকা"], answer: 2, explanation: "একনেক সভায় স্বাস্থ্য খাতের অবকাঠামো ও সেবার মানোন্নয়নে ৬২ হাজার কোটি টাকার প্রকল্প অনুমোদিত হয়েছে।" },
+                    { id: 1, category: "প্রথম পেজ", question: "২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে (জুলাই-সেপ্টেম্বর) সরকারের ব্যয় কত শতাংশ বৃদ্ধি পেয়েছে?", options: ["২০ শতাংশ", "২৫ শতাংশ", "৩০ শতাংশ", "৩৫ শতাংশ"], answer: 2, explanation: "বণিক বার্তার প্রতিবেদন অনুযায়ী, ২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে সরকারি ব্যয় ৩০ শতাংশ বৃদ্ধি পেয়েছে।" },
+                    { id: 2, category: "প্রথম পেজ", question: "২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে দেশের রাজস্ব আদায়ে প্রবৃদ্ধির হার কত ছিল?", options: ["০.৪ শতাংশ", "১.৪ শতাংশ", "২.৫ শতাংশ", "৪.০ শতাংশ"], answer: 0, explanation: "সরকারি ব্যয় ৩০ শতাংশ বাড়লেও প্রথম প্রান্তিকে রাজস্ব প্রবৃদ্ধি হয়েছে মাত্র ০.৪ শতাংশ।" },
+                    { id: 3, category: "প্রথম পেজ", question: "সর্বশেষ প্রকাশিত '৩৬০-ডিগ্রি পাসপোর্ট সূচকে' বাংলাদেশের অবস্থান কততম?", options: ["১৪৮তম", "১৫০তম", "১৫২তম", "১৫৬তম"], answer: 2, explanation: "৩৬০-ডিগ্রি পাসপোর্ট ইনডেক্সে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৫২তম অবস্থানে নেমে এসেছে।" },
+                    { id: 4, category: "প্রথম পেজ", question: "৩৬০-ডিগ্রি পাসপোর্ট সূচকে বাংলাদেশ পূর্ববর্তী অবস্থান থেকে কত ধাপ পিছিয়েছে?", options: ["২ ধাপ", "৩ ধাপ", "৪ ধাপ", "৬ ধাপ"], answer: 2, explanation: "সূচকটিতে বাংলাদেশ আগের তুলনায় ৪ ধাপ পিছিয়ে ১৫২তম হয়েছে।" },
+                    { id: 5, category: "প্রথম পেজ", question: "মিয়ানমারের কোন রাজ্যের সশস্ত্র সংঘাত বাংলাদেশের পার্বত্য সীমান্তের নিরাপত্তায় নতুন উদ্বেগ তৈরি করেছে?", options: ["শান রাজ্য", "চিন রাজ্য", "কাচিন রাজ্য", "মন রাজ্য"], answer: 1, explanation: "মিয়ানমারের চিন রাজ্যের সশস্ত্র সংঘাত ও সীমান্ত অস্থিরতা বাংলাদেশের জাতীয় নিরাপত্তায় উদ্বেগ সৃষ্টি করেছে।" },
+                    { id: 6, category: "প্রথম পেজ", question: "পার্বত্য চট্টগ্রামে সক্রিয় সশস্ত্র গোষ্ঠী 'KNF'-এর পূর্ণরূপ কী?", options: ["Kuki-Chin National Force", "Kuki-Chin National Front", "Karen National Front", "Kachin National Federation"], answer: 1, explanation: "KNF-এর পূর্ণরূপ হলো Kuki-Chin National Front (কুকি-চিন ন্যাশনাল ফ্রন্ট)।" },
+                    { id: 7, category: "প্রথম পেজ", question: "সম্প্রতি কোন দেশে অনুষ্ঠিত আন্তর্জাতিক সম্মেলনে বাংলাদেশের রাষ্ট্রপতি যুদ্ধাপরাধ তদন্তের জোরালো আহ্বান জানিয়েছেন?", options: ["কাতার", "মিশর", "জর্ডান", "তুরস্ক"], answer: 2, explanation: "জর্ডানে অনুষ্ঠিত সম্মেলনে রাষ্ট্রপতি বৈশ্বিক সংঘাতে সংঘটিত যুদ্ধাপরাধের নিরপেক্ষ তদন্তের আহ্বান জানান।" },
+                    { id: 8, category: "প্রথম পেজ", question: "জাতীয় অর্থনৈতিক পরিষদের নির্বাহী কমিটি (একনেক) সম্প্রতি স্বাস্থ্য খাতের উন্নয়নে কত কোটি টাকার প্রকল্প অনুমোদন করেছে?", options: ["৪৫ হাজার কোটি টাকা", "৫২ হাজার কোটি টাকা", "৬২ হাজার কোটি টাকা", "৭০ হাজার কোটি টাকা"], answer: 2, explanation: "একনেক সভায় স্বাস্থ্য খাতের অবকাঠামো ও সেবার মানোন্নয়নে ৬২ হাজার কোটি টাকার প্রকল্প অনুমোদিত হয়েছে।" },
                     { id: 9, category: "প্রথম পেজ", question: "একনেক (ECNEC)-এর পদাধিকারবলে সভাপতি কে থাকেন?", options: ["অর্থমন্ত্রী", "পরিকল্পনামন্ত্রী", "প্রধানমন্ত্রী / সরকারপ্রধান", "বাংলাদেশ ব্যাংকের গভর্নর"], answer: 2, explanation: "একনেক-এর সভাপতি হন সরকারপ্রধান এবং বিকল্প সভাপতি থাকেন অর্থমন্ত্রী।" },
-                    { id: 10, category: "প্রথম পেজ", question: "সরকারি ব্যয় ও রাজস্ব আয়ের মধ্যকার বিশাল ব্যবধান পূরণে সরকার সাধারণত কোন উৎস থেকে ঋণ নিলে মূল্যস্ফীতি বাড়ার ঝুঁকি থাকে?", options: ["সঞ্চয়পত্র বিক্রি", "বাংলাদেশ ব্যাংক থেকে সরাসরি ঋণ (টাকা ছাপানো)", "বৈদেশিক অনুদান", "বন্ড ইস্যু"], answer: 1, explanation: "কেন্দ্রীয় ব্যাংক থেকে সরাসরি ঋণ নিলে বাজারে মুদ্রা সরবরাহ বেড়ে মূল্যস্ফীতি উসকে দেয়।" },
-                    { id: 11, category: "প্রথম পেজ", question: "মিয়ানমারের চিন রাজ্যের সাথে বাংলাদেশের কোন জেলার সীমান্ত সংযোগ রয়েছে?", options: ["কক্সবাজার", "রাঙ্গামাটি ও বান্দরবান", "খাগড়াছড়ি", "সিলেট"], answer: 1, explanation: "বাংলাদেশের বান্দরবান ও রাঙ্গামাটি জেলার সাথে মিয়ানমারের চিন রাজ্যের সীমান্ত সংযোগ রয়েছে।" },
-                    { id: 12, category: "প্রথম পেজ", question: "পাসপোর্ট সূচকে কোনো দেশের অবস্থান মূলত কিসের ভিত্তিতে নির্ধারিত হয়?", options: ["দেশের মাথাপিছু আয়", "ভিসামুক্ত বা অন-অ্যারাইভাল ভিসায় ভ্রমণযোগ্য দেশের সংখ্যা", "পাসপোর্টধারী নাগরিকের সংখ্যা", "বৈদেশিক মুদ্রার রিজার্ভ"], answer: 1, explanation: "ভিসা ছাড়া বা অন-অ্যারাইভাল ভিসায় কতটি দেশে যাওয়া যায় তার ভিত্তিতে র‍্যাঙ্কিং করা হয়।" },
-                    { id: 13, category: "প্রথম পেজ", question: "আন্তর্জাতিক আইন অনুযায়ী যুদ্ধাপরাধ (War Crimes) বিচারের স্থায়ী আন্তর্জাতিক আদালত কোনটি?", options: ["ICJ", "ICC (International Criminal Court)", "PCA", "UNHRC"], answer: 1, explanation: "হেগ-ভিত্তিক আন্তর্জাতিক অপরাধ আদালত (ICC) ব্যক্তি পর্যায়ের যুদ্ধাপরাধের বিচার করে।" },
-                    { id: 14, category: "প্রথম পেজ", question: "বাংলাদেশের অর্থবছর কোন সময়কাল থেকে শুরু হয়ে কোন সময়কালে শেষ হয়?", options: ["১ জানুয়ারি - ৩১ ডিসেম্বর", "১ এপ্রিল - ৩১ মার্চ", "১ জুলাই - ৩০ জুন", "১ বৈশাখ - ৩০ চৈত্র"], answer: 2, explanation: "বাংলাদেশের অর্থবছর ১ জুলাই থেকে শুরু হয়ে পরের বছর ৩০ জুন শেষ হয়।" },
-                    { id: 15, category: "প্রথম পেজ", question: "স্বাস্থ্য খাতে ৬২ হাজার কোটি টাকার প্রকল্প বাস্তবায়িত হলে তা নিচের কোন লক্ষ্যমাত্রা অর্জনে সরাসরি সহায়ক হবে?", options: ["SDG-1", "SDG-3 (সুস্বাস্থ্য ও কল্যাণ)", "SDG-7", "SDG-13"], answer: 1, explanation: "SDG-3 হলো 'সবার জন্য সুস্বাস্থ্য ও কল্যাণ নিশ্চিত করা'।" },
-                    { id: 16, category: "সম্পাদকীয় ও মতামত", question: "বণিক বার্তার সম্পাদকীয় তথ্য অনুযায়ী, মূল্যস্ফীতি কমিয়ে কত শতাংশে নামিয়ে আনার লক্ষ্যমাত্রা নির্ধারণ করা হয়েছে?", options: ["৫ শতাংশ", "৬ শতাংশ", "৭ শতাংশ", "৭.৫ শতাংশ"], answer: 1, explanation: "সম্পাদকীয় বিশ্লেষণে মূল্যস্ফীতি ৬ শতাংশে নামিয়ে আনার লক্ষ্যমাত্রা আলোচিত হয়েছে।" },
-                    { id: 17, category: "সম্পাদকীয় ও মতামত", question: "সশস্ত্র সংঘাতে শিশুদের সুরক্ষা বিষয়ক জাতিসংঘের বিশেষ প্রতিবেদনের কত বছর পূর্তি উপলক্ষে সাম্প্রতিক প্রতিবেদনটি প্রকাশিত হয়েছে?", options: ["২০ বছর", "২৫ বছর", "৩০ বছর", "৪০ বছর"], answer: 2, explanation: "জাতিসংঘের 'Children and Armed Conflict' ম্যান্ডেটের ৩০ বছর পূর্তি উপলক্ষে প্রতিবেদনটি প্রকাশিত হয়েছে।" },
-                    { id: 18, category: "সম্পাদকীয় ও মতামত", question: "ড. জাহাঙ্গীর আলমের মতামত কলামে কোন কৃষিপণ্যের দরপতন ও কৃষকের সুরক্ষা নিয়ে আলোচনা করা হয়েছে?", options: ["পেঁয়াজ", "আলু", "টমেটো", "পাট"], answer: 1, explanation: "কৃষি অর্থনীতিবিদ ড. জাহাঙ্গীর আলম আলুর অস্বাভাবিক দরপতন ও কৃষকের ন্যায্যমূল্য নিয়ে লিখেছেন।" },
-                    { id: 19, category: "সম্পাদকীয় ও মতামত", question: "শাহরিয়ার আহমেদ চৌধুরীর নিবন্ধ অনুযায়ী, বাংলাদেশের কোন অঞ্চলে অফশোর বায়ুবিদ্যুৎ উৎপাদনের ব্যাপক সম্ভাবনা রয়েছে?", options: ["কাপ্তাই হ্রদ এলাকায়", "বঙ্গোপসাগর উপকূলীয় অঞ্চলে", "যমুনা নদীর চরাঞ্চলে", "সিলেটের হাওরাঞ্চলে"], answer: 1, explanation: "বঙ্গোপসাগরের উপকূলীয় অঞ্চলে অফশোর বায়ুবিদ্যুৎ স্থাপনের সম্ভাবনার কথা নিবন্ধে তুলে ধরা হয়েছে।" },
-                    { id: 20, category: "সম্পাদকীয় ও মতামত", question: "মূল্যস্ফীতি নিয়ন্ত্রণে কেন্দ্রীয় ব্যাংক যখন নীতি সুদহার (Policy Rate) বৃদ্ধি করে, তখন সেই নীতিকে কী বলা হয়?", options: ["সম্প্রসারণমূলক মুদ্রানীতি", "সংকোচনমূলক মুদ্রানীতি", "উদার রাজস্বনীতি", "ঘাটতি অর্থায়ন নীতি"], answer: 1, explanation: "বাজারে অর্থের প্রবাহ কমিয়ে মূল্যস্ফীতি নিয়ন্ত্রণের নীতিকে সংকোচনমূলক মুদ্রানীতি বলে।" },
-                    { id: 21, category: "সম্পাদকীয় ও মতামত", question: "জাতিসংঘের শিশু অধিকার সনদ (UNCRC) কোন সালে গৃহীত হয়েছিল?", options: ["১৯৭৯ সালে", "১৯৮৯ সালে", "১৯৯৫ সালে", "২০০০ সালে"], answer: 1, explanation: "১৯৮৯ সালের ২০ নভেম্বর শিশু অধিকার সনদ গৃহীত হয়।" },
-                    { id: 22, category: "সম্পাদকীয় ও মতামত", question: "মৌসুমি কৃষিপণ্য যেমন আলুর দরপতন রোধে নিচের কোন পদক্ষেপটি সবচেয়ে কার্যকর?", options: ["আমদানি শুল্ক কমানো", "আধুনিক হিমাগার নির্মাণ ও রপ্তানি প্রণোদনা", "কৃষি ঋণ বন্ধ করা", "সর্বোচ্চ খুচরা মূল্য নির্ধারণ"], answer: 1, explanation: "পর্যাপ্ত হিমাগার ও রপ্তানির সুযোগ তৈরি করলে কৃষকরা দরপতন থেকে রক্ষা পান।" },
-                    { id: 23, category: "সম্পাদকীয় ও মতামত", question: "'অফশোর উইন্ড পাওয়ার' (Offshore Wind Power) বলতে কী বোঝায়?", options: ["মরুভূমিতে স্থাপিত বায়ুকল", "সমুদ্রের পানির ওপর বা উপকূল থেকে দূরে সাগরে স্থাপিত বায়ুবিদ্যুৎ কেন্দ্র", "পাহাড়ের চূড়ায় স্থাপিত বিদ্যুৎ কেন্দ্র", "সৌর ও বায়ুর হাইব্রিড কেন্দ্র"], answer: 1, explanation: "সমুদ্রের বুকে প্রবাহিত শক্তিশালী বাতাসকে কাজে লাগিয়ে বিদ্যুৎ উৎপাদনকে অফশোর উইন্ড পাওয়ার বলে।" },
-                    { id: 24, category: "সম্পাদকীয় ও মতামত", question: "বাংলাদেশের 'ব্লু ইকোনমি' (সুনীল অর্থনীতি) নীতিমালার প্রধান ভিত্তি কোনটি?", options: ["নদীমাতৃক পর্যটন", "বঙ্গোপসাগরের সামুদ্রিক সম্পদ ও জ্বালানির টেকসই ব্যবহার", "মিঠাপানির মৎস্য চাষ", "আন্তর্জাতিক নৌ-ট্রানজিট"], answer: 1, explanation: "বঙ্গোপসাগরের খনিজ, মৎস্য ও নবায়নযোগ্য জ্বালানি সম্পদের টেকসই আহরণই সুনীল অর্থনীতির ভিত্তি।" },
-                    { id: 25, category: "সম্পাদকীয় ও মতামত", question: "সরবরাহ শৃঙ্খলের ত্রুটির কারণে যে মূল্যস্ফীতি ঘটে, অর্থনীতির ভাষায় তাকে কী বলা হয়?", options: ["Demand-Pull Inflation", "ব্যয়-বৃদ্ধিজনিত মূল্যস্ফীতি (Cost-Push)", "হাইপার ইনফ্লেশন", "স্ট্যাগফ্লেশন"], answer: 1, explanation: "উৎপাদন ও পরিবহন ব্যয় বৃদ্ধির কারণে সৃষ্ট মূল্যস্ফীতিকে Cost-Push Inflation বলে।" },
-                    { id: 26, category: "সম্পাদকীয় ও মতামত", question: "জাতিসংঘের কোন সংস্থা বিশ্বব্যাপী শিশুদের অধিকার ও জরুরি সুরক্ষায় প্রধান ভূমিকা পালন করে?", options: ["UNESCO", "UNICEF", "UNHCR", "UNDP"], answer: 1, explanation: "UNICEF শিশুদের অধিকার ও কল্যাণে কাজ করে।" },
-                    { id: 27, category: "সম্পাদকীয় ও মতামত", question: "বাংলাদেশ সরকারের দীর্ঘমেয়াদী পরিকল্পনায় ২০৪১ সালের মধ্যে নবায়নযোগ্য জ্বালানি থেকে কত শতাংশ বিদ্যুৎ উৎপাদনের লক্ষ্যমাত্রা রয়েছে?", options: ["১০ শতাংশ", "২০ শতাংশ", "৪০ শতাংশ", "৬০ শতাংশ"], answer: 2, explanation: "২০৪১ সালের মধ্যে ৪০ শতাংশ বিদ্যুৎ নবায়নযোগ্য উৎস থেকে উৎপাদনের লক্ষ্য রয়েছে।" },
-                    { id: 28, category: "আন্তর্জাতিক", question: "বিশ্ববাজারে বিটকয়েনের দর ৯ শতাংশ বৃদ্ধি পেয়ে কত মার্কিন ডলারে পৌঁছেছে?", options: ["৪২,০০০ ডলার", "৪৫,০০০ ডলার", "৪৭,০০০ ডলার", "৫০,০০০ ডলার"], answer: 2, explanation: "বিটকয়েনের দর ৯% বেড়ে ৪৭,০০০ মার্কিন ডলারে উঠেছে।" },
-                    { id: 29, category: "আন্তর্জাতিক", question: "সম্প্রতি নিচের কোন তিনটি দেশের শীর্ষ প্রতিষ্ঠানে বড় ধরনের সাইবার হামলা সংঘটিত হয়েছে?", options: ["যুক্তরাষ্ট্র, যুক্তরাজ্য ও জার্মানি", "দক্ষিণ কোরিয়া, জাপান ও দক্ষিণ আফ্রিকা", "চীন, রাশিয়া ও ভারত", "ফ্রান্স, ইতালি ও স্পেন"], answer: 1, explanation: "দক্ষিণ কোরিয়া, জাপান ও দক্ষিণ আফ্রিকার শীর্ষ প্রতিষ্ঠানে বড় ধরনের সাইবার হামলা চালানো হয়েছে।" },
-                    { id: 30, category: "আন্তর্জাতিক", question: "২০২৭ সালে বিশ্বের ৪১টি দেশের মানবিক সহায়তার জন্য জাতিসংঘ কত বিলিয়ন মার্কিন ডলার তহবিলের আবেদন জানিয়েছে?", options: ["২৫ বিলিয়ন ডলার", "৩২ বিলিয়ন ডলার", "৩৭ বিলিয়ন ডলার", "৪৫ বিলিয়ন ডলার"], answer: 2, explanation: "জাতিসংঘ ২০২৭ সালের জন্য ৩৭ বিলিয়ন ডলার চেয়েছে।" },
-                    { id: 31, category: "আন্তর্জাতিক", question: "জাতিসংঘের ৩৭ বিলিয়ন ডলারের মানবিক সহায়তা তহবিলের আবেদনটি কতটি দেশের জন্য করা হয়েছে?", options: ["৩১টি দেশ", "৩৫টি দেশ", "৪১টি দেশ", "৫০টি দেশ"], answer: 2, explanation: "তহবিলের আবেদনটি বিশ্বের সংকটাপন্ন ৪১টি দেশের মানুষের জন্য করা হয়েছে।" },
-                    { id: 32, category: "আন্তর্জাতিক", question: "সম্প্রতি প্যারিসে নিলামে তোলা সম্রাট নেপোলিয়ন বোনাপার্টের ঐতিহাসিক তরবারিটি কোন যুদ্ধের সাথে সম্পর্কিত?", options: ["ওয়াটারলু যুদ্ধ", "মারেঙ্গো যুদ্ধ", "অস্টারলিটজ যুদ্ধ", "ট্রাফালগার যুদ্ধ"], answer: 1, explanation: "তরবারিটি সম্রাট নেপোলিয়নের ঐতিহাসিক 'মারেঙ্গো' (Marengo) যুদ্ধের স্মৃতিবিজড়িত।" },
-                    { id: 33, category: "আন্তর্জাতিক", question: "ঐতিহাসিক 'মারেঙ্গো যুদ্ধ' (Battle of Marengo) কত সালে সংঘটিত হয়েছিল?", options: ["১৭৮৯ সালে", "১৮০০ সালে", "১৮০৫ সালে", "১৮১৫ সালে"], answer: 1, explanation: "১৮০০ সালের ১৪ জুন ইতালির মারেঙ্গোতে এই যুদ্ধ সংঘটিত হয়।" },
-                    { id: 34, category: "আন্তর্জাতিক", question: "বিটকয়েন কোন প্রযুক্তির ওপর ভিত্তি করে পরিচালিত একটি বিকেন্দ্রীকৃত ডিজিটাল মুদ্রা?", options: ["ক্লাউড কম্পিউটিং", "ব্লকচেইন (Blockchain)", "কোয়ান্টাম কম্পিউটিং", "ইন্টারনেট অব থিংস"], answer: 1, explanation: "বিটকয়েন ব্লকচেইন (Blockchain) প্রযুক্তির মাধ্যমে পরিচালিত হয়।" },
-                    { id: 35, category: "আন্তর্জাতিক", question: "জাতিসংঘের মানবিক সহায়তা সমন্বয়কারী প্রধান সংস্থার সংক্ষিপ্ত নাম কী?", options: ["UNCTAD", "UNOCHA", "UNIDO", "UNFPA"], answer: 1, explanation: "UNOCHA বৈশ্বিক মানবিক সহায়তা সমন্বয় করে।" },
-                    { id: 36, category: "আন্তর্জাতিক", question: "সাইবার হামলায় কম্পিউটার সিস্টেম লক করে মুক্তিপণ দাবি করার ম্যালওয়্যারকে কী বলা হয়?", options: ["স্পাইওয়্যার", "অ্যাডওয়্যার", "র‍্যানসমওয়্যার (Ransomware)", "ট্রোজান হর্স"], answer: 2, explanation: "তথ্য এনক্রিপ্ট করে মুক্তিপণ আদায়ের ম্যালওয়্যারকে র‍্যানসমওয়্যার বলে।" },
-                    { id: 37, category: "আন্তর্জাতিক", question: "সম্রাট নেপোলিয়ন বোনাপার্টের চূড়ান্ত পরাজয় ঘটেছিল কোন যুদ্ধে?", options: ["মারেঙ্গো যুদ্ধ", "লিপজিগ যুদ্ধ", "ওয়াটারলু যুদ্ধ", "বোরোডিনো যুদ্ধ"], answer: 2, explanation: "১৮১৫ সালের ১৮ জুন ওয়াটারলু যুদ্ধে নেপোলিয়ন চূড়ান্তভাবে পরাজিত হন।" },
-                    { id: 38, category: "আন্তর্জাতিক", question: "দক্ষিণ আফ্রিকার প্রশাসনিক রাজধানীর নাম কী?", options: ["কেপটাউন", "জোহানেসবার্গ", "প্রিটোরিয়া", "ব্লুমফন্টেইন"], answer: 2, explanation: "প্রিটোরিয়া হলো দক্ষিণ আফ্রিকার প্রশাসনিক রাজধানী।" },
-                    { id: 39, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "ব্যুরো অব ইকোনমিক রিসার্চ (BER)-এর গবেষণা অনুযায়ী, দেশের ক্ষুদ্রঋণ গ্রহীতাদের কত শতাংশ নারী?", options: ["৮৫.০ শতাংশ", "৮৮.৫ শতাংশ", "৯০.৫ শতাংশ", "৯৪.০ শতাংশ"], answer: 2, explanation: "BER-এর গবেষণায় উঠে এসেছে যে ক্ষুদ্রঋণ গ্রহীতাদের ৯০.৫ শতাংশই নারী।" },
-                    { id: 40, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "BER-এর গবেষণায় নারী ক্ষুদ্রঋণ গ্রহীতাদের ক্ষেত্রে কোন প্রধান সীমাবদ্ধতাটি চিহ্নিত করা হয়েছে?", options: ["ঋণের সুদের হার কম", "অর্থ ব্যয় ও সিদ্ধান্ত গ্রহণে নারীর নিয়ন্ত্রণ না থাকা", "ঋণ পরিশোধে অনীহা", "ব্যাংক হিসাব না থাকা"], answer: 1, explanation: "অধিকাংশ ক্ষেত্রে অর্থ ব্যয়ে নারীদের নিজস্ব নিয়ন্ত্রণ থাকে না।" },
-                    { id: 41, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "সরকারি-বেসরকারি অংশীদারত্বের (PPP) আওতায় কোন শিল্পগ্রুপ মাগুরা টেক্সটাইল মিলসে ৫০০ কোটি টাকা বিনিয়োগ করতে যাচ্ছে?", options: ["বসুন্ধরা গ্রুপ", "স্কয়ার গ্রুপ", "প্রাণ-আরএফএল গ্রুপ", "আকিজ গ্রুপ"], answer: 2, explanation: "প্রাণ-আরএফএল গ্রুপ PPP-এর আওতায় মাগুরা টেক্সটাইল মিলসে ৫০০ কোটি টাকা বিনিয়োগ করবে।" },
-                    { id: 42, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "মাগুরা টেক্সটাইল মিলসে প্রাণ-আরএফএল গ্রুপের প্রস্তাবিত বিনিয়োগের পরিমাণ কত?", options: ["৩০০ কোটি টাকা", "৪০০ কোটি টাকা", "৫০০ কোটি টাকা", "৭৫০ কোটি টাকা"], answer: 2, explanation: "বিনিয়োগের পরিমাণ ৫০০ কোটি টাকা নির্ধারিত হয়েছে।" },
-                    { id: 43, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "বাংলাদেশ ব্যাংক আন্তর্জাতিক কার্ডের মাধ্যমে একক লেনদেনে কত মার্কিন ডলার ব্যয়সীমার ব্যতিক্রমসমূহ স্পষ্ট করেছে?", options: ["২০০ ডলার", "৩০০ ডলার", "৫০০ ডলার", "১,০০০ ডলার"], answer: 1, explanation: "আন্তর্জাতিক কার্ডে একক লেনদেনে ৩০০ মার্কিন ডলার ব্যয়সীমার ব্যতিক্রম স্পষ্ট করেছে বাংলাদেশ ব্যাংক।" },
-                    { id: 44, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "বাংলাদেশ সিকিউরিটিজ অ্যান্ড এক্সচেঞ্জ কমিশন (BSEC) এসএমই প্ল্যাটফর্মে যোগ্য ব্যক্তি বিনিয়োগকারীদের ন্যূনতম বিনিয়োগসীমা কত টাকায় নামিয়েছে?", options: ["৫ লাখ টাকা", "১০ লাখ টাকা", "১৫ লাখ টাকা", "২০ লাখ টাকা"], answer: 1, explanation: "বিএসইসি ব্যক্তি বিনিয়োগকারীদের ন্যূনতম বিনিয়োগসীমা কমিয়ে ১০ লাখ টাকা নির্ধারণ করেছে।" },
-                    { id: 45, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "সম্প্রতি এবি ব্যাংকের ইস্যুকৃত পারপেচুয়াল বন্ডের (Perpetual Bond) কুপন রেট কত শতাংশ নির্ধারিত হয়েছে?", options: ["৮ শতাংশ", "৯ শতাংশ", "১০ শতাংশ", "১২ শতাংশ"], answer: 2, explanation: "এবি ব্যাংকের পারপেচুয়াল বন্ডের কুপন রেট ১০ শতাংশ নির্ধারিত হয়েছে।" },
-                    { id: 46, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "পুঁজিবাজারে 'পারপেচুয়াল বন্ড' (Perpetual Bond)-এর প্রধান বৈশিষ্ট্য কী?", options: ["এর মেয়াদ মাত্র ১ বছর", "এর কোনো নির্দিষ্ট মেয়াদপূর্তি তারিখ (Maturity Date) থাকে না", "এটি শুধুমাত্র বিদেশিরা কিনতে পারে", "এতে কোনো সুদ দেওয়া হয় না"], answer: 1, explanation: "পারপেচুয়াল বন্ড হলো চিরস্থায়ী বন্ড, যার কোনো নির্দিষ্ট মেয়াদপূর্তি তারিখ থাকে না।" },
-                    { id: 47, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "বাংলাদেশে ক্ষুদ্রঋণ প্রতিষ্ঠানসমূহ (MFI) নিয়ন্ত্রণকারী সরকারি কর্তৃপক্ষ কোনটি?", options: ["BSEC", "MRA (Microcredit Regulatory Authority)", "IDRA", "BIDA"], answer: 1, explanation: "মাইক্রোক্রেডিট রেগুলেটরি অথরিটি (MRA) দেশের ক্ষুদ্রঋণ প্রতিষ্ঠানগুলো তদারকি করে।" },
+                    { id: 10, category: "প্রথম পেজ", question: "সরকারি ব্যয় ও রাজস্ব আয়ের মধ্যকার বিশাল ব্যবধান পূরণে সরকার সাধারণত কোন উৎস থেকে ঋণ নিলে মূল্যস্ফীতি বাড়ার ঝুঁকি থাকে?", options: ["সঞ্চয়পত্র বিক্রি", "বাংলাদেশ ব্যাংক থেকে সরাসরি ঋণ (টাকা ছাপানো)", "বৈদেশিক অনুদান", "বন্ড ইস্যু"], answer: 1, explanation: "কেন্দ্রীয় ব্যাংক থেকে সরাসরি ঋণ নিলে বাজারে মুদ্রা সরবরাহ বেড়ে মূল্যস্ফীতি উসকে দেয়।" },
+                    { id: 11, category: "প্রথম পেজ", question: "মিয়ানমারের চিন রাজ্যের সাথে বাংলাদেশের কোন জেলার সীমান্ত সংযোগ রয়েছে?", options: ["কক্সবাজার", "রাঙ্গামাটি ও বান্দরবান", "খাগড়াছড়ি", "সিলেট"], answer: 1, explanation: "বাংলাদেশের বান্দরবান ও রাঙ্গামাটি জেলার সাথে মিয়ানমারের চিন রাজ্যের সীমান্ত সংযোগ রয়েছে।" },
+                    { id: 12, category: "প্রথম পেজ", question: "পাসপোর্ট সূচকে কোনো দেশের অবস্থান মূলত কিসের ভিত্তিতে নির্ধারিত হয়?", options: ["দেশের মাথাপিছু আয়", "ভিসামুক্ত বা অন-অ্যারাইভাল ভিসায় ভ্রমণযোগ্য দেশের সংখ্যা", "পাসপোর্টধারী নাগরিকের সংখ্যা", "বৈদেশিক মুদ্রার রিজার্ভ"], answer: 1, explanation: "ভিসা ছাড়া বা অন-অ্যারাইভাল ভিসায় কতটি দেশে যাওয়া যায় তার ভিত্তিতে র‍্যাঙ্কিং করা হয়।" },
+                    { id: 13, category: "প্রথম পেজ", question: "আন্তর্জাতিক আইন অনুযায়ী যুদ্ধাপরাধ (War Crimes) বিচারের স্থায়ী আন্তর্জাতিক আদালত কোনটি?", options: ["ICJ", "ICC (International Criminal Court)", "PCA", "UNHRC"], answer: 1, explanation: "হেগ-ভিত্তিক আন্তর্জাতিক অপরাধ আদালত (ICC) ব্যক্তি পর্যায়ের যুদ্ধাপরাধের বিচার করে।" },
+                    { id: 14, category: "প্রথম পেজ", question: "বাংলাদেশের অর্থবছর কোন সময়কাল থেকে শুরু হয়ে কোন সময়কালে শেষ হয়?", options: ["১ জানুয়ারি - ৩১ ডিসেম্বর", "১ এপ্রিল - ৩১ মার্চ", "১ জুলাই - ৩০ জুন", "১ বৈশাখ - ৩০ চৈত্র"], answer: 2, explanation: "বাংলাদেশের অর্থবছর ১ জুলাই থেকে শুরু হয়ে পরের বছর ৩০ জুন শেষ হয়।" },
+                    { id: 15, category: "প্রথম পেজ", question: "স্বাস্থ্য খাতে ৬২ হাজার কোটি টাকার প্রকল্প বাস্তবায়িত হলে তা নিচের কোন লক্ষ্যমাত্রা অর্জনে সরাসরি সহায়ক হবে?", options: ["SDG-1", "SDG-3 (সুস্বাস্থ্য ও কল্যাণ)", "SDG-7", "SDG-13"], answer: 1, explanation: "SDG-3 হলো 'সবার জন্য সুস্বাস্থ্য ও কল্যাণ নিশ্চিত করা'।" },
+                    { id: 16, category: "সম্পাদকীয় ও মতামত", question: "বণিক বার্তার সম্পাদকীয় তথ্য অনুযায়ী, মূল্যস্ফীতি কমিয়ে কত শতাংশে নামিয়ে আনার লক্ষ্যমাত্রা নির্ধারণ করা হয়েছে?", options: ["৫ শতাংশ", "৬ শতাংশ", "৭ শতাংশ", "৭.৫ শতাংশ"], answer: 1, explanation: "সম্পাদকীয় বিশ্লেষণে মূল্যস্ফীতি ৬ শতাংশে নামিয়ে আনার লক্ষ্যমাত্রা আলোচিত হয়েছে।" },
+                    { id: 17, category: "সম্পাদকীয় ও মতামত", question: "সশস্ত্র সংঘাতে শিশুদের সুরক্ষা বিষয়ক জাতিসংঘের বিশেষ প্রতিবেদনের কত বছর পূর্তি উপলক্ষে সাম্প্রতিক প্রতিবেদনটি প্রকাশিত হয়েছে?", options: ["২০ বছর", "২৫ বছর", "৩০ বছর", "৪০ বছর"], answer: 2, explanation: "জাতিসংঘের 'Children and Armed Conflict' ম্যান্ডেটের ৩০ বছর পূর্তি উপলক্ষে প্রতিবেদনটি প্রকাশিত হয়েছে।" },
+                    { id: 18, category: "সম্পাদকীয় ও মতামত", question: "ড. জাহাঙ্গীর আলমের মতামত কলামে কোন কৃষিপণ্যের দরপতন ও কৃষকের সুরক্ষা নিয়ে আলোচনা করা হয়েছে?", options: ["পেঁয়াজ", "আলু", "টমেটো", "পাট"], answer: 1, explanation: "কৃষি অর্থনীতিবিদ ড. জাহাঙ্গীর আলম আলুর অস্বাভাবিক দরপতন ও কৃষকের ন্যায্যমূল্য নিয়ে লিখেছেন।" },
+                    { id: 19, category: "সম্পাদকীয় ও মতামত", question: "শাহরিয়ার আহমেদ চৌধুরীর নিবন্ধ অনুযায়ী, বাংলাদেশের কোন অঞ্চলে অফশোর বায়ুবিদ্যুৎ উৎপাদনের ব্যাপক সম্ভাবনা রয়েছে?", options: ["কাপ্তাই হ্রদ এলাকায়", "বঙ্গোপসাগর উপকূলীয় অঞ্চলে", "যমুনা নদীর চরাঞ্চলে", "সিলেটের হাওরাঞ্চলে"], answer: 1, explanation: "বঙ্গোপসাগরের উপকূলীয় অঞ্চলে অফশোর বায়ুবিদ্যুৎ স্থাপনের সম্ভাবনার কথা নিবন্ধে তুলে ধরা হয়েছে।" },
+                    { id: 20, category: "সম্পাদকীয় ও মতামত", question: "মূল্যস্ফীতি নিয়ন্ত্রণে কেন্দ্রীয় ব্যাংক যখন নীতি সুদহার (Policy Rate) বৃদ্ধি করে, তখন সেই নীতিকে কী বলা হয়?", options: ["সম্প্রসারণমূলক মুদ্রানীতি", "সংকোচনমূলক মুদ্রানীতি", "উদার রাজস্বনীতি", "ঘাটতি অর্থায়ন নীতি"], answer: 1, explanation: "বাজারে অর্থের প্রবাহ কমিয়ে মূল্যস্ফীতি নিয়ন্ত্রণের নীতিকে সংকোচনমূলক মুদ্রানীতি বলে।" },
+                    { id: 21, category: "সম্পাদকীয় ও মতামত", question: "জাতিসংঘের শিশু অধিকার সনদ (UNCRC) কোন সালে গৃহীত হয়েছিল?", options: ["১৯৭৯ সালে", "১৯৮৯ সালে", "১৯৯৫ সালে", "২০০০ সালে"], answer: 1, explanation: "১৯৮৯ সালের ২০ নভেম্বর শিশু অধিকার সনদ গৃহীত হয়।" },
+                    { id: 22, category: "সম্পাদকীয় ও মতামত", question: "মৌসুমি কৃষিপণ্য যেমন আলুর দরপতন রোধে নিচের কোন পদক্ষেপটি সবচেয়ে কার্যকর?", options: ["আমদানি শুল্ক কমানো", "আধুনিক হিমাগার নির্মাণ ও রপ্তানি প্রণোদনা", "কৃষি ঋণ বন্ধ করা", "সর্বোচ্চ খুচরা মূল্য নির্ধারণ"], answer: 1, explanation: "পর্যাপ্ত হিমাগার ও রপ্তানির সুযোগ তৈরি করলে কৃষকরা দরপতন থেকে রক্ষা পান।" },
+                    { id: 23, category: "সম্পাদকীয় ও মতামত", question: "'অফশোর উইন্ড পাওয়ার' (Offshore Wind Power) বলতে কী বোঝায়?", options: ["মরুভূমিতে স্থাপিত বায়ুকল", "সমুদ্রের পানির ওপর বা উপকূল থেকে দূরে সাগরে স্থাপিত বায়ুবিদ্যুৎ কেন্দ্র", "পাহাড়ের চূড়ায় স্থাপিত বিদ্যুৎ কেন্দ্র", "সৌর ও বায়ুর হাইব্রিড কেন্দ্র"], answer: 1, explanation: "সমুদ্রের বুকে প্রবাহিত শক্তিশালী বাতাসকে কাজে লাগিয়ে বিদ্যুৎ উৎপাদনকে অফশোর উইন্ড পাওয়ার বলে।" },
+                    { id: 24, category: "সম্পাদকীয় ও মতামত", question: "বাংলাদেশের 'ব্লু ইকোনমি' (সুনীল অর্থনীতি) নীতিমালার প্রধান ভিত্তি কোনটি?", options: ["নদীমাতৃক পর্যটন", "বঙ্গোপসাগরের সামুদ্রিক সম্পদ ও জ্বালানির টেকসই ব্যবহার", "মিঠাপানির মৎস্য চাষ", "আন্তর্জাতিক নৌ-ট্রানজিট"], answer: 1, explanation: "বঙ্গোপসাগরের খনিজ, মৎস্য ও নবায়নযোগ্য জ্বালানি সম্পদের টেকসই আহরণই সুনীল অর্থনীতির ভিত্তি।" },
+                    { id: 25, category: "সম্পাদকীয় ও মতামত", question: "সরবরাহ শৃঙ্খলের ত্রুটির কারণে যে মূল্যস্ফীতি ঘটে, অর্থনীতির ভাষায় তাকে কী বলা হয়?", options: ["Demand-Pull Inflation", "ব্যয়-বৃদ্ধিজনিত মূল্যস্ফীতি (Cost-Push)", "হাইপার ইনফ্লেশন", "স্ট্যাগফ্লেশন"], answer: 1, explanation: "উৎপাদন ও পরিবহন ব্যয় বৃদ্ধির কারণে সৃষ্ট মূল্যস্ফীতিকে Cost-Push Inflation বলে।" },
+                    { id: 26, category: "সম্পাদকীয় ও মতামত", question: "জাতিসংঘের কোন সংস্থা বিশ্বব্যাপী শিশুদের অধিকার ও জরুরি সুরক্ষায় প্রধান ভূমিকা পালন করে?", options: ["UNESCO", "UNICEF", "UNHCR", "UNDP"], answer: 1, explanation: "UNICEF শিশুদের অধিকার ও কল্যাণে কাজ করে।" },
+                    { id: 27, category: "সম্পাদকীয় ও মতামত", question: "বাংলাদেশ সরকারের দীর্ঘমেয়াদী পরিকল্পনায় ২০৪১ সালের মধ্যে নবায়নযোগ্য জ্বালানি থেকে কত শতাংশ বিদ্যুৎ উৎপাদনের লক্ষ্যমাত্রা রয়েছে?", options: ["১০ শতাংশ", "২০ শতাংশ", "৪০ শতাংশ", "৬০ শতাংশ"], answer: 2, explanation: "২০৪১ সালের মধ্যে ৪০ শতাংশ বিদ্যুৎ নবায়নযোগ্য উৎস থেকে উৎপাদনের লক্ষ্য রয়েছে।" },
+                    { id: 28, category: "আন্তর্জাতিক", question: "বিশ্ববাজারে বিটকয়েনের দর ৯ শতাংশ বৃদ্ধি পেয়ে কত মার্কিন ডলারে পৌঁছেছে?", options: ["৪২,০০০ ডলার", "৪৫,০০০ ডলার", "৪৭,০০০ ডলার", "৫০,০০০ ডলার"], answer: 2, explanation: "বিটকয়েনের দর ৯% বেড়ে ৪৭,০০০ মার্কিন ডলারে উঠেছে।" },
+                    { id: 29, category: "আন্তর্জাতিক", question: "সম্প্রতি নিচের কোন তিনটি দেশের শীর্ষ প্রতিষ্ঠানে বড় ধরনের সাইবার হামলা সংঘটিত হয়েছে?", options: ["যুক্তরাষ্ট্র, যুক্তরাজ্য ও জার্মানি", "দক্ষিণ কোরিয়া, জাপান ও দক্ষিণ আফ্রিকা", "চীন, রাশিয়া ও ভারত", "ফ্রান্স, ইতালি ও স্পেন"], answer: 1, explanation: "দক্ষিণ কোরিয়া, জাপান ও দক্ষিণ আফ্রিকার শীর্ষ প্রতিষ্ঠানে বড় ধরনের সাইবার হামলা চালানো হয়েছে।" },
+                    { id: 30, category: "আন্তর্জাতিক", question: "২০২৭ সালে বিশ্বের ৪১টি দেশের মানবিক সহায়তার জন্য জাতিসংঘ কত বিলিয়ন মার্কিন ডলার তহবিলের আবেদন জানিয়েছে?", options: ["২৫ বিলিয়ন ডলার", "৩২ বিলিয়ন ডলার", "৩৭ বিলিয়ন ডলার", "৪৫ বিলিয়ন ডলার"], answer: 2, explanation: "জাতিসংঘ ২০২৭ সালের জন্য ৩৭ বিলিয়ন ডলার চেয়েছে।" },
+                    { id: 31, category: "আন্তর্জাতিক", question: "জাতিসংঘের ৩৭ বিলিয়ন ডলারের মানবিক সহায়তা তহবিলের আবেদনটি কতটি দেশের জন্য করা হয়েছে?", options: ["৩১টি দেশ", "৩৫টি দেশ", "৪১টি দেশ", "৫০টি দেশ"], answer: 2, explanation: "তহবিলের আবেদনটি বিশ্বের সংকটাপন্ন ৪১টি দেশের মানুষের জন্য করা হয়েছে।" },
+                    { id: 32, category: "আন্তর্জাতিক", question: "সম্প্রতি প্যারিসে নিলামে তোলা সম্রাট নেপোলিয়ন বোনাপার্টের ঐতিহাসিক তরবারিটি কোন যুদ্ধের সাথে সম্পর্কিত?", options: ["ওয়াটারলু যুদ্ধ", "মারেঙ্গো যুদ্ধ", "অস্টারলিটজ যুদ্ধ", "ট্রাফালগার যুদ্ধ"], answer: 1, explanation: "তরবারিটি সম্রাট নেপোলিয়নের ঐতিহাসিক 'মারেঙ্গো' (Marengo) যুদ্ধের স্মৃতিবিজড়িত।" },
+                    { id: 33, category: "আন্তর্জাতিক", question: "ঐতিহাসিক 'মারেঙ্গো যুদ্ধ' (Battle of Marengo) কত সালে সংঘটিত হয়েছিল?", options: ["১৭৮৯ সালে", "১৮০০ সালে", "১৮০৫ সালে", "১৮১৫ সালে"], answer: 1, explanation: "১৮০০ সালের ১৪ জুন ইতালির মারেঙ্গোতে এই যুদ্ধ সংঘটিত হয়।" },
+                    { id: 34, category: "আন্তর্জাতিক", question: "বিটকয়েন কোন প্রযুক্তির ওপর ভিত্তি করে পরিচালিত একটি বিকেন্দ্রীকৃত ডিজিটাল মুদ্রা?", options: ["ক্লাউড কম্পিউটিং", "ব্লকচেইন (Blockchain)", "কোয়ান্টাম কম্পিউটিং", "ইন্টারনেট অব থিংস"], answer: 1, explanation: "বিটকয়েন ব্লকচেইন (Blockchain) প্রযুক্তির মাধ্যমে পরিচালিত হয়।" },
+                    { id: 35, category: "আন্তর্জাতিক", question: "জাতিসংঘের মানবিক সহায়তা সমন্বয়কারী প্রধান সংস্থার সংক্ষিপ্ত নাম কী?", options: ["UNCTAD", "UNOCHA", "UNIDO", "UNFPA"], answer: 1, explanation: "UNOCHA বৈশ্বিক মানবিক সহায়তা সমন্বয় করে।" },
+                    { id: 36, category: "আন্তর্জাতিক", question: "সাইবার হামলায় কম্পিউটার সিস্টেম লক করে মুক্তিপণ দাবি করার ম্যালওয়্যারকে কী বলা হয়?", options: ["স্পাইওয়্যার", "অ্যাডওয়্যার", "র‍্যানসমওয়্যার (Ransomware)", "ট্রোজান হর্স"], answer: 2, explanation: "তথ্য এনক্রিপ্ট করে মুক্তিপণ আদায়ের ম্যালওয়্যারকে র‍্যানসমওয়্যার বলে।" },
+                    { id: 37, category: "আন্তর্জাতিক", question: "সম্রাট নেপোলিয়ন বোনাপার্টের চূড়ান্ত পরাজয় ঘটেছিল কোন যুদ্ধে?", options: ["মারেঙ্গো যুদ্ধ", "লিপজিগ যুদ্ধ", "ওয়াটারলু যুদ্ধ", "বোরোডিনো যুদ্ধ"], answer: 2, explanation: "১৮১৫ সালের ১৮ জুন ওয়াটারলু যুদ্ধে নেপোলিয়ন চূড়ান্তভাবে পরাজিত হন।" },
+                    { id: 38, category: "আন্তর্জাতিক", question: "দক্ষিণ আফ্রিকার প্রশাসনিক রাজধানীর নাম কী?", options: ["কেপটাউন", "জোহানেসবার্গ", "প্রিটোরিয়া", "ব্লুমফন্টেইন"], answer: 2, explanation: "প্রিটোরিয়া হলো দক্ষিণ আফ্রিকার প্রশাসনিক রাজধানী।" },
+                    { id: 39, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "ব্যুরো অব ইকোনমিক রিসার্চ (BER)-এর গবেষণা অনুযায়ী, দেশের ক্ষুদ্রঋণ গ্রহীতাদের কত শতাংশ নারী?", options: ["৮৫.০ শতাংশ", "৮৮.৫ শতাংশ", "৯০.৫ শতাংশ", "৯৪.০ শতাংশ"], answer: 2, explanation: "BER-এর গবেষণায় উঠে এসেছে যে ক্ষুদ্রঋণ গ্রহীতাদের ৯০.৫ শতাংশই নারী।" },
+                    { id: 40, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "BER-এর গবেষণায় নারী ক্ষুদ্রঋণ গ্রহীতাদের ক্ষেত্রে কোন প্রধান সীমাবদ্ধতাটি চিহ্নিত করা হয়েছে?", options: ["ঋণের সুদের হার কম", "অর্থ ব্যয় ও সিদ্ধান্ত গ্রহণে নারীর নিয়ন্ত্রণ না থাকা", "ঋণ পরিশোধে অনীহা", "ব্যাংক হিসাব না থাকা"], answer: 1, explanation: "অধিকাংশ ক্ষেত্রে অর্থ ব্যয়ে নারীদের নিজস্ব নিয়ন্ত্রণ থাকে না।" },
+                    { id: 41, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "সরকারি-বেসরকারি অংশীদারত্বের (PPP) আওতায় কোন শিল্পগ্রুপ মাগুরা টেক্সটাইল মিলসে ৫০০ কোটি টাকা বিনিয়োগ করতে যাচ্ছে?", options: ["বসুন্ধরা গ্রুপ", "স্কয়ার গ্রুপ", "প্রাণ-আরএফএল গ্রুপ", "আকিজ গ্রুপ"], answer: 2, explanation: "প্রাণ-আরএফএল গ্রুপ PPP-এর আওতায় মাগুরা টেক্সটাইল মিলসে ৫০০ কোটি টাকা বিনিয়োগ করবে।" },
+                    { id: 42, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "মাগুরা টেক্সটাইল মিলসে প্রাণ-আরএফএল গ্রুপের প্রস্তাবিত বিনিয়োগের পরিমাণ কত?", options: ["৩০০ কোটি টাকা", "৪০০ কোটি টাকা", "৫০০ কোটি টাকা", "৭৫০ কোটি টাকা"], answer: 2, explanation: "বিনিয়োগের পরিমাণ ৫০০ কোটি টাকা নির্ধারিত হয়েছে।" },
+                    { id: 43, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "বাংলাদেশ ব্যাংক আন্তর্জাতিক কার্ডের মাধ্যমে একক লেনদেনে কত মার্কিন ডলার ব্যয়সীমার ব্যতিক্রমসমূহ স্পষ্ট করেছে?", options: ["২০০ ডলার", "৩০০ ডলার", "৫০০ ডলার", "১,০০০ ডলার"], answer: 1, explanation: "আন্তর্জাতিক কার্ডে একক লেনদেনে ৩০০ মার্কিন ডলার ব্যয়সীমার ব্যতিক্রম স্পষ্ট করেছে বাংলাদেশ ব্যাংক।" },
+                    { id: 44, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "বাংলাদেশ সিকিউরিটিজ অ্যান্ড এক্সচেঞ্জ কমিশন (BSEC) এসএমই প্ল্যাটফর্মে যোগ্য ব্যক্তি বিনিয়োগকারীদের ন্যূনতম বিনিয়োগসীমা কত টাকায় নামিয়েছে?", options: ["৫ লাখ টাকা", "১০ লাখ টাকা", "১৫ লাখ টাকা", "২০ লাখ টাকা"], answer: 1, explanation: "বিএসইসি ব্যক্তি বিনিয়োগকারীদের ন্যূনতম বিনিয়োগসীমা কমিয়ে ১০ লাখ টাকা নির্ধারণ করেছে।" },
+                    { id: 45, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "সম্প্রতি এবি ব্যাংকের ইস্যুকৃত পারপেচুয়াল বন্ডের (Perpetual Bond) কুপন রেট কত শতাংশ নির্ধারিত হয়েছে?", options: ["৮ শতাংশ", "৯ শতাংশ", "১০ শতাংশ", "১২ শতাংশ"], answer: 2, explanation: "এবি ব্যাংকের পারপেচুয়াল বন্ডের কুপন রেট ১০ শতাংশ নির্ধারিত হয়েছে।" },
+                    { id: 46, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "পুঁজিবাজারে 'পারপেচুয়াল বন্ড' (Perpetual Bond)-এর প্রধান বৈশিষ্ট্য কী?", options: ["এর মেয়াদ মাত্র ১ বছর", "এর কোনো নির্দিষ্ট মেয়াদপূর্তি তারিখ (Maturity Date) থাকে না", "এটি শুধুমাত্র বিদেশিরা কিনতে পারে", "এতে কোনো সুদ দেওয়া হয় না"], answer: 1, explanation: "পারপেচুয়াল বন্ড হলো চিরস্থায়ী বন্ড, যার কোনো নির্দিষ্ট মেয়াদপূর্তি তারিখ থাকে না।" },
+                    { id: 47, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "বাংলাদেশে ক্ষুদ্রঋণ প্রতিষ্ঠানসমূহ (MFI) নিয়ন্ত্রণকারী সরকারি কর্তৃপক্ষ কোনটি?", options: ["BSEC", "MRA (Microcredit Regulatory Authority)", "IDRA", "BIDA"], answer: 1, explanation: "মাইক্রোক্রেডিট রেগুলেটরি অথরিটি (MRA) দেশের ক্ষুদ্রঋণ প্রতিষ্ঠানগুলো তদারকি করে।" },
                     { id: 48, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "PPP-এর পূর্ণরূপ কী?", options: ["Public Private Partnership", "Private Public Program", "Public Policy Planning", "Primary Private Production"], answer: 0, explanation: "PPP হলো Public Private Partnership বা সরকারি-বেসরকারি অংশীদারত্ব।" },
-                    { id: 49, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "বাংলাদেশের পুঁজিবাজার নিয়ন্ত্রক সংস্থা BSEC কোন সালে প্রতিষ্ঠিত হয়?", options: ["১৯৯১ সালে", "১৯৯৩ সালে", "১৯৯৬ সালে", "২০০১ সালে"], answer: 1, explanation: "BSEC ১৯৯৩ সালের ৮ জুন প্রতিষ্ঠিত হয়।" },
-                    { id: 50, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "কোনো দেশের বৈদেশিক মুদ্রার রিজার্ভ থেকে নাগরিকদের বিদেশে ভ্রমণ বা কেনাকাটার জন্য বার্ষিক সর্বোচ্চ অনুমোদিত কোটাকে কী বলা হয়?", options: ["রেমিট্যান্স কোটা", "ট্রাভেল কোটা (Travel Quota)", "ইমপোর্ট এলসি কোটা", "ক্যাপিটাল অ্যাকাউন্ট"], answer: 1, explanation: "বিদেশ ভ্রমণ ও আন্তর্জাতিক কার্ড ব্যবহারের বার্ষিক বৈদেশিক মুদ্রা সীমাকে ট্রাভেল কোটা বলে।" }
+                    { id: 49, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "বাংলাদেশের পুঁজিবাজার নিয়ন্ত্রক সংস্থা BSEC কোন সালে প্রতিষ্ঠিত হয়?", options: ["১৯৯১ সালে", "১৯৯৩ সালে", "১৯৯৬ সালে", "২০০১ সালে"], answer: 1, explanation: "BSEC ১৯৯৩ সালের ৮ জুন প্রতিষ্ঠিত হয়।" },
+                    { id: 50, category: "অর্থনৈতিক ও পুঁজিবাজার", question: "কোনো দেশের বৈদেশিক মুদ্রার রিজার্ভ থেকে নাগরিকদের বিদেশে ভ্রমণ বা কেনাকাটার জন্য বার্ষিক সর্বোচ্চ অনুমোদিত কোটাকে কী বলা হয়?", options: ["রেমিট্যান্স কোটা", "ট্রাভেল কোটা (Travel Quota)", "ইমপোর্ট এলসি কোটা", "ক্যাপিটাল অ্যাকাউন্ট"], answer: 1, explanation: "বিদেশ ভ্রমণ ও আন্তর্জাতিক কার্ড ব্যবহারের বার্ষিক বৈদেশিক মুদ্রা সীমাকে ট্রাভেল কোটা বলে।" }
                 ],
                 written: [
-                    { q: "১. ২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে সরকারি ব্যয় ও রাজস্ব প্রবৃদ্ধির মধ্যকার অসামঞ্জস্যতা অর্থনীতিতে কী ধরনের চাপ সৃষ্টি করতে পারে?", a: "প্রথম প্রান্তিকে সরকারি ব্যয় ৩০% বাড়লেও রাজস্ব প্রবৃদ্ধি মাত্র ০.৪% হওয়ায় বাজেট ঘাটতি প্রকট হওয়ার ঝুঁকি তৈরি হয়েছে। এর ফলে ব্যাংক ব্যবস্থা থেকে অতিরিক্ত ঋণ নিলে বেসরকারি খাতে ঋণপ্রবাহ (Crowding-out effect) কমে যাবে এবং মূল্যস্ফীতি বাড়বে।" },
-                    { q: "২. '৩৬০-ডিগ্রি পাসপোর্ট সূচক' কী এবং এতে বাংলাদেশের ৪ ধাপ পিছিয়ে ১৫২তম হওয়ার মূল কারণ কী?", a: "এটি কোনো দেশের পাসপোর্টের বৈশ্বিক ভ্রমণ সক্ষমতা পরিমাপক আন্তর্জাতিক সূচক। ভিসামুক্ত ও অন-অ্যারাইভাল ভিসা সুবিধা সীমিত হওয়া এবং অভিবাসন প্রক্রিয়ায় কড়াকড়ির কারণে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৫২তম হয়েছে।" },
-                    { q: "৩. মিয়ানমারের চিন রাজ্যের সংঘাত এবং কেএনএফ (KNF)-এর তৎপরতা কীভাবে বাংলাদেশের জাতীয় নিরাপত্তাকে প্রভাবিত করছে?", a: "সীমান্ত এলাকায় অনুপ্রবেশ, অস্ত্র চোরাচালান এবং পার্বত্য চট্টগ্রামে কেএনএফের সশস্ত্র তৎপরতা আঞ্চলিক অখণ্ডতা ও সীমান্ত নিরাপত্তার জন্য সরাসরি হুমকি সৃষ্টি করেছে।" },
-                    { q: "৪. জর্ডান সম্মেলনে যুদ্ধাপরাধ তদন্তে বাংলাদেশের রাষ্ট্রপতির আহ্বানের কূটনৈতিক তাৎপর্য ব্যাখ্যা করুন।", a: "সংবিধানের ২৫ নম্বর অনুচ্ছেদ অনুযায়ী বাংলাদেশ আন্তর্জাতিক আইনের প্রতি শ্রদ্ধাশীল। জর্ডান সম্মেলনে যুদ্ধাপরাধের নিরপেক্ষ তদন্তের আহ্বান জানিয়ে বাংলাদেশ বিশ্ব শান্তি ও মানবাধিকারের পক্ষে তার নীতিগত অবস্থান পুনর্ব্যক্ত করেছে।" },
-                    { q: "৫. একনেক অনুমোদিত স্বাস্থ্য খাতের ৬২ হাজার কোটি টাকার প্রকল্প বাস্তবায়নে প্রধান চ্যালেঞ্জগুলো কী কী?", a: "প্রকল্প বাস্তবায়নে দীর্ঘসূত্রতা ও ব্যয় বৃদ্ধি রোধ, চিকিৎসা সরঞ্জাম ক্রয়ে স্বচ্ছতা নিশ্চিত করা এবং প্রান্তিক পর্যায়ে দক্ষ চিকিৎসক ও নার্স পদায়ন করা।" },
-                    { q: "৬. মূল্যস্ফীতি ৬ শতাংশে নামিয়ে আনতে শুধু মুদ্রানীতি কেন যথেষ্ট নয়? বাজার ব্যবস্থাপনার ভূমিকা লিখুন।", a: "বাংলাদেশে মূল্যস্ফীতির বড় অংশ সরবরাহ-জনিত। তাই নীতি সুদহার বৃদ্ধির পাশাপাশি মধ্যস্বত্বভোগীদের সিন্ডিকেট ভাঙা, পরিবহন চাঁদাবাজি বন্ধ এবং নিত্যপণ্যের নিরবচ্ছিন্ন সরবরাহ নিশ্চিত করা জরুরি।" },
-                    { q: "৭. জাতিসংঘের 'চিলড্রেন অ্যান্ড আর্মড কনফ্লিক্ট' প্রতিবেদনের ৩০ বছর পূর্তিতে উঠে আসা প্রধান উদ্বেগ কী?", a: "গত তিন দশকে সশস্ত্র সংঘাতে শিশু হত্যা, পঙ্গুত্ববরণ, শিশুসৈনিক হিসেবে ব্যবহার এবং শিক্ষা ও স্বাস্থ্য প্রতিষ্ঠানে হামলার ঘটনা আশঙ্কাজনকভাবে বেড়েছে।" },
-                    { q: "৮. ড. জাহাঙ্গীর আলমের বিশ্লেষণ অনুযায়ী আলুর দরপতন রোধে এবং কৃষকের সুরক্ষায় কী পদক্ষেপ নেওয়া জরুরি?", a: "উৎপাদন মৌসুমে সরকারিভাবে ন্যায্যমূল্যে আলু ক্রয়, উপজেলা পর্যায়ে আধুনিক হিমাগার নির্মাণ, প্রক্রিয়াজাত শিল্প গড়ে তোলা এবং আলু রপ্তানিতে নগদ প্রণোদনা দেওয়া জরুরি।" },
-                    { q: "৯. 'অফশোর উইন্ড পাওয়ার' কী? বঙ্গোপসাগরে এর সম্ভাবনা বাংলাদেশের জ্বালানি নিরাপত্তায় কীভাবে ভূমিকা রাখতে পারে?", a: "সমুদ্রের বক্ষে স্থাপিত বায়ুকলের মাধ্যমে বিদ্যুৎ উৎপাদনই অফশোর উইন্ড পাওয়ার। বঙ্গোপসাগরের উপকূলে বাতাসের গতিবেগ অনুকূল হওয়ায় এটি জীবাশ্ম জ্বালানির ওপর নির্ভরতা কমাতে পারে।" },
-                    { q: "১০. বিশ্ববাজারে বিটকয়েনের দর ৯% বেড়ে ৪৭,০০০ ডলারে ওঠার পেছনের অর্থনৈতিক কারণ কী?", a: "বৈশ্বিক কেন্দ্রীয় ব্যাংকগুলোর সুদের হার কমানোর প্রত্যাশা এবং প্রাতিষ্ঠানিক বিনিয়োগকারীদের ডিজিটাল সম্পদে পুঁজি স্থানান্তরের ফলে বিটকয়েনের দাম বৃদ্ধি পেয়েছে।" },
-                    { q: "১১. দক্ষিণ কোরিয়া, জাপান ও দক্ষিণ আফ্রিকায় সাম্প্রতিক সাইবার হামলা থেকে বাংলাদেশের আর্থিক খাতের শিক্ষণীয় কী?", a: "ব্যাংক ও আর্থিক প্রতিষ্ঠানগুলোর ফায়ারওয়াল শক্তিশালী করা, নিয়মিত সিকিউরিটি অডিট এবং সাইবার ইমার্জেন্সি রেসপন্স টিম (CIRT) সক্রিয় রাখা অপরিহার্য।" },
-                    { q: "১২. ২০২৭ সালের জন্য জাতিসংঘ কেন ৪১টি দেশের মানবিক সহায়তায় ৩৭ বিলিয়ন ডলার তহবিল চেয়েছে?", a: "দীর্ঘস্থায়ী যুদ্ধ, জলবায়ু পরিবর্তন ও চরম খাদ্য নিরাপত্তাহীনতার শিকার ৪১টি দেশের প্রায় ১৯ কোটি বিপন্ন মানুষের জরুরি খাদ্য, আশ্রয় ও চিকিৎসা নিশ্চিত করতে এই তহবিল চাওয়া হয়েছে।" },
-                    { q: "১৩. ঐতিহাসিক 'মারেঙ্গো যুদ্ধ' (১৮০০) ইউরোপের ইতিহাসে কেন গুরুত্বপূর্ণ?", a: "এই যুদ্ধে অস্ট্রিয়ান বাহিনীকে পরাজিত করার মাধ্যমে নেপোলিয়ন বোনাপার্ট উত্তর ইতালিতে ফরাসি আধিপত্য সুসংহত করেন।" },
-                    { q: "১৪. BER-এর গবেষণা অনুযায়ী ক্ষুদ্রঋণ গ্রহীতাদের ৯০.৫% নারী হওয়া সত্ত্বেও প্রকৃত নারীর ক্ষমতায়ন কেন ব্যাহত হচ্ছে?", a: "নারীরা ঋণের আবেদনকারী ও কিস্তি পরিশোধের দায়িত্বে থাকলেও ঋণের অর্থ পরিবারের পুরুষ সদস্যরা ব্যয় করেন; অর্থনৈতিক সিদ্ধান্ত গ্রহণে নারীর নিয়ন্ত্রণ না থাকায় ক্ষমতায়ন ব্যাহত হচ্ছে।" },
-                    { q: "১৫. পিপিপি (PPP)-এর আওতায় মাগুরা টেক্সটাইল মিলসে প্রাণ-আরএফএল গ্রুপের ৫০০ কোটি টাকা বিনিয়োগের সুফল কী হবে?", a: "বন্ধ থাকা রাষ্ট্রায়ত্ত মিলটি আধুনিক প্রযুক্তিতে চালু হবে, বিপুল কর্মসংস্থান সৃষ্টি হবে, সরকারের রাজস্ব আয় বাড়বে এবং দেশীয় বস্ত্র খাতের সক্ষমতা বৃদ্ধি পাবে।" },
-                    { q: "১৬. আন্তর্জাতিক কার্ডে ৩০০ ডলার ব্যয়সীমার ব্যতিক্রম স্পষ্ট করে বাংলাদেশ ব্যাংকের সার্কুলারের উদ্দেশ্য কী?", a: "বৈদেশিক মুদ্রার অপচয় রোধের পাশাপাশি বিদেশে জরুরি চিকিৎসা, উচ্চশিক্ষা ও বৈধ অনলাইন সেবার পেমেন্ট নির্বিঘ্ন করতেই এই নিয়ম স্পষ্ট করা হয়েছে।" },
-                    { q: "১৭. পুঁজিবাজারের এসএমই প্ল্যাটফর্মে ব্যক্তি বিনিয়োগকারীদের বিনিয়োগসীমা ৩০ লাখ থেকে ১০ লাখ টাকায় নামানোর প্রভাব কী?", a: "ক্ষুদ্র ও মাঝারি অনেক বিনিয়োগকারী এসএমই প্ল্যাটফর্মে বিনিয়োগের সুযোগ পাবেন, ফলে বাজারে তারল্য বাড়বে।" },
-                    { q: "১৮. 'পারপেচুয়াল বন্ড' কী এবং এবি ব্যাংকের ১০% কুপন রেটের বন্ডটি ব্যাংকের জন্য কীভাবে সহায়ক?", a: "এটি একটি চিরস্থায়ী ঋণপত্র যার নির্দিষ্ট মেয়াদপূর্তি তারিখ নেই। এবি ব্যাংক এই বন্ড ইস্যু করে তার অতিরিক্ত টিয়ার-১ মূলধন ভিত্তি শক্তিশালী করতে পারবে।" },
-                    { q: "১৯. ব্যাসেল-৩ (Basel-III) নীতিমালা অনুযায়ী ব্যাংকগুলোর মূলধন পর্যাপ্ততা (CAR) কেন গুরুত্বপূর্ণ?", a: "আর্থিক ঝুঁকি মোকাবিলা, আমানতকারীদের সুরক্ষা এবং অর্থনৈতিক ধাক্কা সামলে ব্যাংককে দেউলিয়া হওয়া থেকে রক্ষা করতে মূলধন সংরক্ষণ অত্যন্ত গুরুত্বপূর্ণ।" },
-                    { q: "২০. বিসিএস প্রস্তুতিতে দৈনিক সংবাদপত্র পাঠের ক্ষেত্রে কোন বিষয়গুলো বর্জন করা উচিত এবং কেন?", a: "স্থানীয় ক্রাইম নিউজ, বিনোদন সংবাদ, সাধারণ সড়ক দুর্ঘটনা ও বাণিজ্যিক বিজ্ঞাপন বর্জন করা উচিত; কারণ এগুলো সিলেবাসের অন্তর্ভুক্ত নয়।" }
+                    { q: "১. ২০২৬-২৭ অর্থবছরের প্রথম প্রান্তিকে সরকারি ব্যয় ও রাজস্ব প্রবৃদ্ধির মধ্যকার অসামঞ্জস্যতা অর্থনীতিতে কী ধরনের চাপ সৃষ্টি করতে পারে?", a: "প্রথম প্রান্তিকে সরকারি ব্যয় ৩০% বাড়লেও রাজস্ব প্রবৃদ্ধি মাত্র ০.৪% হওয়ায় বাজেট ঘাটতি প্রকট হওয়ার ঝুঁকি তৈরি হয়েছে। এর ফলে ব্যাংক ব্যবস্থা থেকে অতিরিক্ত ঋণ নিলে বেসরকারি খাতে ঋণপ্রবাহ (Crowding-out effect) কমে যাবে এবং মূল্যস্ফীতি বাড়বে।" },
+                    { q: "২. '৩৬০-ডিগ্রি পাসপোর্ট সূচক' কী এবং এতে বাংলাদেশের ৪ ধাপ পিছিয়ে ১৫২তম হওয়ার মূল কারণ কী?", a: "এটি কোনো দেশের পাসপোর্টের বৈশ্বিক ভ্রমণ সক্ষমতা পরিমাপক আন্তর্জাতিক সূচক। ভিসামুক্ত ও অন-অ্যারাইভাল ভিসা সুবিধা সীমিত হওয়া এবং অভিবাসন প্রক্রিয়ায় কড়াকড়ির কারণে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৫২তম হয়েছে।" },
+                    { q: "৩. মিয়ানমারের চিন রাজ্যের সংঘাত এবং কেএনএফ (KNF)-এর তৎপরতা কীভাবে বাংলাদেশের জাতীয় নিরাপত্তাকে প্রভাবিত করছে?", a: "সীমান্ত এলাকায় অনুপ্রবেশ, অস্ত্র চোরাচালান এবং পার্বত্য চট্টগ্রামে কেএনএফের সশস্ত্র তৎপরতা আঞ্চলিক অখণ্ডতা ও সীমান্ত নিরাপত্তার জন্য সরাসরি হুমকি সৃষ্টি করেছে।" },
+                    { q: "৪. জর্ডান সম্মেলনে যুদ্ধাপরাধ তদন্তে বাংলাদেশের রাষ্ট্রপতির আহ্বানের কূটনৈতিক তাৎপর্য ব্যাখ্যা করুন।", a: "সংবিধানের ২৫ নম্বর অনুচ্ছেদ অনুযায়ী বাংলাদেশ আন্তর্জাতিক আইনের প্রতি শ্রদ্ধাশীল। জর্ডান সম্মেলনে যুদ্ধাপরাধের নিরপেক্ষ তদন্তের আহ্বান জানিয়ে বাংলাদেশ বিশ্ব শান্তি ও মানবাধিকারের পক্ষে তার নীতিগত অবস্থান পুনর্ব্যক্ত করেছে।" },
+                    { q: "৫. একনেক অনুমোদিত স্বাস্থ্য খাতের ৬২ হাজার কোটি টাকার প্রকল্প বাস্তবায়নে প্রধান চ্যালেঞ্জগুলো কী কী?", a: "প্রকল্প বাস্তবায়নে দীর্ঘসূত্রতা ও ব্যয় বৃদ্ধি রোধ, চিকিৎসা সরঞ্জাম ক্রয়ে স্বচ্ছতা নিশ্চিত করা এবং প্রান্তিক পর্যায়ে দক্ষ চিকিৎসক ও নার্স পদায়ন করা।" },
+                    { q: "৬. মূল্যস্ফীতি ৬ শতাংশে নামিয়ে আনতে শুধু মুদ্রানীতি কেন যথেষ্ট নয়? বাজার ব্যবস্থাপনার ভূমিকা লিখুন।", a: "বাংলাদেশে মূল্যস্ফীতির বড় অংশ সরবরাহ-জনিত। তাই নীতি সুদহার বৃদ্ধির পাশাপাশি মধ্যস্বত্বভোগীদের সিন্ডিকেট ভাঙা, পরিবহন চাঁদাবাজি বন্ধ এবং নিত্যপণ্যের নিরবচ্ছিন্ন সরবরাহ নিশ্চিত করা জরুরি।" },
+                    { q: "৭. জাতিসংঘের 'চিলড্রেন অ্যান্ড আর্মড কনফ্লিক্ট' প্রতিবেদনের ৩০ বছর পূর্তিতে উঠে আসা প্রধান উদ্বেগ কী?", a: "গত তিন দশকে সশস্ত্র সংঘাতে শিশু হত্যা, পঙ্গুত্ববরণ, শিশুসৈনিক হিসেবে ব্যবহার এবং শিক্ষা ও স্বাস্থ্য প্রতিষ্ঠানে হামলার ঘটনা আশঙ্কাজনকভাবে বেড়েছে।" },
+                    { q: "৮. ড. জাহাঙ্গীর আলমের বিশ্লেষণ অনুযায়ী আলুর দরপতন রোধে এবং কৃষকের সুরক্ষায় কী পদক্ষেপ নেওয়া জরুরি?", a: "উৎপাদন মৌসুমে সরকারিভাবে ন্যায্যমূল্যে আলু ক্রয়, উপজেলা পর্যায়ে আধুনিক হিমাগার নির্মাণ, প্রক্রিয়াজাত শিল্প গড়ে তোলা এবং আলু রপ্তানিতে নগদ প্রণোদনা দেওয়া জরুরি।" },
+                    { q: "৯. 'অফশোর উইন্ড পাওয়ার' কী? বঙ্গোপসাগরে এর সম্ভাবনা বাংলাদেশের জ্বালানি নিরাপত্তায় কীভাবে ভূমিকা রাখতে পারে?", a: "সমুদ্রের বক্ষে স্থাপিত বায়ুকলের মাধ্যমে বিদ্যুৎ উৎপাদনই অফশোর উইন্ড পাওয়ার। বঙ্গোপসাগরের উপকূলে বাতাসের গতিবেগ অনুকূল হওয়ায় এটি জীবাশ্ম জ্বালানির ওপর নির্ভরতা কমাতে পারে।" },
+                    { q: "১০. বিশ্ববাজারে বিটকয়েনের দর ৯% বেড়ে ৪৭,০০০ ডলারে ওঠার পেছনের অর্থনৈতিক কারণ কী?", a: "বৈশ্বিক কেন্দ্রীয় ব্যাংকগুলোর সুদের হার কমানোর প্রত্যাশা এবং প্রাতিষ্ঠানিক বিনিয়োগকারীদের ডিজিটাল সম্পদে পুঁজি স্থানান্তরের ফলে বিটকয়েনের দাম বৃদ্ধি পেয়েছে।" },
+                    { q: "১১. দক্ষিণ কোরিয়া, জাপান ও দক্ষিণ আফ্রিকায় সাম্প্রতিক সাইবার হামলা থেকে বাংলাদেশের আর্থিক খাতের শিক্ষণীয় কী?", a: "ব্যাংক ও আর্থিক প্রতিষ্ঠানগুলোর ফায়ারওয়াল শক্তিশালী করা, নিয়মিত সিকিউরিটি অডিট এবং সাইবার ইমার্জেন্সি রেসপন্স টিম (CIRT) সক্রিয় রাখা অপরিহার্য।" },
+                    { q: "১২. ২০২৭ সালের জন্য জাতিসংঘ কেন ৪১টি দেশের মানবিক সহায়তায় ৩৭ বিলিয়ন ডলার তহবিল চেয়েছে?", a: "দীর্ঘস্থায়ী যুদ্ধ, জলবায়ু পরিবর্তন ও চরম খাদ্য নিরাপত্তাহীনতার শিকার ৪১টি দেশের প্রায় ১৯ কোটি বিপন্ন মানুষের জরুরি খাদ্য, আশ্রয় ও চিকিৎসা নিশ্চিত করতে এই তহবিল চাওয়া হয়েছে।" },
+                    { q: "১৩. ঐতিহাসিক 'মারেঙ্গো যুদ্ধ' (১৮০০) ইউরোপের ইতিহাসে কেন গুরুত্বপূর্ণ?", a: "এই যুদ্ধে অস্ট্রিয়ান বাহিনীকে পরাজিত করার মাধ্যমে নেপোলিয়ন বোনাপার্ট উত্তর ইতালিতে ফরাসি আধিপত্য সুসংহত করেন।" },
+                    { q: "১৪. BER-এর গবেষণা অনুযায়ী ক্ষুদ্রঋণ গ্রহীতাদের ৯০.৫% নারী হওয়া সত্ত্বেও প্রকৃত নারীর ক্ষমতায়ন কেন ব্যাহত হচ্ছে?", a: "নারীরা ঋণের আবেদনকারী ও কিস্তি পরিশোধের দায়িত্বে থাকলেও ঋণের অর্থ পরিবারের পুরুষ সদস্যরা ব্যয় করেন; অর্থনৈতিক সিদ্ধান্ত গ্রহণে নারীর নিয়ন্ত্রণ না থাকায় ক্ষমতায়ন ব্যাহত হচ্ছে।" },
+                    { q: "১৫. পিপিপি (PPP)-এর আওতায় মাগুরা টেক্সটাইল মিলসে প্রাণ-আরএফএল গ্রুপের ৫০০ কোটি টাকা বিনিয়োগের সুফল কী হবে?", a: "বন্ধ থাকা রাষ্ট্রায়ত্ত মিলটি আধুনিক প্রযুক্তিতে চালু হবে, বিপুল কর্মসংস্থান সৃষ্টি হবে, সরকারের রাজস্ব আয় বাড়বে এবং দেশীয় বস্ত্র খাতের সক্ষমতা বৃদ্ধি পাবে।" },
+                    { q: "১৬. আন্তর্জাতিক কার্ডে ৩০০ ডলার ব্যয়সীমার ব্যতিক্রম স্পষ্ট করে বাংলাদেশ ব্যাংকের সার্কুলারের উদ্দেশ্য কী?", a: "বৈদেশিক মুদ্রার অপচয় রোধের পাশাপাশি বিদেশে জরুরি চিকিৎসা, উচ্চশিক্ষা ও বৈধ অনলাইন সেবার পেমেন্ট নির্বিঘ্ন করতেই এই নিয়ম স্পষ্ট করা হয়েছে।" },
+                    { q: "১৭. পুঁজিবাজারের এসএমই প্ল্যাটফর্মে ব্যক্তি বিনিয়োগকারীদের বিনিয়োগসীমা ৩০ লাখ থেকে ১০ লাখ টাকায় নামানোর প্রভাব কী?", a: "ক্ষুদ্র ও মাঝারি অনেক বিনিয়োগকারী এসএমই প্ল্যাটফর্মে বিনিয়োগের সুযোগ পাবেন, ফলে বাজারে তারল্য বাড়বে।" },
+                    { q: "১৮. 'পারপেচুয়াল বন্ড' কী এবং এবি ব্যাংকের ১০% কুপন রেটের বন্ডটি ব্যাংকের জন্য কীভাবে সহায়ক?", a: "এটি একটি চিরস্থায়ী ঋণপত্র যার নির্দিষ্ট মেয়াদপূর্তি তারিখ নেই। এবি ব্যাংক এই বন্ড ইস্যু করে তার অতিরিক্ত টিয়ার-১ মূলধন ভিত্তি শক্তিশালী করতে পারবে।" },
+                    { q: "১৯. ব্যাসেল-৩ (Basel-III) নীতিমালা অনুযায়ী ব্যাংকগুলোর মূলধন পর্যাপ্ততা (CAR) কেন গুরুত্বপূর্ণ?", a: "আর্থিক ঝুঁকি মোকাবিলা, আমানতকারীদের সুরক্ষা এবং অর্থনৈতিক ধাক্কা সামলে ব্যাংককে দেউলিয়া হওয়া থেকে রক্ষা করতে মূলধন সংরক্ষণ অত্যন্ত গুরুত্বপূর্ণ।" },
+                    { q: "২০. বিসিএস প্রস্তুতিতে দৈনিক সংবাদপত্র পাঠের ক্ষেত্রে কোন বিষয়গুলো বর্জন করা উচিত এবং কেন?", a: "স্থানীয় ক্রাইম নিউজ, বিনোদন সংবাদ, সাধারণ সড়ক দুর্ঘটনা ও বাণিজ্যিক বিজ্ঞাপন বর্জন করা উচিত; কারণ এগুলো সিলেবাসের অন্তর্ভুক্ত নয়।" }
                 ]
             },
 
@@ -436,119 +455,119 @@
                 overview: [
                     {
                         id: "front_page",
-                        title: "প্রথম পাতা ও জাতীয় (পৃষ্ঠা ১–৪)",
+                        title: "প্রথম পাতা ও জাতীয় (পৃষ্ঠা ১–৪)",
                         items: [
-                            { title: "গঙ্গা পানিবণ্টন চুক্তি নবায়ন: ১২ ডিসেম্বর ২০২৬ শেষ হচ্ছে ৩০ বছরের মেয়াদ", tag: "পানি কূটনীতি", summary: "১৯৯৬ সালের ১২ ডিসেম্বর স্বাক্ষরিত গঙ্গা চুক্তির মেয়াদ ১২ ডিসেম্বর ২০২৬ শেষ হচ্ছে। বাংলাদেশের পানিসম্পদমন্ত্রী শহীদ উদ্দীন চৌধুরী এ্যানির চিঠির জবাবে ভারতের মন্ত্রী সি আর পাতিল যৌথ নদী কমিশনের (JRC) কথা উল্লেখ করলেও নবায়ন নিয়ে সুনির্দিষ্ট বক্তব্য দেননি।", bcsNote: "গঙ্গা চুক্তির ১১ ও ১২ অনুচ্ছেদ এবং শুষ্ক মৌসুমের হিস্যা অত্যন্ত গুরুত্বপূর্ণ।" },
-                            { title: "আকাশসীমা লঙ্ঘন ও প্রতিরোধ: ৯টি ভারতীয় UAV প্রতিহত করল বিমানবাহিনী", tag: "প্রতিরক্ষা", summary: "৭ ডিসেম্বর সীমান্তের পশ্চিম ও উত্তর-পশ্চিম দিক থেকে ভারতের ৯টি আনম্যানড এরিয়াল ভেহিকল (UAV) বাংলাদেশের আকাশসীমায় প্রবেশ করলে বিমানবাহিনীর রাডার তা শনাক্ত করে ও প্রতিহত করে (আইএসপিআর)।", bcsNote: "জাতীয় সার্বভৌমত্ব ও আকাশসীমা সুরক্ষা।" },
-                            { title: "পার্বত্য চট্টগ্রাম নিরাপত্তা: সেনা ক্যাম্প পরিদর্শনে সেনাপ্রধান ও বম কাউন্সিলের কমিটি", tag: "পার্বত্য চট্টগ্রাম", summary: "কেএনএফের হামলা ও অপহরণের ঘটনায় সেনাপ্রধান জেনারেল ওয়াকার-উজ-জামান সেনা ক্যাম্প পরিদর্শন করেছেন। বম সোশ্যাল কাউন্সিল (BSC) জিম্মি উদ্ধারে ৪ সদস্যের কমিটি গঠন করেছে।", bcsNote: "পার্বত্য শান্তি চুক্তি ও আঞ্চলিক নিরাপত্তা।" },
-                            { title: "নৌবাহিনীর আধুনিকায়ন: যুক্ত হচ্ছে জরিপ জাহাজ 'এইচএমএস এন্টারপ্রাইজ'", tag: "নৌবাহিনী", summary: "পতেঙ্গায় নেভাল একাডেমির কুচকাওয়াজে প্রধানমন্ত্রী তারেক রহমান 'মেড ইন বাংলাদেশ' প্রতিরক্ষা শিল্প গড়ে তোলার আহ্বান জানান। যুক্তরাষ্ট্র থেকে জরিপ জাহাজ 'এইচএমএস এন্টারপ্রাইজ' শীঘ্রই যুক্ত হচ্ছে।", bcsNote: "ব্লু ইকোনমি ও নৌবাহিনীর মূলমন্ত্র।" },
-                            { title: "বিচারকদের নতুন বেতন কাঠামো: সিনিয়র জেলা জজের মূল বেতন ১ লাখ ৫৬ হাজার টাকা", tag: "বিচার বিভাগ", summary: "মন্ত্রিসভায় জুডিশিয়াল সার্ভিস পে-কমিশনের সুপারিশ অনুমোদিত হয়েছে (১ জুলাই ২০২৬ থেকে কার্যকর)।", bcsNote: "বিচার বিভাগের স্বাধীনতা ও প্রশাসন।" }
+                            { title: "গঙ্গা পানিবণ্টন চুক্তি নবায়ন: ১২ ডিসেম্বর ২০২৬ শেষ হচ্ছে ৩০ বছরের মেয়াদ", tag: "পানি কূটনীতি", summary: "১৯৯৬ সালের ১২ ডিসেম্বর স্বাক্ষরিত গঙ্গা চুক্তির মেয়াদ ১২ ডিসেম্বর ২০২৬ শেষ হচ্ছে। বাংলাদেশের পানিসম্পদমন্ত্রী শহীদ উদ্দীন চৌধুরী এ্যানির চিঠির জবাবে ভারতের মন্ত্রী সি আর পাতিল যৌথ নদী কমিশনের (JRC) কথা উল্লেখ করলেও নবায়ন নিয়ে সুনির্দিষ্ট বক্তব্য দেননি।", bcsNote: "গঙ্গা চুক্তির ১১ ও ১২ অনুচ্ছেদ এবং শুষ্ক মৌসুমের হিস্যা অত্যন্ত গুরুত্বপূর্ণ।" },
+                            { title: "আকাশসীমা লঙ্ঘন ও প্রতিরোধ: ৯টি ভারতীয় UAV প্রতিহত করল বিমানবাহিনী", tag: "প্রতিরক্ষা", summary: "৭ ডিসেম্বর সীমান্তের পশ্চিম ও উত্তর-পশ্চিম দিক থেকে ভারতের ৯টি আনম্যানড এরিয়াল ভেহিকল (UAV) বাংলাদেশের আকাশসীমায় প্রবেশ করলে বিমানবাহিনীর রাডার তা শনাক্ত করে ও প্রতিহত করে (আইএসপিআর)।", bcsNote: "জাতীয় সার্বভৌমত্ব ও আকাশসীমা সুরক্ষা।" },
+                            { title: "পার্বত্য চট্টগ্রাম নিরাপত্তা: সেনা ক্যাম্প পরিদর্শনে সেনাপ্রধান ও বম কাউন্সিলের কমিটি", tag: "পার্বত্য চট্টগ্রাম", summary: "কেএনএফের হামলা ও অপহরণের ঘটনায় সেনাপ্রধান জেনারেল ওয়াকার-উজ-জামান সেনা ক্যাম্প পরিদর্শন করেছেন। বম সোশ্যাল কাউন্সিল (BSC) জিম্মি উদ্ধারে ৪ সদস্যের কমিটি গঠন করেছে।", bcsNote: "পার্বত্য শান্তি চুক্তি ও আঞ্চলিক নিরাপত্তা।" },
+                            { title: "নৌবাহিনীর আধুনিকায়ন: যুক্ত হচ্ছে জরিপ জাহাজ 'এইচএমএস এন্টারপ্রাইজ'", tag: "নৌবাহিনী", summary: "পতেঙ্গায় নেভাল একাডেমির কুচকাওয়াজে প্রধানমন্ত্রী তারেক রহমান 'মেড ইন বাংলাদেশ' প্রতিরক্ষা শিল্প গড়ে তোলার আহ্বান জানান। যুক্তরাষ্ট্র থেকে জরিপ জাহাজ 'এইচএমএস এন্টারপ্রাইজ' শীঘ্রই যুক্ত হচ্ছে।", bcsNote: "ব্লু ইকোনমি ও নৌবাহিনীর মূলমন্ত্র।" },
+                            { title: "বিচারকদের নতুন বেতন কাঠামো: সিনিয়র জেলা জজের মূল বেতন ১ লাখ ৫৬ হাজার টাকা", tag: "বিচার বিভাগ", summary: "মন্ত্রিসভায় জুডিশিয়াল সার্ভিস পে-কমিশনের সুপারিশ অনুমোদিত হয়েছে (১ জুলাই ২০২৬ থেকে কার্যকর)।", bcsNote: "বিচার বিভাগের স্বাধীনতা ও প্রশাসন।" }
                         ]
                     },
                     {
                         id: "editorial_opinion",
-                        title: "সম্পাদকীয় ও মতামত (পৃষ্ঠা ৫ ও ৮)",
+                        title: "সম্পাদকীয় ও মতামত (পৃষ্ঠা ৫ ও ৮)",
                         items: [
-                            { title: "মানব উন্নয়ন সূচকে (HDI) অবনতি: ১৯৩ দেশের মধ্যে বাংলাদেশ ১৩৪তম", tag: "UNDP সূচক", summary: "ইউএনডিপির ২০২৬ সালের মানব উন্নয়ন সূচকে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৩৪তম অবস্থানে নেমেছে (আগে ছিল ১৩০তম); সূচকের মান ০.৬৮৫ থেকে কমে ০.৬৮১ হয়েছে।", bcsNote: "HDI মান ও মধ্যম মানব উন্নয়ন শ্রেণি।" },
-                            { title: "মুক্তিযুদ্ধ আর্কাইভের প্রয়োজনীয়তা: মোহাম্মদ সাজ্জাদুর রহমানের নিবন্ধ", tag: "মুক্তিযুদ্ধ ও ইতিহাস", summary: "১৯৭৭ সালের প্রকল্পের ১৫ খণ্ডের দলিলপত্র এবং ১৯৮৮ সালের বন্যায় ডিএফপি গ্যারেজে ২ লাখের বেশি নথি নষ্ট হওয়ার প্রেক্ষাপটে স্থায়ী সরকারি 'মুক্তিযুদ্ধ আর্কাইভ' প্রতিষ্ঠার গুরুত্ব তুলে ধরা হয়েছে।", bcsNote: "বাংলাদেশের স্বাধীনতা যুদ্ধ: দলিলপত্র (১৫ খণ্ড)।" },
-                            { title: "কেএনএফ ও আঞ্চলিক ভূরাজনীতি: মোহাম্মদ জালাল উদ্দিন শিকদারের বিশ্লেষণ", tag: "ভূরাজনীতি", summary: "মালাক্কা প্রণালি, শিলিগুড়ি করিডোর, ভারতের কালাদান প্রকল্প (সিত্তে বন্দর), চীনের কিয়াউকফিউ ও জাপান-বাংলাদেশ বিগ-বি (মাতারবাড়ী বন্দর) প্রেক্ষাপটে পার্বত্য সংকট বিশ্লেষণ করা হয়েছে।", bcsNote: "বঙ্গোপসাগরীয় ভূরাজনীতি ও BIG-B।" },
-                            { title: "ইসরায়েলের রাজনীতিতে পালাবদল: নেতানিয়াহুর পর গাদি আইজেনকটের জোট সরকার", tag: "আন্তর্জাতিক বিশ্লেষণ", summary: "লিকুদ পার্টির নেতা বেনিয়ামিন নেতানিয়াহুর দীর্ঘ শাসনের অবসান ঘটিয়ে সাবেক সেনাপ্রধান ও ইয়াশার দলের নেতা গাদি আইজেনকট জোট সরকার গঠনের পথে এগোচ্ছেন।", bcsNote: "মধ্যপ্রাচ্য রাজনীতি ও নেসেট।" }
+                            { title: "মানব উন্নয়ন সূচকে (HDI) অবনতি: ১৯৩ দেশের মধ্যে বাংলাদেশ ১৩৪তম", tag: "UNDP সূচক", summary: "ইউএনডিপির ২০২৬ সালের মানব উন্নয়ন সূচকে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৩৪তম অবস্থানে নেমেছে (আগে ছিল ১৩০তম); সূচকের মান ০.৬৮৫ থেকে কমে ০.৬৮১ হয়েছে।", bcsNote: "HDI মান ও মধ্যম মানব উন্নয়ন শ্রেণি।" },
+                            { title: "মুক্তিযুদ্ধ আর্কাইভের প্রয়োজনীয়তা: মোহাম্মদ সাজ্জাদুর রহমানের নিবন্ধ", tag: "মুক্তিযুদ্ধ ও ইতিহাস", summary: "১৯৭৭ সালের প্রকল্পের ১৫ খণ্ডের দলিলপত্র এবং ১৯৮৮ সালের বন্যায় ডিএফপি গ্যারেজে ২ লাখের বেশি নথি নষ্ট হওয়ার প্রেক্ষাপটে স্থায়ী সরকারি 'মুক্তিযুদ্ধ আর্কাইভ' প্রতিষ্ঠার গুরুত্ব তুলে ধরা হয়েছে।", bcsNote: "বাংলাদেশের স্বাধীনতা যুদ্ধ: দলিলপত্র (১৫ খণ্ড)।" },
+                            { title: "কেএনএফ ও আঞ্চলিক ভূরাজনীতি: মোহাম্মদ জালাল উদ্দিন শিকদারের বিশ্লেষণ", tag: "ভূরাজনীতি", summary: "মালাক্কা প্রণালি, শিলিগুড়ি করিডোর, ভারতের কালাদান প্রকল্প (সিত্তে বন্দর), চীনের কিয়াউকফিউ ও জাপান-বাংলাদেশ বিগ-বি (মাতারবাড়ী বন্দর) প্রেক্ষাপটে পার্বত্য সংকট বিশ্লেষণ করা হয়েছে।", bcsNote: "বঙ্গোপসাগরীয় ভূরাজনীতি ও BIG-B।" },
+                            { title: "ইসরায়েলের রাজনীতিতে পালাবদল: নেতানিয়াহুর পর গাদি আইজেনকটের জোট সরকার", tag: "আন্তর্জাতিক বিশ্লেষণ", summary: "লিকুদ পার্টির নেতা বেনিয়ামিন নেতানিয়াহুর দীর্ঘ শাসনের অবসান ঘটিয়ে সাবেক সেনাপ্রধান ও ইয়াশার দলের নেতা গাদি আইজেনকট জোট সরকার গঠনের পথে এগোচ্ছেন।", bcsNote: "মধ্যপ্রাচ্য রাজনীতি ও নেসেট।" }
                         ]
                     },
                     {
                         id: "international",
                         title: "আন্তর্জাতিক ও কূটনীতি (পৃষ্ঠা ২ ও ১৩)",
                         items: [
-                            { title: "'হিউম্যানিটি ইন ওয়ার' সম্মেলন (জর্ডান): রোহিঙ্গা গণহত্যার বিচার দাবি রাষ্ট্রপতির", tag: "কূটনীতি", summary: "জর্ডানের ডেড সি-তে বাদশাহ দ্বিতীয় আবদুল্লাহর উদ্বোধনে অনুষ্ঠিত সম্মেলনে রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর আন্তর্জাতিক মানবিক আইন ও রোহিঙ্গা গণহত্যার বিচারের আহ্বান জানান।", bcsNote: "রোহিঙ্গা সংকট ও আন্তর্জাতিক মানবিক আইন (IHL)।" },
-                            { title: "সিপ্রি (SIPRI) অস্ত্র বিক্রির প্রতিবেদন: শীর্ষ ১০০-তে দুই এআই (AI) প্রতিষ্ঠান", tag: "প্রতিরক্ষা অর্থনীতি", summary: "২০২৫ সালে শীর্ষ ১০০ অস্ত্র নির্মাতার বিক্রি ৭.৭% বেড়ে ৭৬,৬০০ কোটি ডলারে পৌঁছেছে। যুক্তরাষ্ট্রের দুটি AI প্রতিষ্ঠান অ্যান্ডুরিল ইন্ডাস্ট্রিজ (৮০তম) ও প্যালান্টির (৯৩তম) তালিকায় ঢুকেছে।", bcsNote: "SIPRI প্রতিবেদন ও সামরিক প্রযুক্তিতে AI।" },
-                            { title: "লাদাখ স্বশাসিত পার্বত্য পরিষদ নির্বাচন: কংগ্রেসের জয় ও বিজেপির ভরাডুবি", tag: "দক্ষিণ এশিয়া", summary: "লাদাখের প্রথম স্বশাসিত পার্বত্য উন্নয়ন পরিষদ নির্বাচনে ১০০টি আসনের মধ্যে কংগ্রেস ৫০টি, স্বতন্ত্র ২৩টি ও বিজেপি ২০টি আসনে জয়ী হয়েছে।", bcsNote: "লাদাখ ও সোনম ওয়াংচুকের আন্দোলন।" },
-                            { title: "সৌদি আরবে হুতি হামলা ও উজবেকিস্তানের রাজনীতি", tag: "মধ্যপ্রাচ্য ও মধ্য এশিয়া", summary: "রিয়াদের আল ফয়সালিয়াহ টাওয়ার ও ফারাসান দ্বীপের বিদ্যুৎকেন্দ্রে ইয়েমেনের হুতিরা হামলা চালিয়েছে।", bcsNote: "লোহিত সাগর ও মধ্যপ্রাচ্য নিরাপত্তা।" }
+                            { title: "'হিউম্যানিটি ইন ওয়ার' সম্মেলন (জর্ডান): রোহিঙ্গা গণহত্যার বিচার দাবি রাষ্ট্রপতির", tag: "কূটনীতি", summary: "জর্ডানের ডেড সি-তে বাদশাহ দ্বিতীয় আবদুল্লাহর উদ্বোধনে অনুষ্ঠিত সম্মেলনে রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর আন্তর্জাতিক মানবিক আইন ও রোহিঙ্গা গণহত্যার বিচারের আহ্বান জানান।", bcsNote: "রোহিঙ্গা সংকট ও আন্তর্জাতিক মানবিক আইন (IHL)।" },
+                            { title: "সিপ্রি (SIPRI) অস্ত্র বিক্রির প্রতিবেদন: শীর্ষ ১০০-তে দুই এআই (AI) প্রতিষ্ঠান", tag: "প্রতিরক্ষা অর্থনীতি", summary: "২০২৫ সালে শীর্ষ ১০০ অস্ত্র নির্মাতার বিক্রি ৭.৭% বেড়ে ৭৬,৬০০ কোটি ডলারে পৌঁছেছে। যুক্তরাষ্ট্রের দুটি AI প্রতিষ্ঠান অ্যান্ডুরিল ইন্ডাস্ট্রিজ (৮০তম) ও প্যালান্টির (৯৩তম) তালিকায় ঢুকেছে।", bcsNote: "SIPRI প্রতিবেদন ও সামরিক প্রযুক্তিতে AI।" },
+                            { title: "লাদাখ স্বশাসিত পার্বত্য পরিষদ নির্বাচন: কংগ্রেসের জয় ও বিজেপির ভরাডুবি", tag: "দক্ষিণ এশিয়া", summary: "লাদাখের প্রথম স্বশাসিত পার্বত্য উন্নয়ন পরিষদ নির্বাচনে ১০০টি আসনের মধ্যে কংগ্রেস ৫০টি, স্বতন্ত্র ২৩টি ও বিজেপি ২০টি আসনে জয়ী হয়েছে।", bcsNote: "লাদাখ ও সোনম ওয়াংচুকের আন্দোলন।" },
+                            { title: "সৌদি আরবে হুতি হামলা ও উজবেকিস্তানের রাজনীতি", tag: "মধ্যপ্রাচ্য ও মধ্য এশিয়া", summary: "রিয়াদের আল ফয়সালিয়াহ টাওয়ার ও ফারাসান দ্বীপের বিদ্যুৎকেন্দ্রে ইয়েমেনের হুতিরা হামলা চালিয়েছে।", bcsNote: "লোহিত সাগর ও মধ্যপ্রাচ্য নিরাপত্তা।" }
                         ]
                     },
                     {
                         id: "economy",
                         title: "অর্থনীতি, ব্যাংক ও পরিবেশ (পৃষ্ঠা ১০–১২)",
                         items: [
-                            { title: "৫২ মাসের মধ্যে সর্বনিম্ন মূল্যস্ফীতি (৭.৯৭%), তবুও প্রকৃত আয় চাপে", tag: "মূল্যস্ফীতি", summary: "বিবিএসের তথ্যমতে ২০২৬ সালের নভেম্বরে সার্বিক মূল্যস্ফীতি কমে ৭.৯৭ শতাংশে নেমেছে, যা ৫২ মাসের মধ্যে সর্বনিম্ন। তবে মজুরি বৃদ্ধির হার ৭.৭১%।", bcsNote: "BBS পরিসংখ্যান ও প্রকৃত মজুরি।" },
-                            { title: "বিআইডিএস (BIDS) সম্মেলন: অর্থনীতির চতুর্থ ভঙ্গুরতা 'ঋণগ্রস্ততা'", tag: "সামষ্টিক অর্থনীতি", summary: "দেবপ্রিয় ভট্টাচার্য সুদহার, মূল্যস্ফীতি ও বিনিময় হারের পর চতুর্থ ভঙ্গুরতা হিসেবে 'ঋণগ্রস্ততা'কে চিহ্নিত করেছেন। এমএফএস ব্যবহারে গ্রামীণ আয় ১ লাখ টাকার বেশি বেড়েছে।", bcsNote: "BIDS গবেষণা ও আর্থিক অন্তর্ভুক্তি।" },
-                            { title: "তুরস্কে রপ্তানি ৬৯.৪৩% বৃদ্ধি ও বিদেশি কার্ডে ৩০০ ডলার সীমা প্রত্যাহার", tag: "বাণিজ্য ও ব্যাংকিং", summary: "জুলাই-নভেম্বরে তুরস্কে রপ্তানি ৬৯.৪৩% বেড়ে ৩৬.২৭ কোটি ডলারে দাঁড়িয়েছে। বাংলাদেশ ব্যাংক বিদেশে পড়াশোনা, চিকিৎসা ও ভিসা ফিতে ৩০০ ডলারের একক সীমা প্রত্যাহার করেছে।", bcsNote: "EPB রপ্তানি প্রবৃদ্ধি ও বৈদেশিক মুদ্রানীতি।" },
-                            { title: "পার্বত্য চট্টগ্রামে গভীর বনভূমি ৬.২৩% ও কার্বন মজুত ৫.৪% হ্রাস", tag: "পরিবেশ ও জলবায়ু", summary: "ঢাবি, এমআইটি ও শাবিপ্রবির গবেষণায় দেখা গেছে, তিন দশকে পার্বত্য চট্টগ্রামে গভীর বনভূমি ৬.২৩% কমেছে। এছাড়া সানেমের গবেষণায় জলবায়ু ঝুঁকিপূর্ণ এলাকায় চরম দারিদ্র্য ১.৫% বেশি পাওয়া গেছে।", bcsNote: "জলবায়ু পরিবর্তন ও কার্বন মজুত।" }
+                            { title: "৫২ মাসের মধ্যে সর্বনিম্ন মূল্যস্ফীতি (৭.৯৭%), তবুও প্রকৃত আয় চাপে", tag: "মূল্যস্ফীতি", summary: "বিবিএসের তথ্যমতে ২০২৬ সালের নভেম্বরে সার্বিক মূল্যস্ফীতি কমে ৭.৯৭ শতাংশে নেমেছে, যা ৫২ মাসের মধ্যে সর্বনিম্ন। তবে মজুরি বৃদ্ধির হার ৭.৭১%।", bcsNote: "BBS পরিসংখ্যান ও প্রকৃত মজুরি।" },
+                            { title: "বিআইডিএস (BIDS) সম্মেলন: অর্থনীতির চতুর্থ ভঙ্গুরতা 'ঋণগ্রস্ততা'", tag: "সামষ্টিক অর্থনীতি", summary: "দেবপ্রিয় ভট্টাচার্য সুদহার, মূল্যস্ফীতি ও বিনিময় হারের পর চতুর্থ ভঙ্গুরতা হিসেবে 'ঋণগ্রস্ততা'কে চিহ্নিত করেছেন। এমএফএস ব্যবহারে গ্রামীণ আয় ১ লাখ টাকার বেশি বেড়েছে।", bcsNote: "BIDS গবেষণা ও আর্থিক অন্তর্ভুক্তি।" },
+                            { title: "তুরস্কে রপ্তানি ৬৯.৪৩% বৃদ্ধি ও বিদেশি কার্ডে ৩০০ ডলার সীমা প্রত্যাহার", tag: "বাণিজ্য ও ব্যাংকিং", summary: "জুলাই-নভেম্বরে তুরস্কে রপ্তানি ৬৯.৪৩% বেড়ে ৩৬.২৭ কোটি ডলারে দাঁড়িয়েছে। বাংলাদেশ ব্যাংক বিদেশে পড়াশোনা, চিকিৎসা ও ভিসা ফিতে ৩০০ ডলারের একক সীমা প্রত্যাহার করেছে।", bcsNote: "EPB রপ্তানি প্রবৃদ্ধি ও বৈদেশিক মুদ্রানীতি।" },
+                            { title: "পার্বত্য চট্টগ্রামে গভীর বনভূমি ৬.২৩% ও কার্বন মজুত ৫.৪% হ্রাস", tag: "পরিবেশ ও জলবায়ু", summary: "ঢাবি, এমআইটি ও শাবিপ্রবির গবেষণায় দেখা গেছে, তিন দশকে পার্বত্য চট্টগ্রামে গভীর বনভূমি ৬.২৩% কমেছে। এছাড়া সানেমের গবেষণায় জলবায়ু ঝুঁকিপূর্ণ এলাকায় চরম দারিদ্র্য ১.৫% বেশি পাওয়া গেছে।", bcsNote: "জলবায়ু পরিবর্তন ও কার্বন মজুত।" }
                         ]
                     }
                 ],
                 mcqs: [
-                    { id: 1, category: "প্রথম পাতা", question: "১৯৯৬ সালের ১২ ডিসেম্বর স্বাক্ষরিত ৩০ বছর মেয়াদি বাংলাদেশ-ভারত গঙ্গা পানিবণ্টন চুক্তির মেয়াদ কবে শেষ হচ্ছে?", options: ["১০ ডিসেম্বর ২০২৬", "১২ ডিসেম্বর ২০২৬", "১৬ ডিসেম্বর ২০২৬", "৩১ ডিসেম্বর ২০২৬"], answer: 1, explanation: "১৯৯৬ সালের ১২ ডিসেম্বর স্বাক্ষরিত ৩০ বছর মেয়াদি গঙ্গা চুক্তির মেয়াদ ১২ ডিসেম্বর ২০২৬ শেষ হচ্ছে।" },
-                    { id: 2, category: "প্রথম পাতা", question: "গঙ্গা পানিবণ্টন চুক্তির কোন অনুচ্ছেদে পারস্পরিক সম্মতির ভিত্তিতে চুক্তি নবায়নের বিধান রয়েছে?", options: ["অনুচ্ছেদ ৯", "অনুচ্ছেদ ১০", "অনুচ্ছেদ ১১", "অনুচ্ছেদ ১২"], answer: 3, explanation: "১৯৯৬ সালের গঙ্গা চুক্তির ১২ অনুচ্ছেদে পারস্পরিক সম্মতির ভিত্তিতে চুক্তি নবায়নের বিধান উল্লেখ আছে।" },
-                    { id: 3, category: "প্রথম পাতা", question: "গঙ্গা চুক্তি অনুযায়ী ফারাক্কা পয়েন্টে পানির প্রবাহ ৭০ হাজার থেকে ৭৫ হাজার কিউসেকের মধ্যে থাকলে বাংলাদেশ কী পরিমাণ পানি পাবে?", options: ["৩০ হাজার কিউসেক", "৩৫ হাজার কিউসেক", "৪০ হাজার কিউসেক", "সমান অর্ধেক"], answer: 1, explanation: "প্রবাহ ৭০ হাজার থেকে ৭৫ হাজার কিউসেকের মধ্যে থাকলে বাংলাদেশ ৩৫ হাজার কিউসেক এবং অবশিষ্ট পানি ভারত পাবে।" },
-                    { id: 4, category: "প্রথম পাতা", question: "৭ ডিসেম্বর ২০২৬ বাংলাদেশের আকাশসীমায় অনুপ্রবেশকারী কয়টি ভারতীয় ইউএভি (UAV/ড্রোন) শনাক্ত ও প্রতিহত করে বাংলাদেশ বিমানবাহিনী?", options: ["৫টি", "৭টি", "৯টি", "১১টি"], answer: 2, explanation: "আইএসপিআরের তথ্যমতে, সীমান্তের পশ্চিম ও উত্তর-পশ্চিম দিক থেকে ৯টি ভারতীয় UAV অনুপ্রবেশ করলে বিমানবাহিনী তা প্রতিহত করে।" },
-                    { id: 5, category: "প্রথম পাতা", question: "সম্প্রতি বান্দরবান-রাঙামাটি সীমান্তে কেএনএফের (KNF) হামলায় অপহৃত তিনজনকে সীমান্তের ওপারে মিয়ানমারের কোন সশস্ত্র গোষ্ঠী নিয়ন্ত্রিত এলাকায় রাখা হয়েছে বলে সূত্র জানিয়েছে?", options: ["কাচিন ইন্ডিপেনডেন্স আর্মি", "আরাকান আর্মি", "চিন ন্যাশনাল ফ্রন্ট", "শান স্টেট আর্মি"], answer: 1, explanation: "সরকারি উচ্চপর্যায়ের সূত্রমতে, জিম্মিদের সীমান্তের ওপারে মিয়ানমারের আরাকান আর্মি নিয়ন্ত্রিত এলাকায় রাখা হয়েছে।" },
-                    { id: 6, category: "প্রথম পাতা", question: "বম জনগোষ্ঠীর সর্বোচ্চ সামাজিক ফোরাম 'বম সোশ্যাল কাউন্সিল (BSC)' জিম্মিদের মুক্তির লক্ষ্যে কার নেতৃত্বে চার সদস্যের কমিটি গঠন করেছে?", options: ["জুয়ামলিয়ান আমলাই", "লালজার লম বম", "রিয়ালদো বম", "জিংসমলিয়ান বম"], answer: 1, explanation: "বম সোশ্যাল কাউন্সিলের সভাপতি লালজার লম বমের নেতৃত্বে চার সদস্যের কমিটি গঠন করা হয়েছে।" },
+                    { id: 1, category: "প্রথম পাতা", question: "১৯৯৬ সালের ১২ ডিসেম্বর স্বাক্ষরিত ৩০ বছর মেয়াদি বাংলাদেশ-ভারত গঙ্গা পানিবণ্টন চুক্তির মেয়াদ কবে শেষ হচ্ছে?", options: ["১০ ডিসেম্বর ২০২৬", "১২ ডিসেম্বর ২০২৬", "১৬ ডিসেম্বর ২০২৬", "৩১ ডিসেম্বর ২০২৬"], answer: 1, explanation: "১৯৯৬ সালের ১২ ডিসেম্বর স্বাক্ষরিত ৩০ বছর মেয়াদি গঙ্গা চুক্তির মেয়াদ ১২ ডিসেম্বর ২০২৬ শেষ হচ্ছে।" },
+                    { id: 2, category: "প্রথম পাতা", question: "গঙ্গা পানিবণ্টন চুক্তির কোন অনুচ্ছেদে পারস্পরিক সম্মতির ভিত্তিতে চুক্তি নবায়নের বিধান রয়েছে?", options: ["অনুচ্ছেদ ৯", "অনুচ্ছেদ ১০", "অনুচ্ছেদ ১১", "অনুচ্ছেদ ১২"], answer: 3, explanation: "১৯৯৬ সালের গঙ্গা চুক্তির ১২ অনুচ্ছেদে পারস্পরিক সম্মতির ভিত্তিতে চুক্তি নবায়নের বিধান উল্লেখ আছে।" },
+                    { id: 3, category: "প্রথম পাতা", question: "গঙ্গা চুক্তি অনুযায়ী ফারাক্কা পয়েন্টে পানির প্রবাহ ৭০ হাজার থেকে ৭৫ হাজার কিউসেকের মধ্যে থাকলে বাংলাদেশ কী পরিমাণ পানি পাবে?", options: ["৩০ হাজার কিউসেক", "৩৫ হাজার কিউসেক", "৪০ হাজার কিউসেক", "সমান অর্ধেক"], answer: 1, explanation: "প্রবাহ ৭০ হাজার থেকে ৭৫ হাজার কিউসেকের মধ্যে থাকলে বাংলাদেশ ৩৫ হাজার কিউসেক এবং অবশিষ্ট পানি ভারত পাবে।" },
+                    { id: 4, category: "প্রথম পাতা", question: "৭ ডিসেম্বর ২০২৬ বাংলাদেশের আকাশসীমায় অনুপ্রবেশকারী কয়টি ভারতীয় ইউএভি (UAV/ড্রোন) শনাক্ত ও প্রতিহত করে বাংলাদেশ বিমানবাহিনী?", options: ["৫টি", "৭টি", "৯টি", "১১টি"], answer: 2, explanation: "আইএসপিআরের তথ্যমতে, সীমান্তের পশ্চিম ও উত্তর-পশ্চিম দিক থেকে ৯টি ভারতীয় UAV অনুপ্রবেশ করলে বিমানবাহিনী তা প্রতিহত করে।" },
+                    { id: 5, category: "প্রথম পাতা", question: "সম্প্রতি বান্দরবান-রাঙামাটি সীমান্তে কেএনএফের (KNF) হামলায় অপহৃত তিনজনকে সীমান্তের ওপারে মিয়ানমারের কোন সশস্ত্র গোষ্ঠী নিয়ন্ত্রিত এলাকায় রাখা হয়েছে বলে সূত্র জানিয়েছে?", options: ["কাচিন ইন্ডিপেনডেন্স আর্মি", "আরাকান আর্মি", "চিন ন্যাশনাল ফ্রন্ট", "শান স্টেট আর্মি"], answer: 1, explanation: "সরকারি উচ্চপর্যায়ের সূত্রমতে, জিম্মিদের সীমান্তের ওপারে মিয়ানমারের আরাকান আর্মি নিয়ন্ত্রিত এলাকায় রাখা হয়েছে।" },
+                    { id: 6, category: "প্রথম পাতা", question: "বম জনগোষ্ঠীর সর্বোচ্চ সামাজিক ফোরাম 'বম সোশ্যাল কাউন্সিল (BSC)' জিম্মিদের মুক্তির লক্ষ্যে কার নেতৃত্বে চার সদস্যের কমিটি গঠন করেছে?", options: ["জুয়ামলিয়ান আমলাই", "লালজার লম বম", "রিয়ালদো বম", "জিংসমলিয়ান বম"], answer: 1, explanation: "বম সোশ্যাল কাউন্সিলের সভাপতি লালজার লম বমের নেতৃত্বে চার সদস্যের কমিটি গঠন করা হয়েছে।" },
                     { id: 7, category: "প্রথম পাতা", question: "বাংলাদেশ নৌবাহিনীর গভীর সমুদ্রে হাইড্রোগ্রাফিক জরিপ ও গবেষণা সক্ষমতা বৃদ্ধির লক্ষ্যে কোন দেশ থেকে 'এইচএমএস এন্টারপ্রাইজ' জরিপ জাহাজটি সংযুক্ত হতে যাচ্ছে?", options: ["যুক্তরাজ্য", "যুক্তরাষ্ট্র", "জাপান", "চীন"], answer: 1, explanation: "প্রধানমন্ত্রী তারেক রহমান জানান, যুক্তরাষ্ট্র থেকে এইচএমএস এন্টারপ্রাইজ জরিপ জাহাজটি শিগগিরই নৌবাহিনীর বহরে যুক্ত হবে।" },
-                    { id: 8, category: "প্রথম পাতা", question: "বাংলাদেশ নৌবাহিনীর মূলমন্ত্র কী?", options: ["সমরে আমরা শান্তিতে আমরা", "শান্তিতে সংগ্রামে সমুদ্রে দুর্জয়", "বাংলার আকাশ রাখিব মুক্ত", "সদা জাগ্রত বাংলার সীমান্ত"], answer: 1, explanation: "বাংলাদেশ নৌবাহিনীর মূলমন্ত্র হলো 'শান্তিতে সংগ্রামে সমুদ্রে দুর্জয়'।" },
-                    { id: 9, category: "প্রথম পাতা", question: "মন্ত্রিসভায় অনুমোদিত বাংলাদেশ জুডিশিয়াল সার্ভিস বেতন কাঠামো অনুযায়ী সিনিয়র জেলা ও দায়রা জজের নির্ধারিত মূল বেতন কত টাকা?", options: ["১ লাখ ৪০ হাজার টাকা", "১ লাখ ৪৮ হাজার টাকা", "১ লাখ ৫৬ হাজার টাকা", "১ লাখ ৬৫ হাজার টাকা"], answer: 2, explanation: "জেলা ও দায়রা জজ পদে ৫ বছর চাকরি পূর্ণ হলে সিনিয়র জেলা ও দায়রা জজ হিসেবে ১ লাখ ৫৬ হাজার টাকা নির্ধারিত মূল বেতন পাবেন।" },
-                    { id: 10, category: "প্রথম পাতা", question: "আসন্ন ইউনিয়ন পরিষদ (ইউপি) নির্বাচন মোট কয়টি ধাপে অনুষ্ঠিত হবে এবং প্রথম ধাপের ভোট কবে?", options: ["৪ ধাপে, ১৫ জানুয়ারি ২০২৭", "৫ ধাপে, ২১ জানুয়ারি ২০২৭", "৬ ধাপে, ২৫ জানুয়ারি ২০২৭", "৫ ধাপে, ১ ফেব্রুয়ারি ২০২৭"], answer: 1, explanation: "নির্বাচন কমিশনের তথ্যমতে, এবার পাঁচ ধাপে ইউপি নির্বাচন হবে এবং আগামী ২১ জানুয়ারি প্রথম ধাপের নির্বাচন অনুষ্ঠিত হবে।" },
-                    { id: 11, category: "সম্পাদকীয় ও মতামত", question: "জাতিসংঘ উন্নয়ন কর্মসূচির (UNDP) ২০২৬ সালের মানব উন্নয়ন সূচকে (HDI) ১৯৩টি দেশের মধ্যে বাংলাদেশের অবস্থান কততম?", options: ["১৩০তম", "১৩২তম", "১৩৪তম", "১৩৬তম"], answer: 2, explanation: "২০২৬ সালের মানব উন্নয়ন সূচকে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৩৪তম অবস্থানে নেমেছে (আগে ছিল ১৩০তম)।" },
-                    { id: 12, category: "সম্পাদকীয় ও মতামত", question: "২০২৬ সালের মানব উন্নয়ন সূচকে বাংলাদেশের অর্জিত সূচক মান (HDI Value) কত?", options: ["০.৬৮৫", "০.৬৮১", "০.৬৭৫", "০.৬৯০"], answer: 1, explanation: "বাংলাদেশের মানব উন্নয়ন সূচকের মান ০.৬৮৫ থেকে কমে ০.৬৮১ হয়েছে এবং দেশটি এখনো মধ্যম মানব উন্নয়ন শ্রেণিতে রয়েছে।" },
-                    { id: 13, category: "সম্পাদকীয় ও মতামত", question: "১৯৭৭ সালে তথ্য মন্ত্রণালয়ের অধীনে শুরু হওয়া 'স্বাধীনতাযুদ্ধের ইতিহাস লিখন ও মুদ্রণ প্রকল্প'-এর মাধ্যমে প্রকাশিত 'বাংলাদেশের স্বাধীনতা যুদ্ধ: দলিলপত্র' মোট কত খণ্ডে প্রকাশিত হয়?", options: ["১২ খণ্ড", "১৪ খণ্ড", "১৫ খণ্ড", "১৬ খণ্ড"], answer: 2, explanation: "১৯৮২ সাল থেকে একে একে প্রকাশিত 'বাংলাদেশের স্বাধীনতা যুদ্ধ: দলিলপত্র' মোট ১৫ খণ্ডে প্রকাশিত হয়েছিল।" },
-                    { id: 14, category: "সম্পাদকীয় ও মতামত", question: "১৯৭১ সালের ৮ ডিসেম্বর যশোরের ঝিকরগাছায় কপোতাক্ষ নদের ওপর ভাসমান পন্টুন সেতু নির্মাণের খবর নিউইয়র্ক টাইমস-এর কোন খ্যাতিমান সাংবাদিক পরিবেশন করেছিলেন?", options: ["সায়মন ড্রিং", "সিডনি শনবার্গ", "অ্যান্থনি মাসকারেনহাস", "রোনাল্ড রবসন"], answer: 1, explanation: "নিউইয়র্ক টাইমস-এর সাংবাদিক সিডনি শনবার্গ যশোর থেকে লিখেছিলেন, বাঙালিদের কাছে দিনটি ছিল 'মুক্তির দিন'।" },
-                    { id: 15, category: "সম্পাদকীয় ও মতামত", question: "১৯৭১ সালের ৮ ডিসেম্বর ভারতীয় অগ্রবর্তী ট্যাংকবহরের সঙ্গে মাগুরায় প্রবেশকারী মুক্তিবাহিনীর ৮ নম্বর সেক্টরের অধিনায়ক কে ছিলেন?", options: ["মেজর মইনুল হোসেন চৌধুরী", "লে. কর্নেল এম এ মঞ্জুর", "মেজর শফিউল্লাহ", "মেজর খালেদ মোশাররফ"], answer: 1, explanation: "৮ ডিসেম্বর দুপুরে ভারতীয় কোর কমান্ডার লে. জেনারেল টি এন রায়নার সঙ্গে মাগুরায় প্রবেশ করেন ৮ নম্বর সেক্টরের অধিনায়ক লে. কর্নেল এম এ মঞ্জুর।" },
-                    { id: 16, category: "সম্পাদকীয় ও মতামত", question: "১৯৭১ সালের ৮ ডিসেম্বর হোয়াইট হাউসে প্রেসিডেন্ট রিচার্ড নিক্সন, হেনরি কিসিঞ্জার ও অ্যাটর্নি জেনারেল জন মিচেলের গোপন বৈঠকে কোন দেশকে পাকিস্তানে মার্কিন যুদ্ধবিমান পাঠানোর গোপন অনুমতি দেওয়া হয়?", options: ["সৌদি আরব", "ইরান", "জর্ডান", "তুরস্ক"], answer: 2, explanation: "মার্কিন অবমুক্ত নথি অনুযায়ী, জর্ডানকে যুদ্ধবিমান পাঠানোর গোপন সায় দেন নিক্সন।" },
-                    { id: 17, category: "সম্পাদকীয় ও মতামত", question: "১৯৭১ সালের পাকিস্তানি বাহিনীর নৃশংসতা তদন্তে গঠিত 'হামুদুর রহমান কমিশন রিপোর্ট'-এর বাংলা অনুবাদ সম্প্রতি কোন প্রকাশনী প্রকাশ করেছে?", options: ["বাংলা একাডেমি", "প্রথমা প্রকাশন", "ইউপিএল", "মাওলা ব্রাদার্স"], answer: 1, explanation: "প্রথমা প্রকাশন এর বাংলা অনুবাদ প্রকাশ করেছে।" },
-                    { id: 18, category: "সম্পাদকীয় ও মতামত", question: "ভারত-মিয়ানমার 'কালাদান মাল্টি-মডাল ট্রানজিট ট্রান্সপোর্ট প্রকল্প'-এর অংশ হিসেবে মিয়ানমারের কোন বন্দরটি ২০২৩ সালের মে মাসে উদ্বোধন করা হয়?", options: ["কিয়াউকফিউ বন্দর", "সিত্তে বন্দর", "ইয়াঙ্গুন বন্দর", "দাওয়েই বন্দর"], answer: 1, explanation: "রাখাইনের সিত্তে বন্দর উদ্বোধন করা হয়।" },
-                    { id: 19, category: "সম্পাদকীয় ও মতামত", question: "বাংলাদেশ ও জাপানের 'বে অব বেঙ্গল ইন্ডাস্ট্রিয়াল গ্রোথ বেল্ট (BIG-B)' উদ্যোগের আওতায় কোন গভীর সমুদ্রবন্দর উন্নয়নের ঋণচুক্তি স্বাক্ষরিত হয়েছে?", options: ["পায়রা বন্দর", "মোংলা বন্দর", "মাতারবাড়ী বন্দর", "সোনাদিয়া বন্দর"], answer: 2, explanation: "মাতারবাড়ী বন্দর উন্নয়নের ঋণচুক্তি স্বাক্ষরিত হয়।" },
-                    { id: 20, category: "সম্পাদকীয় ও মতামত", question: "আন্তর্জাতিক রাজনীতিতে নিজের কৌশলগত স্বার্থে গড়ে তোলা কোনো শক্তি বা গোষ্ঠী পরবর্তীতে নিজের জন্যই বিপদ হয়ে দাঁড়ালে তাকে কী বলা হয়?", options: ["স্ট্র্যাটেজিক অটোনমি", "ব্লোব্যাক (Blowback)", "সিকিউরিটি ডিলেমা", "কনটেইনমেন্ট"], answer: 1, explanation: "একে 'ব্লোব্যাক' বলা হয়।" },
-                    { id: 21, category: "আন্তর্জাতিক", question: "জর্ডানের ডেড সি-তে অনুষ্ঠিত 'হিউম্যানিটি ইন ওয়ার' শীর্ষক আন্তর্জাতিক সম্মেলনে বাংলাদেশের প্রতিনিধিত্ব করেন কে?", options: ["প্রধানমন্ত্রী তারেক রহমান", "রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর", "পররাষ্ট্র প্রতিমন্ত্রী হুমায়ুন কবির", "স্বরাষ্ট্রমন্ত্রী সালাহউদ্দিন আহমদ"], answer: 1, explanation: "রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর বক্তব্য দেন।" },
-                    { id: 22, category: "আন্তর্জাতিক", question: "জর্ডানে 'হিউম্যানিটি ইন ওয়ার' সম্মেলনের ফাঁকে রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীরের সঙ্গে কোন দেশের প্রেসিডেন্টের সৌজন্য সাক্ষাৎ অনুষ্ঠিত হয়?", options: ["মিসর", "ফিলিস্তিন", "লেবানন", "সিরিয়া"], answer: 1, explanation: "ফিলিস্তিনের প্রেসিডেন্ট মাহমুদ আব্বাসের সঙ্গে সৌজন্য সাক্ষাৎ হয়।" },
-                    { id: 23, category: "আন্তর্জাতিক", question: "ইসরায়েলের ১২০ আসনের পার্লামেন্ট নেসেটে (Knesset) বেনিয়ামিন নেতানিয়াহুকে সরিয়ে নতুন জোট সরকার গঠনের ঘোষণা দিয়েছেন কোন নেতা?", options: ["ইয়ার লাপিদ", "বেনি গ্যান্টজ", "গাদি আইজেনকট", "নাফতালি বেনেট"], answer: 2, explanation: "ইয়াশার দলের নেতা গাদি আইজেনকট সরকার গঠনের ঘোষণা দিয়েছেন।" },
-                    { id: 24, category: "আন্তর্জাতিক", question: "ইসরায়েলের পার্লামেন্ট নেসেটের বর্তমান স্পিকার কে, যাঁর কাছে গাদি আইজেনকট সরকার গঠনের সমর্থনের কথা জানিয়েছেন?", options: ["আমির ওহানা", "মাতান কাহানা", "ইতামার বেন গভির", "ইসরায়েল কাৎজ"], answer: 1, explanation: "নেসেটের স্পিকার মাতান কাহানাকে আনুষ্ঠানিকভাবে জানান গাদি আইজেনকট।" },
-                    { id: 25, category: "আন্তর্জাতিক", question: "স্টকহোম ইন্টারন্যাশনাল পিস রিসার্চ ইনস্টিটিউটের (SIPRI) প্রতিবেদন অনুযায়ী, ২০২৫ সালে বিশ্বের শীর্ষ ১০০ অস্ত্র নির্মাতা প্রতিষ্ঠানের মোট বিক্রি কত শতাংশ বেড়েছে?", options: ["৫.৪ শতাংশ", "৬.৮ শতাংশ", "৭.৭ শতাংশ", "৯.২ শতাংশ"], answer: 2, explanation: "সিপ্রির তথ্যমতে, বিক্রি ৭.৭ শতাংশ বেড়ে ৭৬,৬০০ কোটি ডলারে পৌঁছেছে।" },
-                    { id: 26, category: "আন্তর্জাতিক", question: "সিপ্রির (SIPRI) ২০২৫ সালের শীর্ষ ১০০ অস্ত্র নির্মাতার তালিকায় প্রথমবারের মতো স্থান পাওয়া যুক্তরাষ্ট্রের দুটি কৃত্রিম বুদ্ধিমত্তা (AI) প্রতিষ্ঠান কোনগুলো?", options: ["ওপেনএআই ও অ্যানথ্রপিক", "অ্যান্ডুরিল ইন্ডাস্ট্রিজ ও প্যালান্টির টেকনোলজিস", "এনভিডিয়া ও বোস্টন ডায়নামিকস", "স্কেল এআই ও কোহিয়ার"], answer: 1, explanation: "অ্যান্ডুরিল ইন্ডাস্ট্রিজ (৮০তম) ও প্যালান্টির টেকনোলজিস (৯৩তম) তালিকায় ঢুকেছে।" },
-                    { id: 27, category: "আন্তর্জাতিক", question: "সিপ্রির ২০২৫ সালের প্রতিবেদন অনুযায়ী বিশ্বের শীর্ষ তিনটি অস্ত্র নির্মাতা প্রতিষ্ঠান (ক্রমানুসারে) কোনগুলো?", options: ["লকহিড মার্টিন, বোয়িং, বিএই সিস্টেমস", "লকহিড মার্টিন, আরটিএক্স, রোসতেক", "আরটিএক্স, লকহিড মার্টিন, নরিনকো", "লকহিড মার্টিন, নরিনকো, রোসতেক"], answer: 1, explanation: "শীর্ষে লকহিড মার্টিন, দ্বিতীয় আরটিএক্স এবং তৃতীয় রোসতেক।" },
-                    { id: 28, category: "আন্তর্জাতিক", question: "আলাদা কেন্দ্রশাসিত অঞ্চল হওয়ার পর লাদাখের প্রথম স্বশাসিত পার্বত্য উন্নয়ন পরিষদ নির্বাচনে ১০০টি আসনের মধ্যে কংগ্রেস কয়টি আসনে জয়লাভ করেছে?", options: ["৪৫টি", "৫০টি", "৫৪টি", "৬০টি"], answer: 1, explanation: "কংগ্রেস ৫০টি, স্বতন্ত্র ২৩টি এবং বিজেপি ২০টি আসনে জয়ী হয়েছে।" },
-                    { id: 29, category: "আন্তর্জাতিক", question: "লাদাখকে পূর্ণ রাজ্যের মর্যাদা ও সংবিধানের ষষ্ঠ তফসিলভুক্ত করার আন্দোলনের নেতৃত্বদানকারী পরিবেশবিদ ও শিক্ষাবিদ কে?", options: ["জাময়াং সেরিং নামগিয়াল", "সোনম ওয়াংচুক", "ফারুক আবদুল্লাহ", "ওমর আবদুল্লাহ"], answer: 1, explanation: "পরিবেশবিদ ও শিক্ষাবিদ সোনম ওয়াংচুক এ আন্দোলনের প্রধান মুখ।" },
-                    { id: 30, category: "আন্তর্জাতিক", question: "সম্প্রতি ইয়েমেনের হুতি বিদ্রোহীরা সৌদি আরবের রাজধানী রিয়াদের কোন সুউচ্চ ভবনে ড্রোন হামলা চালিয়েছে?", options: ["কিংডম সেন্টার", "আল ফয়সালিয়াহ টাওয়ার", "বুরজ রাফাল", "আল রাজহি টাওয়ার"], answer: 1, explanation: "হুতিরা রিয়াদের 'আল ফয়সালিয়াহ টাওয়ার' এবং ফারাসান দ্বীপের বিদ্যুৎকেন্দ্রে হামলা চালায়।" },
-                    { id: 31, category: "আন্তর্জাতিক", question: "কোন দেশ সম্প্রতি নারীদের মোটরসাইকেল চালানোর লাইসেন্স প্রদানের কর্মসূচি চালু করেছে, তবে শর্ত হিসেবে হিজাব পরা ও সর্বোচ্চ ৭০ সিসি ইঞ্জিন নির্ধারণ করেছে?", options: ["সৌদি আরব", "ইরান", "আফগানিস্তান", "ইরাক"], answer: 1, explanation: "ইরান নারীদের মোটরসাইকেল লাইসেন্স দেওয়ার কর্মসূচি চালু করেছে।" },
-                    { id: 32, category: "আন্তর্জাতিক", question: "যুক্তরাজ্যের ঐতিহাসিক প্রাগৈতিহাসিক স্থাপনা 'স্টোনহেঞ্জ' (Stonehenge) কোন কাউন্টিতে অবস্থিত, যেখানে ২০২৭ সাল থেকে বিয়ের অনুষ্ঠানের অনুমতি দেওয়া হচ্ছে?", options: ["কেন্ট", "উইল্টশায়ার", "সাসেক্স", "অক্সফোর্ডশায়ার"], answer: 1, explanation: "ইংল্যান্ডের উইল্টশায়ারে অবস্থিত স্টোনহেঞ্জে বছরে সর্বোচ্চ চারটি বিয়ের লাইসেন্স দেওয়া হয়েছে।" },
+                    { id: 8, category: "প্রথম পাতা", question: "বাংলাদেশ নৌবাহিনীর মূলমন্ত্র কী?", options: ["সমরে আমরা শান্তিতে আমরা", "শান্তিতে সংগ্রামে সমুদ্রে দুর্জয়", "বাংলার আকাশ রাখিব মুক্ত", "সদা জাগ্রত বাংলার সীমান্ত"], answer: 1, explanation: "বাংলাদেশ নৌবাহিনীর মূলমন্ত্র হলো 'শান্তিতে সংগ্রামে সমুদ্রে দুর্জয়'।" },
+                    { id: 9, category: "প্রথম পাতা", question: "মন্ত্রিসভায় অনুমোদিত বাংলাদেশ জুডিশিয়াল সার্ভিস বেতন কাঠামো অনুযায়ী সিনিয়র জেলা ও দায়রা জজের নির্ধারিত মূল বেতন কত টাকা?", options: ["১ লাখ ৪০ হাজার টাকা", "১ লাখ ৪৮ হাজার টাকা", "১ লাখ ৫৬ হাজার টাকা", "১ লাখ ৬৫ হাজার টাকা"], answer: 2, explanation: "জেলা ও দায়রা জজ পদে ৫ বছর চাকরি পূর্ণ হলে সিনিয়র জেলা ও দায়রা জজ হিসেবে ১ লাখ ৫৬ হাজার টাকা নির্ধারিত মূল বেতন পাবেন।" },
+                    { id: 10, category: "প্রথম পাতা", question: "আসন্ন ইউনিয়ন পরিষদ (ইউপি) নির্বাচন মোট কয়টি ধাপে অনুষ্ঠিত হবে এবং প্রথম ধাপের ভোট কবে?", options: ["৪ ধাপে, ১৫ জানুয়ারি ২০২৭", "৫ ধাপে, ২১ জানুয়ারি ২০২৭", "৬ ধাপে, ২৫ জানুয়ারি ২০২৭", "৫ ধাপে, ১ ফেব্রুয়ারি ২০২৭"], answer: 1, explanation: "নির্বাচন কমিশনের তথ্যমতে, এবার পাঁচ ধাপে ইউপি নির্বাচন হবে এবং আগামী ২১ জানুয়ারি প্রথম ধাপের নির্বাচন অনুষ্ঠিত হবে।" },
+                    { id: 11, category: "সম্পাদকীয় ও মতামত", question: "জাতিসংঘ উন্নয়ন কর্মসূচির (UNDP) ২০২৬ সালের মানব উন্নয়ন সূচকে (HDI) ১৯৩টি দেশের মধ্যে বাংলাদেশের অবস্থান কততম?", options: ["১৩০তম", "১৩২তম", "১৩৪তম", "১৩৬তম"], answer: 2, explanation: "২০২৬ সালের মানব উন্নয়ন সূচকে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৩৪তম অবস্থানে নেমেছে (আগে ছিল ১৩০তম)।" },
+                    { id: 12, category: "সম্পাদকীয় ও মতামত", question: "২০২৬ সালের মানব উন্নয়ন সূচকে বাংলাদেশের অর্জিত সূচক মান (HDI Value) কত?", options: ["০.৬৮৫", "০.৬৮১", "০.৬৭৫", "০.৬৯০"], answer: 1, explanation: "বাংলাদেশের মানব উন্নয়ন সূচকের মান ০.৬৮৫ থেকে কমে ০.৬৮১ হয়েছে এবং দেশটি এখনো মধ্যম মানব উন্নয়ন শ্রেণিতে রয়েছে।" },
+                    { id: 13, category: "সম্পাদকীয় ও মতামত", question: "১৯৭৭ সালে তথ্য মন্ত্রণালয়ের অধীনে শুরু হওয়া 'স্বাধীনতাযুদ্ধের ইতিহাস লিখন ও মুদ্রণ প্রকল্প'-এর মাধ্যমে প্রকাশিত 'বাংলাদেশের স্বাধীনতা যুদ্ধ: দলিলপত্র' মোট কত খণ্ডে প্রকাশিত হয়?", options: ["১২ খণ্ড", "১৪ খণ্ড", "১৫ খণ্ড", "১৬ খণ্ড"], answer: 2, explanation: "১৯৮২ সাল থেকে একে একে প্রকাশিত 'বাংলাদেশের স্বাধীনতা যুদ্ধ: দলিলপত্র' মোট ১৫ খণ্ডে প্রকাশিত হয়েছিল।" },
+                    { id: 14, category: "সম্পাদকীয় ও মতামত", question: "১৯৭১ সালের ৮ ডিসেম্বর যশোরের ঝিকরগাছায় কপোতাক্ষ নদের ওপর ভাসমান পন্টুন সেতু নির্মাণের খবর নিউইয়র্ক টাইমস-এর কোন খ্যাতিমান সাংবাদিক পরিবেশন করেছিলেন?", options: ["সায়মন ড্রিং", "সিডনি শনবার্গ", "অ্যান্থনি মাসকারেনহাস", "রোনাল্ড রবসন"], answer: 1, explanation: "নিউইয়র্ক টাইমস-এর সাংবাদিক সিডনি শনবার্গ যশোর থেকে লিখেছিলেন, বাঙালিদের কাছে দিনটি ছিল 'মুক্তির দিন'।" },
+                    { id: 15, category: "সম্পাদকীয় ও মতামত", question: "১৯৭১ সালের ৮ ডিসেম্বর ভারতীয় অগ্রবর্তী ট্যাংকবহরের সঙ্গে মাগুরায় প্রবেশকারী মুক্তিবাহিনীর ৮ নম্বর সেক্টরের অধিনায়ক কে ছিলেন?", options: ["মেজর মইনুল হোসেন চৌধুরী", "লে. কর্নেল এম এ মঞ্জুর", "মেজর শফিউল্লাহ", "মেজর খালেদ মোশাররফ"], answer: 1, explanation: "৮ ডিসেম্বর দুপুরে ভারতীয় কোর কমান্ডার লে. জেনারেল টি এন রায়নার সঙ্গে মাগুরায় প্রবেশ করেন ৮ নম্বর সেক্টরের অধিনায়ক লে. কর্নেল এম এ মঞ্জুর।" },
+                    { id: 16, category: "সম্পাদকীয় ও মতামত", question: "১৯৭১ সালের ৮ ডিসেম্বর হোয়াইট হাউসে প্রেসিডেন্ট রিচার্ড নিক্সন, হেনরি কিসিঞ্জার ও অ্যাটর্নি জেনারেল জন মিচেলের গোপন বৈঠকে কোন দেশকে পাকিস্তানে মার্কিন যুদ্ধবিমান পাঠানোর গোপন অনুমতি দেওয়া হয়?", options: ["সৌদি আরব", "ইরান", "জর্ডান", "তুরস্ক"], answer: 2, explanation: "মার্কিন অবমুক্ত নথি অনুযায়ী, জর্ডানকে যুদ্ধবিমান পাঠানোর গোপন সায় দেন নিক্সন।" },
+                    { id: 17, category: "সম্পাদকীয় ও মতামত", question: "১৯৭১ সালের পাকিস্তানি বাহিনীর নৃশংসতা তদন্তে গঠিত 'হামুদুর রহমান কমিশন রিপোর্ট'-এর বাংলা অনুবাদ সম্প্রতি কোন প্রকাশনী প্রকাশ করেছে?", options: ["বাংলা একাডেমি", "প্রথমা প্রকাশন", "ইউপিএল", "মাওলা ব্রাদার্স"], answer: 1, explanation: "প্রথমা প্রকাশন এর বাংলা অনুবাদ প্রকাশ করেছে।" },
+                    { id: 18, category: "সম্পাদকীয় ও মতামত", question: "ভারত-মিয়ানমার 'কালাদান মাল্টি-মডাল ট্রানজিট ট্রান্সপোর্ট প্রকল্প'-এর অংশ হিসেবে মিয়ানমারের কোন বন্দরটি ২০২৩ সালের মে মাসে উদ্বোধন করা হয়?", options: ["কিয়াউকফিউ বন্দর", "সিত্তে বন্দর", "ইয়াঙ্গুন বন্দর", "দাওয়েই বন্দর"], answer: 1, explanation: "রাখাইনের সিত্তে বন্দর উদ্বোধন করা হয়।" },
+                    { id: 19, category: "সম্পাদকীয় ও মতামত", question: "বাংলাদেশ ও জাপানের 'বে অব বেঙ্গল ইন্ডাস্ট্রিয়াল গ্রোথ বেল্ট (BIG-B)' উদ্যোগের আওতায় কোন গভীর সমুদ্রবন্দর উন্নয়নের ঋণচুক্তি স্বাক্ষরিত হয়েছে?", options: ["পায়রা বন্দর", "মোংলা বন্দর", "মাতারবাড়ী বন্দর", "সোনাদিয়া বন্দর"], answer: 2, explanation: "মাতারবাড়ী বন্দর উন্নয়নের ঋণচুক্তি স্বাক্ষরিত হয়।" },
+                    { id: 20, category: "সম্পাদকীয় ও মতামত", question: "আন্তর্জাতিক রাজনীতিতে নিজের কৌশলগত স্বার্থে গড়ে তোলা কোনো শক্তি বা গোষ্ঠী পরবর্তীতে নিজের জন্যই বিপদ হয়ে দাঁড়ালে তাকে কী বলা হয়?", options: ["স্ট্র্যাটেজিক অটোনমি", "ব্লোব্যাক (Blowback)", "সিকিউরিটি ডিলেমা", "কনটেইনমেন্ট"], answer: 1, explanation: "একে 'ব্লোব্যাক' বলা হয়।" },
+                    { id: 21, category: "আন্তর্জাতিক", question: "জর্ডানের ডেড সি-তে অনুষ্ঠিত 'হিউম্যানিটি ইন ওয়ার' শীর্ষক আন্তর্জাতিক সম্মেলনে বাংলাদেশের প্রতিনিধিত্ব করেন কে?", options: ["প্রধানমন্ত্রী তারেক রহমান", "রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর", "পররাষ্ট্র প্রতিমন্ত্রী হুমায়ুন কবির", "স্বরাষ্ট্রমন্ত্রী সালাহউদ্দিন আহমদ"], answer: 1, explanation: "রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর বক্তব্য দেন।" },
+                    { id: 22, category: "আন্তর্জাতিক", question: "জর্ডানে 'হিউম্যানিটি ইন ওয়ার' সম্মেলনের ফাঁকে রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীরের সঙ্গে কোন দেশের প্রেসিডেন্টের সৌজন্য সাক্ষাৎ অনুষ্ঠিত হয়?", options: ["মিসর", "ফিলিস্তিন", "লেবানন", "সিরিয়া"], answer: 1, explanation: "ফিলিস্তিনের প্রেসিডেন্ট মাহমুদ আব্বাসের সঙ্গে সৌজন্য সাক্ষাৎ হয়।" },
+                    { id: 23, category: "আন্তর্জাতিক", question: "ইসরায়েলের ১২০ আসনের পার্লামেন্ট নেসেটে (Knesset) বেনিয়ামিন নেতানিয়াহুকে সরিয়ে নতুন জোট সরকার গঠনের ঘোষণা দিয়েছেন কোন নেতা?", options: ["ইয়ার লাপিদ", "বেনি গ্যান্টজ", "গাদি আইজেনকট", "নাফতালি বেনেট"], answer: 2, explanation: "ইয়াশার দলের নেতা গাদি আইজেনকট সরকার গঠনের ঘোষণা দিয়েছেন।" },
+                    { id: 24, category: "আন্তর্জাতিক", question: "ইসরায়েলের পার্লামেন্ট নেসেটের বর্তমান স্পিকার কে, যাঁর কাছে গাদি আইজেনকট সরকার গঠনের সমর্থনের কথা জানিয়েছেন?", options: ["আমির ওহানা", "মাতান কাহানা", "ইতামার বেন গভির", "ইসরায়েল কাৎজ"], answer: 1, explanation: "নেসেটের স্পিকার মাতান কাহানাকে আনুষ্ঠানিকভাবে জানান গাদি আইজেনকট।" },
+                    { id: 25, category: "আন্তর্জাতিক", question: "স্টকহোম ইন্টারন্যাশনাল পিস রিসার্চ ইনস্টিটিউটের (SIPRI) প্রতিবেদন অনুযায়ী, ২০২৫ সালে বিশ্বের শীর্ষ ১০০ অস্ত্র নির্মাতা প্রতিষ্ঠানের মোট বিক্রি কত শতাংশ বেড়েছে?", options: ["৫.৪ শতাংশ", "৬.৮ শতাংশ", "৭.৭ শতাংশ", "৯.২ শতাংশ"], answer: 2, explanation: "সিপ্রির তথ্যমতে, বিক্রি ৭.৭ শতাংশ বেড়ে ৭৬,৬০০ কোটি ডলারে পৌঁছেছে।" },
+                    { id: 26, category: "আন্তর্জাতিক", question: "সিপ্রির (SIPRI) ২০২৫ সালের শীর্ষ ১০০ অস্ত্র নির্মাতার তালিকায় প্রথমবারের মতো স্থান পাওয়া যুক্তরাষ্ট্রের দুটি কৃত্রিম বুদ্ধিমত্তা (AI) প্রতিষ্ঠান কোনগুলো?", options: ["ওপেনএআই ও অ্যানথ্রপিক", "অ্যান্ডুরিল ইন্ডাস্ট্রিজ ও প্যালান্টির টেকনোলজিস", "এনভিডিয়া ও বোস্টন ডায়নামিকস", "স্কেল এআই ও কোহিয়ার"], answer: 1, explanation: "অ্যান্ডুরিল ইন্ডাস্ট্রিজ (৮০তম) ও প্যালান্টির টেকনোলজিস (৯৩তম) তালিকায় ঢুকেছে।" },
+                    { id: 27, category: "আন্তর্জাতিক", question: "সিপ্রির ২০২৫ সালের প্রতিবেদন অনুযায়ী বিশ্বের শীর্ষ তিনটি অস্ত্র নির্মাতা প্রতিষ্ঠান (ক্রমানুসারে) কোনগুলো?", options: ["লকহিড মার্টিন, বোয়িং, বিএই সিস্টেমস", "লকহিড মার্টিন, আরটিএক্স, রোসতেক", "আরটিএক্স, লকহিড মার্টিন, নরিনকো", "লকহিড মার্টিন, নরিনকো, রোসতেক"], answer: 1, explanation: "শীর্ষে লকহিড মার্টিন, দ্বিতীয় আরটিএক্স এবং তৃতীয় রোসতেক।" },
+                    { id: 28, category: "আন্তর্জাতিক", question: "আলাদা কেন্দ্রশাসিত অঞ্চল হওয়ার পর লাদাখের প্রথম স্বশাসিত পার্বত্য উন্নয়ন পরিষদ নির্বাচনে ১০০টি আসনের মধ্যে কংগ্রেস কয়টি আসনে জয়লাভ করেছে?", options: ["৪৫টি", "৫০টি", "৫৪টি", "৬০টি"], answer: 1, explanation: "কংগ্রেস ৫০টি, স্বতন্ত্র ২৩টি এবং বিজেপি ২০টি আসনে জয়ী হয়েছে।" },
+                    { id: 29, category: "আন্তর্জাতিক", question: "লাদাখকে পূর্ণ রাজ্যের মর্যাদা ও সংবিধানের ষষ্ঠ তফসিলভুক্ত করার আন্দোলনের নেতৃত্বদানকারী পরিবেশবিদ ও শিক্ষাবিদ কে?", options: ["জাময়াং সেরিং নামগিয়াল", "সোনম ওয়াংচুক", "ফারুক আবদুল্লাহ", "ওমর আবদুল্লাহ"], answer: 1, explanation: "পরিবেশবিদ ও শিক্ষাবিদ সোনম ওয়াংচুক এ আন্দোলনের প্রধান মুখ।" },
+                    { id: 30, category: "আন্তর্জাতিক", question: "সম্প্রতি ইয়েমেনের হুতি বিদ্রোহীরা সৌদি আরবের রাজধানী রিয়াদের কোন সুউচ্চ ভবনে ড্রোন হামলা চালিয়েছে?", options: ["কিংডম সেন্টার", "আল ফয়সালিয়াহ টাওয়ার", "বুরজ রাফাল", "আল রাজহি টাওয়ার"], answer: 1, explanation: "হুতিরা রিয়াদের 'আল ফয়সালিয়াহ টাওয়ার' এবং ফারাসান দ্বীপের বিদ্যুৎকেন্দ্রে হামলা চালায়।" },
+                    { id: 31, category: "আন্তর্জাতিক", question: "কোন দেশ সম্প্রতি নারীদের মোটরসাইকেল চালানোর লাইসেন্স প্রদানের কর্মসূচি চালু করেছে, তবে শর্ত হিসেবে হিজাব পরা ও সর্বোচ্চ ৭০ সিসি ইঞ্জিন নির্ধারণ করেছে?", options: ["সৌদি আরব", "ইরান", "আফগানিস্তান", "ইরাক"], answer: 1, explanation: "ইরান নারীদের মোটরসাইকেল লাইসেন্স দেওয়ার কর্মসূচি চালু করেছে।" },
+                    { id: 32, category: "আন্তর্জাতিক", question: "যুক্তরাজ্যের ঐতিহাসিক প্রাগৈতিহাসিক স্থাপনা 'স্টোনহেঞ্জ' (Stonehenge) কোন কাউন্টিতে অবস্থিত, যেখানে ২০২৭ সাল থেকে বিয়ের অনুষ্ঠানের অনুমতি দেওয়া হচ্ছে?", options: ["কেন্ট", "উইল্টশায়ার", "সাসেক্স", "অক্সফোর্ডশায়ার"], answer: 1, explanation: "ইংল্যান্ডের উইল্টশায়ারে অবস্থিত স্টোনহেঞ্জে বছরে সর্বোচ্চ চারটি বিয়ের লাইসেন্স দেওয়া হয়েছে।" },
                     { id: 33, category: "অর্থনীতি ও পরিবেশ", question: "বাংলাদেশ পরিসংখ্যান ব্যুরোর (BBS) তথ্যমতে, ২০২৬ সালের নভেম্বর মাসে দেশের সার্বিক মূল্যস্ফীতির হার কত শতাংশে নেমেছে?", options: ["৮.২৭ শতাংশ", "৭.৯৭ শতাংশ", "৭.৭১ শতাংশ", "৭.৪৮ শতাংশ"], answer: 1, explanation: "নভেম্বরে সার্বিক মূল্যস্ফীতি কমে ৭.৯৭ শতাংশে নেমেছে, যা ৫২ মাসের মধ্যে সর্বনিম্ন।" },
-                    { id: 34, category: "অর্থনীতি ও পরিবেশ", question: "বিবিএসের তথ্য অনুযায়ী, ২০২৬ সালের নভেম্বর মাসে জাতীয় গড় মজুরি বৃদ্ধির হার কত ছিল?", options: ["৭.৯৭ শতাংশ", "৭.৭১ শতাংশ", "৮.১০ শতাংশ", "৬.৪৪ শতাংশ"], answer: 1, explanation: "জাতীয় গড় মজুরি বৃদ্ধির হার ছিল ৭.৭১%।" },
-                    { id: 35, category: "অর্থনীতি ও পরিবেশ", question: "বিআইডিএসের (BIDS) বার্ষিক উন্নয়ন সম্মেলনে সিপিডির সম্মানীয় ফেলো দেবপ্রিয় ভট্টাচার্য বাংলাদেশের অর্থনীতির 'চতুর্থ ভঙ্গুরতা' হিসেবে কোনটিকে চিহ্নিত করেছেন?", options: ["বিনিময় হারের অস্থিরতা", "খেলাপি ঋণ", "ঋণগ্রস্ততা (ঋণের দায়)", "রাজস্ব ঘাটতি"], answer: 2, explanation: "চতুর্থ ভঙ্গুরতা হিসেবে 'ঋণগ্রস্ততা'কে চিহ্নিত করেছেন দেবপ্রিয় ভট্টাচার্য।" },
-                    { id: 36, category: "অর্থনীতি ও পরিবেশ", question: "বিআইডিএসের গবেষণা অনুযায়ী, মোবাইলে আর্থিক সেবা (MFS) ব্যবহারের ফলে গ্রামীণ পরিবারের বার্ষিক আয় গড়ে কত টাকা বৃদ্ধি পেয়েছে?", options: ["৩০ হাজার টাকা", "৫০ হাজার টাকা", "১ লাখ টাকার বেশি", "১ লাখ ৫০ হাজার টাকা"], answer: 2, explanation: "গ্রামীণ পরিবারের বার্ষিক আয় ১ লাখ টাকার বেশি এবং প্রবাসী আয় ৩০ হাজার টাকা বেড়েছে।" },
-                    { id: 37, category: "অর্থনীতি ও পরিবেশ", question: "রপ্তানি উন্নয়ন ব্যুরোর (EPB) তথ্যমতে, চলতি ২০২৬-২৭ অর্থবছরের প্রথম পাঁচ মাসে (জুলাই-নভেম্বর) শীর্ষ ২০ রপ্তানি গন্তব্যের মধ্যে কোন দেশে বাংলাদেশের রপ্তানি প্রবৃদ্ধি সর্বোচ্চ (৬৯.৪৩%) হয়েছে?", options: ["চীন", "জাপান", "তুরস্ক", "ভারত"], answer: 2, explanation: "জুলাই-নভেম্বরে তুরস্কে বাংলাদেশের রপ্তানি আয় ৬৯.৪৩% বেড়েছে।" },
-                    { id: 38, category: "অর্থনীতি ও পরিবেশ", question: "বাংলাদেশ ব্যাংকের সাম্প্রতিক প্রজ্ঞাপন অনুযায়ী, নিচের কোন খাতে আন্তর্জাতিক ডেবিট/ক্রেডিট কার্ডে অনলাইন লেনদেনের ক্ষেত্রে ৩০০ ডলারের একক লেনদেনসীমা প্রযোজ্য হবে না?", options: ["বিদেশি বিশ্ববিদ্যালয়ের ভর্তি ও পরীক্ষার ফি", "হোটেল ও আবাসন বুকিং", "বিমান টিকিট ও ভিসা প্রসেসিং ফি", "উপরের সবকটি"], answer: 3, explanation: "বিদেশে পড়াশোনা, ভিসা ফি, চিকিৎসা, হোটেল বুকিং ও বিমান টিকিটে ৩০০ ডলারের একক সীমা প্রত্যাহার করা হয়েছে।" },
-                    { id: 39, category: "অর্থনীতি ও পরিবেশ", question: "সরকারি-বেসরকারি অংশীদারত্বের (PPP) আওতায় বিটিএমসির (BTMC) বন্ধ থাকা কোন বস্ত্রকলটি ৩০ বছরের জন্য প্রাণ-আরএফএল গ্রুপ ইজারা পেয়েছে?", options: ["দারোয়ানী টেক্সটাইল মিলস", "মাগুরা টেক্সটাইল মিলস", "দাদামনি টেক্সটাইল মিলস", "আহমেদ বাওয়ানী টেক্সটাইল মিলস"], answer: 1, explanation: "মাগুরা টেক্সটাইল মিলস ৩০ বছরের জন্য পিপিপি ভিত্তিতে ইজারা পেয়েছে।" },
-                    { id: 40, category: "অর্থনীতি ও পরিবেশ", question: "বাংলাদেশের শেয়ারবাজারে 'মার্কেট মেকার' হিসেবে কাজ করতে আগ্রহী হয়ে সম্প্রতি বিএসইসির সঙ্গে বৈঠক করেছে কোন জাপানি ব্রোকারেজ হাউস?", options: ["নোমুরা সিকিউরিটিজ", "দাইওয়া সিকিউরিটিজ", "নিউ এস সিকিউরিটিজ", "মিজুহো সিকিউরিটিজ"], answer: 2, explanation: "টোকিওভিত্তিক ব্রোকারেজ হাউস 'নিউ এস সিকিউরিটিজ' বিএসইসির সঙ্গে বৈঠক করেছে।" },
-                    { id: 41, category: "অর্থনীতি ও পরিবেশ", question: "সানেমের (SANEM) গবেষণা প্রতিবেদন অনুযায়ী, যেসব সংসদ সদস্যের বিরুদ্ধে ফৌজদারি মামলা রয়েছে, তাঁদের এলাকার পরিবারগুলোর দারিদ্র্যে প্রবেশের ঝুঁকি কত শতাংশীয় পয়েন্ট বেশি?", options: ["১.৫০ শতাংশীয় পয়েন্ট", "১.৭৫ শতাংশীয় পয়েন্ট", "৩.৩০ শতাংশীয় পয়েন্ট", "৭.০১ শতাংশীয় পয়েন্ট"], answer: 2, explanation: "দারিদ্র্যে প্রবেশের ঝুঁকি ৩.৩০ শতাংশীয় পয়েন্ট বেশি।" },
-                    { id: 42, category: "অর্থনীতি ও পরিবেশ", question: "ইস্টার্ন রিফাইনারি লিমিটেডের (ERL) আধুনিকায়ন ও সম্প্রসারণ প্রকল্পে উন্নয়ন সহযোগী হিসেবে কোন সংস্থা অর্থায়ন করছে?", options: ["বিশ্বব্যাংক", "এশীয় উন্নয়ন ব্যাংক (ADB)", "ইসলামিক ডেভেলপমেন্ট ব্যাংক (IsDB)", "জাইকা (JICA)"], answer: 2, explanation: "উন্নয়ন সহযোগী হিসেবে রয়েছে ইসলামিক ডেভেলপমেন্ট ব্যাংক (IsDB)।" },
-                    { id: 43, category: "অর্থনীতি ও পরিবেশ", question: "ঢাকা বিশ্ববিদ্যালয়, এমআইটি ও শাবিপ্রবির গবেষকদের উপগ্রহচিত্র বিশ্লেষণ অনুযায়ী, ১৯৯৩ থেকে ২০২৩ সাল পর্যন্ত তিন দশকে পার্বত্য চট্টগ্রামে গভীর বনভূমির পরিমাণ কত শতাংশ কমেছে?", options: ["৪.৮০ শতাংশ", "৫.৪০ শতাংশ", "৬.২৩ শতাংশ", "১০.৩৪ শতাংশ"], answer: 2, explanation: "তিন দশকে পার্বত্য চট্টগ্রামে গভীর বনভূমি ৬.২৩ শতাংশ এবং কার্বন মজুত ৫.৪ শতাংশ কমেছে।" },
-                    { id: 44, category: "অর্থনীতি ও পরিবেশ", question: "বাংলাদেশের প্রথম জাতীয় বন জরিপ (২০১৫-২০১৯) অনুযায়ী, দেশের স্থলভাগে সঞ্চিত মোট কার্বন মজুতের কত শতাংশ বনাঞ্চলে রয়েছে?", options: ["২১.৫ শতাংশ", "৩০.৫ শতাংশ", "৫৫.০ শতাংশ", "৮০.৫ শতাংশ"], answer: 0, explanation: "মোট কার্বন মজুতের ২১.৫ শতাংশ বনাঞ্চলে এবং ৮০.৫ শতাংশ মাটির ৩০ সেমি গভীরতা পর্যন্ত সঞ্চিত রয়েছে।" },
-                    { id: 45, category: "অর্থনীতি ও পরিবেশ", question: "চিকিৎসকের চেম্বারে রোগী ও চিকিৎসকের কথোপকথন শুনে স্বয়ংক্রিয়ভাবে চিকিৎসা-নোট লিখে দেওয়ার কৃত্রিম বুদ্ধিমত্তা প্রযুক্তির নাম কী?", options: ["মেডিকেল চ্যাটবট", "অ্যাম্বিয়েন্ট এআই স্ক্রাইব (Ambient AI Scribe)", "ক্লিনিক্যাল ওসিআর", "ভার্চ্যুয়াল নার্স"], answer: 1, explanation: "অ্যাম্বিয়েন্ট এআই স্ক্রাইব স্বয়ংক্রিয়ভাবে চিকিৎসা-নোট তৈরি করে।" },
-                    { id: 46, category: "অর্থনীতি ও পরিবেশ", question: "আবহাওয়া পর্যবেক্ষণে ব্যবহৃত 'ডপলার ওয়েদার রাডার' বায়ুমণ্ডলের তথ্য সংগ্রহে কোন ধরনের তড়িৎ-চুম্বকীয় তরঙ্গ ব্যবহার করে?", options: ["অবলোহিত তরঙ্গ", "অতিবেগুনি তরঙ্গ", "মাইক্রোওয়েভ বা অতি ক্ষুদ্র তরঙ্গ", "গামা রশ্মি"], answer: 2, explanation: "ডপলার ওয়েদার রাডার মূলত মাইক্রোওয়েভ তরঙ্গ ব্যবহার করে।" },
-                    { id: 47, category: "অর্থনীতি ও পরিবেশ", question: "ঢাকা বিশ্ববিদ্যালয়ে আগামী শিক্ষাবর্ষ থেকে কোন দুটি নতুন বিভাগ খোলার প্রস্তাব করা হয়েছে?", options: ["রোবটিক্স ও বায়োইনফরমেটিক্স", "আর্টিফিশিয়াল ইন্টেলিজেন্স অ্যান্ড ডেটা সায়েন্স ও স্পোর্টস সায়েন্স", "সাইবার সিকিউরিটি ও মেরিন সায়েন্স", "ন্যানোটেকনোলজি ও ক্লাইমেট চেঞ্জ"], answer: 1, explanation: "'আর্টিফিশিয়াল ইন্টেলিজেন্স অ্যান্ড ডেটা সায়েন্স' এবং 'স্পোর্টস সায়েন্স' বিভাগ চালুর প্রস্তাব করা হয়েছে।" },
-                    { id: 48, category: "অর্থনীতি ও পরিবেশ", question: "জাতীয় বিশ্ববিদ্যালয় পরীক্ষা শেষ হওয়ার কত কর্মদিবসের মধ্যে ২০২৫ সালের ডিগ্রি প্রথম বর্ষের ফল প্রকাশ করে অতীতের সব রেকর্ড ভেঙেছে?", options: ["১৫ কর্মদিবস", "২০ কর্মদিবস", "২৫ কর্মদিবস", "৩০ কর্মদিবস"], answer: 1, explanation: "মাত্র ২০ কর্মদিবসের মধ্যে ডিগ্রি প্রথম বর্ষের ফল প্রকাশ করেছে, গড় পাসের হার ৮৯.৩৪ শতাংশ।" },
-                    { id: 49, category: "অর্থনীতি ও পরিবেশ", question: "গার্লস নট ব্রাইডস ও প্রথম আলোর গোলটেবিল বৈঠকে উপস্থাপিত ২০২৫ সালের তথ্য অনুযায়ী, বাংলাদেশে ২০ থেকে ২৪ বছর বয়সী নারীদের কত শতাংশের বিয়ে ১৮ বছর বয়সের আগে হয়েছে?", options: ["৩৩ শতাংশ", "৩৯ শতাংশ", "৪৭ শতাংশ", "৫১ শতাংশ"], answer: 2, explanation: "২০ থেকে ২৪ বছর বয়সী নারীদের ৪৭ শতাংশের বিয়ে ১৮ বছর বয়সের আগে হয়েছে।" },
-                    { id: 50, category: "অর্থনীতি ও পরিবেশ", question: "বেগম রোকেয়া সাখাওয়াত হোসেনের কালজয়ী রচনা 'সুলতানার স্বপ্ন' (Sultana's Dream) কত সালে ইউনেসকোর এশিয়া-প্যাসিফিক অঞ্চলের 'মেমোরি অব দ্য ওয়ার্ল্ড' আঞ্চলিক নিবন্ধনে অন্তর্ভুক্ত হয়?", options: ["২০২২ সালে", "২০২৩ সালে", "২০২৪ সালে", "২০২৫ সালে"], answer: 2, explanation: "২০২৪ সালের ৭ মে 'সুলতানার স্বপ্ন' ইউনেসকোর মেমোরি অব দ্য ওয়ার্ল্ড আঞ্চলিক নিবন্ধনে অন্তর্ভুক্ত হয়।" }
+                    { id: 34, category: "অর্থনীতি ও পরিবেশ", question: "বিবিএসের তথ্য অনুযায়ী, ২০২৬ সালের নভেম্বর মাসে জাতীয় গড় মজুরি বৃদ্ধির হার কত ছিল?", options: ["৭.৯৭ শতাংশ", "৭.৭১ শতাংশ", "৮.১০ শতাংশ", "৬.৪৪ শতাংশ"], answer: 1, explanation: "জাতীয় গড় মজুরি বৃদ্ধির হার ছিল ৭.৭১%।" },
+                    { id: 35, category: "অর্থনীতি ও পরিবেশ", question: "বিআইডিএসের (BIDS) বার্ষিক উন্নয়ন সম্মেলনে সিপিডির সম্মানীয় ফেলো দেবপ্রিয় ভট্টাচার্য বাংলাদেশের অর্থনীতির 'চতুর্থ ভঙ্গুরতা' হিসেবে কোনটিকে চিহ্নিত করেছেন?", options: ["বিনিময় হারের অস্থিরতা", "খেলাপি ঋণ", "ঋণগ্রস্ততা (ঋণের দায়)", "রাজস্ব ঘাটতি"], answer: 2, explanation: "চতুর্থ ভঙ্গুরতা হিসেবে 'ঋণগ্রস্ততা'কে চিহ্নিত করেছেন দেবপ্রিয় ভট্টাচার্য।" },
+                    { id: 36, category: "অর্থনীতি ও পরিবেশ", question: "বিআইডিএসের গবেষণা অনুযায়ী, মোবাইলে আর্থিক সেবা (MFS) ব্যবহারের ফলে গ্রামীণ পরিবারের বার্ষিক আয় গড়ে কত টাকা বৃদ্ধি পেয়েছে?", options: ["৩০ হাজার টাকা", "৫০ হাজার টাকা", "১ লাখ টাকার বেশি", "১ লাখ ৫০ হাজার টাকা"], answer: 2, explanation: "গ্রামীণ পরিবারের বার্ষিক আয় ১ লাখ টাকার বেশি এবং প্রবাসী আয় ৩০ হাজার টাকা বেড়েছে।" },
+                    { id: 37, category: "অর্থনীতি ও পরিবেশ", question: "রপ্তানি উন্নয়ন ব্যুরোর (EPB) তথ্যমতে, চলতি ২০২৬-২৭ অর্থবছরের প্রথম পাঁচ মাসে (জুলাই-নভেম্বর) শীর্ষ ২০ রপ্তানি গন্তব্যের মধ্যে কোন দেশে বাংলাদেশের রপ্তানি প্রবৃদ্ধি সর্বোচ্চ (৬৯.৪৩%) হয়েছে?", options: ["চীন", "জাপান", "তুরস্ক", "ভারত"], answer: 2, explanation: "জুলাই-নভেম্বরে তুরস্কে বাংলাদেশের রপ্তানি আয় ৬৯.৪৩% বেড়েছে।" },
+                    { id: 38, category: "অর্থনীতি ও পরিবেশ", question: "বাংলাদেশ ব্যাংকের সাম্প্রতিক প্রজ্ঞাপন অনুযায়ী, নিচের কোন খাতে আন্তর্জাতিক ডেবিট/ক্রেডিট কার্ডে অনলাইন লেনদেনের ক্ষেত্রে ৩০০ ডলারের একক লেনদেনসীমা প্রযোজ্য হবে না?", options: ["বিদেশি বিশ্ববিদ্যালয়ের ভর্তি ও পরীক্ষার ফি", "হোটেল ও আবাসন বুকিং", "বিমান টিকিট ও ভিসা প্রসেসিং ফি", "উপরের সবকটি"], answer: 3, explanation: "বিদেশে পড়াশোনা, ভিসা ফি, চিকিৎসা, হোটেল বুকিং ও বিমান টিকিটে ৩০০ ডলারের একক সীমা প্রত্যাহার করা হয়েছে।" },
+                    { id: 39, category: "অর্থনীতি ও পরিবেশ", question: "সরকারি-বেসরকারি অংশীদারত্বের (PPP) আওতায় বিটিএমসির (BTMC) বন্ধ থাকা কোন বস্ত্রকলটি ৩০ বছরের জন্য প্রাণ-আরএফএল গ্রুপ ইজারা পেয়েছে?", options: ["দারোয়ানী টেক্সটাইল মিলস", "মাগুরা টেক্সটাইল মিলস", "দাদামনি টেক্সটাইল মিলস", "আহমেদ বাওয়ানী টেক্সটাইল মিলস"], answer: 1, explanation: "মাগুরা টেক্সটাইল মিলস ৩০ বছরের জন্য পিপিপি ভিত্তিতে ইজারা পেয়েছে।" },
+                    { id: 40, category: "অর্থনীতি ও পরিবেশ", question: "বাংলাদেশের শেয়ারবাজারে 'মার্কেট মেকার' হিসেবে কাজ করতে আগ্রহী হয়ে সম্প্রতি বিএসইসির সঙ্গে বৈঠক করেছে কোন জাপানি ব্রোকারেজ হাউস?", options: ["নোমুরা সিকিউরিটিজ", "দাইওয়া সিকিউরিটিজ", "নিউ এস সিকিউরিটিজ", "মিজুহো সিকিউরিটিজ"], answer: 2, explanation: "টোকিওভিত্তিক ব্রোকারেজ হাউস 'নিউ এস সিকিউরিটিজ' বিএসইসির সঙ্গে বৈঠক করেছে।" },
+                    { id: 41, category: "অর্থনীতি ও পরিবেশ", question: "সানেমের (SANEM) গবেষণা প্রতিবেদন অনুযায়ী, যেসব সংসদ সদস্যের বিরুদ্ধে ফৌজদারি মামলা রয়েছে, তাঁদের এলাকার পরিবারগুলোর দারিদ্র্যে প্রবেশের ঝুঁকি কত শতাংশীয় পয়েন্ট বেশি?", options: ["১.৫০ শতাংশীয় পয়েন্ট", "১.৭৫ শতাংশীয় পয়েন্ট", "৩.৩০ শতাংশীয় পয়েন্ট", "৭.০১ শতাংশীয় পয়েন্ট"], answer: 2, explanation: "দারিদ্র্যে প্রবেশের ঝুঁকি ৩.৩০ শতাংশীয় পয়েন্ট বেশি।" },
+                    { id: 42, category: "অর্থনীতি ও পরিবেশ", question: "ইস্টার্ন রিফাইনারি লিমিটেডের (ERL) আধুনিকায়ন ও সম্প্রসারণ প্রকল্পে উন্নয়ন সহযোগী হিসেবে কোন সংস্থা অর্থায়ন করছে?", options: ["বিশ্বব্যাংক", "এশীয় উন্নয়ন ব্যাংক (ADB)", "ইসলামিক ডেভেলপমেন্ট ব্যাংক (IsDB)", "জাইকা (JICA)"], answer: 2, explanation: "উন্নয়ন সহযোগী হিসেবে রয়েছে ইসলামিক ডেভেলপমেন্ট ব্যাংক (IsDB)।" },
+                    { id: 43, category: "অর্থনীতি ও পরিবেশ", question: "ঢাকা বিশ্ববিদ্যালয়, এমআইটি ও শাবিপ্রবির গবেষকদের উপগ্রহচিত্র বিশ্লেষণ অনুযায়ী, ১৯৯৩ থেকে ২০২৩ সাল পর্যন্ত তিন দশকে পার্বত্য চট্টগ্রামে গভীর বনভূমির পরিমাণ কত শতাংশ কমেছে?", options: ["৪.৮০ শতাংশ", "৫.৪০ শতাংশ", "৬.২৩ শতাংশ", "১০.৩৪ শতাংশ"], answer: 2, explanation: "তিন দশকে পার্বত্য চট্টগ্রামে গভীর বনভূমি ৬.২৩ শতাংশ এবং কার্বন মজুত ৫.৪ শতাংশ কমেছে।" },
+                    { id: 44, category: "অর্থনীতি ও পরিবেশ", question: "বাংলাদেশের প্রথম জাতীয় বন জরিপ (২০১৫-২০১৯) অনুযায়ী, দেশের স্থলভাগে সঞ্চিত মোট কার্বন মজুতের কত শতাংশ বনাঞ্চলে রয়েছে?", options: ["২১.৫ শতাংশ", "৩০.৫ শতাংশ", "৫৫.০ শতাংশ", "৮০.৫ শতাংশ"], answer: 0, explanation: "মোট কার্বন মজুতের ২১.৫ শতাংশ বনাঞ্চলে এবং ৮০.৫ শতাংশ মাটির ৩০ সেমি গভীরতা পর্যন্ত সঞ্চিত রয়েছে।" },
+                    { id: 45, category: "অর্থনীতি ও পরিবেশ", question: "চিকিৎসকের চেম্বারে রোগী ও চিকিৎসকের কথোপকথন শুনে স্বয়ংক্রিয়ভাবে চিকিৎসা-নোট লিখে দেওয়ার কৃত্রিম বুদ্ধিমত্তা প্রযুক্তির নাম কী?", options: ["মেডিকেল চ্যাটবট", "অ্যাম্বিয়েন্ট এআই স্ক্রাইব (Ambient AI Scribe)", "ক্লিনিক্যাল ওসিআর", "ভার্চ্যুয়াল নার্স"], answer: 1, explanation: "অ্যাম্বিয়েন্ট এআই স্ক্রাইব স্বয়ংক্রিয়ভাবে চিকিৎসা-নোট তৈরি করে।" },
+                    { id: 46, category: "অর্থনীতি ও পরিবেশ", question: "আবহাওয়া পর্যবেক্ষণে ব্যবহৃত 'ডপলার ওয়েদার রাডার' বায়ুমণ্ডলের তথ্য সংগ্রহে কোন ধরনের তড়িৎ-চুম্বকীয় তরঙ্গ ব্যবহার করে?", options: ["অবলোহিত তরঙ্গ", "অতিবেগুনি তরঙ্গ", "মাইক্রোওয়েভ বা অতি ক্ষুদ্র তরঙ্গ", "গামা রশ্মি"], answer: 2, explanation: "ডপলার ওয়েদার রাডার মূলত মাইক্রোওয়েভ তরঙ্গ ব্যবহার করে।" },
+                    { id: 47, category: "অর্থনীতি ও পরিবেশ", question: "ঢাকা বিশ্ববিদ্যালয়ে আগামী শিক্ষাবর্ষ থেকে কোন দুটি নতুন বিভাগ খোলার প্রস্তাব করা হয়েছে?", options: ["রোবটিক্স ও বায়োইনফরমেটিক্স", "আর্টিফিশিয়াল ইন্টেলিজেন্স অ্যান্ড ডেটা সায়েন্স ও স্পোর্টস সায়েন্স", "সাইবার সিকিউরিটি ও মেরিন সায়েন্স", "ন্যানোটেকনোলজি ও ক্লাইমেট চেঞ্জ"], answer: 1, explanation: "'আর্টিফিশিয়াল ইন্টেলিজেন্স অ্যান্ড ডেটা সায়েন্স' এবং 'স্পোর্টস সায়েন্স' বিভাগ চালুর প্রস্তাব করা হয়েছে।" },
+                    { id: 48, category: "অর্থনীতি ও পরিবেশ", question: "জাতীয় বিশ্ববিদ্যালয় পরীক্ষা শেষ হওয়ার কত কর্মদিবসের মধ্যে ২০২৫ সালের ডিগ্রি প্রথম বর্ষের ফল প্রকাশ করে অতীতের সব রেকর্ড ভেঙেছে?", options: ["১৫ কর্মদিবস", "২০ কর্মদিবস", "২৫ কর্মদিবস", "৩০ কর্মদিবস"], answer: 1, explanation: "মাত্র ২০ কর্মদিবসের মধ্যে ডিগ্রি প্রথম বর্ষের ফল প্রকাশ করেছে, গড় পাসের হার ৮৯.৩৪ শতাংশ।" },
+                    { id: 49, category: "অর্থনীতি ও পরিবেশ", question: "গার্লস নট ব্রাইডস ও প্রথম আলোর গোলটেবিল বৈঠকে উপস্থাপিত ২০২৫ সালের তথ্য অনুযায়ী, বাংলাদেশে ২০ থেকে ২৪ বছর বয়সী নারীদের কত শতাংশের বিয়ে ১৮ বছর বয়সের আগে হয়েছে?", options: ["৩৩ শতাংশ", "৩৯ শতাংশ", "৪৭ শতাংশ", "৫১ শতাংশ"], answer: 2, explanation: "২০ থেকে ২৪ বছর বয়সী নারীদের ৪৭ শতাংশের বিয়ে ১৮ বছর বয়সের আগে হয়েছে।" },
+                    { id: 50, category: "অর্থনীতি ও পরিবেশ", question: "বেগম রোকেয়া সাখাওয়াত হোসেনের কালজয়ী রচনা 'সুলতানার স্বপ্ন' (Sultana's Dream) কত সালে ইউনেসকোর এশিয়া-প্যাসিফিক অঞ্চলের 'মেমোরি অব দ্য ওয়ার্ল্ড' আঞ্চলিক নিবন্ধনে অন্তর্ভুক্ত হয়?", options: ["২০২২ সালে", "২০২৩ সালে", "২০২৪ সালে", "২০২৫ সালে"], answer: 2, explanation: "২০২৪ সালের ৭ মে 'সুলতানার স্বপ্ন' ইউনেসকোর মেমোরি অব দ্য ওয়ার্ল্ড আঞ্চলিক নিবন্ধনে অন্তর্ভুক্ত হয়।" }
                 ],
                 written: [
-                    { q: "১. ১৯৯৬ সালের গঙ্গা পানিবণ্টন চুক্তির মেয়াদ শেষ হওয়ার প্রেক্ষাপটে বাংলাদেশের প্রধান উদ্বেগ ও চুক্তির ১১ অনুচ্ছেদের সুরক্ষা ব্যবস্থা কী?", a: "১২ ডিসেম্বর ২০২৬ ৩০ বছর মেয়াদি গঙ্গা চুক্তির মেয়াদ শেষ হচ্ছে। বাংলাদেশের প্রধান উদ্বেগ হলো শুষ্ক মৌসুমে (১ জানুয়ারি–৩১ মে) ফারাক্কায় পানির নির্ধারিত হিস্যা হারানো। চুক্তির ১১ অনুচ্ছেদে বলা ছিল, নতুন প্রবাহ নির্ধারিত না হওয়া পর্যন্ত ভারত বাংলাদেশকে প্রাপ্য হিস্যার অন্তত ৯০ শতাংশ পানি ছাড়বে; কিন্তু চুক্তির মেয়াদ শেষ হলে নতুন সমঝোতা ছাড়া এই সুরক্ষা কার্যকর থাকবে না।" },
-                    { q: "২. বাংলাদেশ নৌবাহিনীর আধুনিকায়ন ও ব্লু-ইকোনমি রক্ষায় গৃহীত সাম্প্রতিক পদক্ষেপগুলো কী কী?", a: "গভীর সমুদ্রে হাইড্রোগ্রাফিক জরিপের জন্য যুক্তরাষ্ট্র থেকে 'এইচএমএস এন্টারপ্রাইজ' জরিপ জাহাজ সংযুক্ত হচ্ছে এবং জাপান থেকে সংগৃহীত ৫টি বোট যুক্ত হয়েছে। এছাড়া 'মেড ইন বাংলাদেশ' প্রতিরক্ষা শিল্প গড়ে তোলার নীতি গ্রহণ করা হয়েছে।" },
-                    { q: "৩. পার্বত্য চট্টগ্রামে কেএনএফ (KNF) সংকট সমাধানে সরকারের দ্বিমুখী কৌশল ও বম সোশ্যাল কাউন্সিলের ভূমিকা কী?", a: "সরকার একদিকে শান্তিপূর্ণ আলোচনার জন্য কমিটি গঠন করেছে, অন্যদিকে সেনাবাহিনী ও বিজিবির সমন্বয়ে আভিযানিক প্রস্তুতি রেখেছে। পাশাপাশি বম সোশ্যাল কাউন্সিল কেএনএফের সহিংসতা থেকে নিজেদের বিচ্ছিন্ন ঘোষণা করে জিম্মি মুক্তিতে ৪ সদস্যের কমিটি গঠন করেছে।" },
-                    { q: "৪. ২০২৬ সালের মানব উন্নয়ন সূচকে (HDI) বাংলাদেশের অবনতির কারণ ও উত্তরণের উপায় কী?", a: "ইউএনডিপির ২০২৬ সালের সূচকে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৩৪তম (মান ০.৬৮১) হয়েছে। অপরিকল্পিত নগরায়ণ, পরিবেশের অবক্ষয় এবং স্বাস্থ্য-শিক্ষায় গুণগত বিনিয়োগের ঘাটতি এর কারণ। উত্তরণের জন্য পরিবেশ সংরক্ষণ ও স্বাস্থ্য-শিক্ষায় জবাবদিহিমূলক বিনিয়োগ প্রয়োজন।" },
-                    { q: "৫. বাংলাদেশে একটি স্থায়ী সরকারি 'মুক্তিযুদ্ধ আর্কাইভ' প্রতিষ্ঠা কেন জরুরি?", a: "১৯৭৭ সালের প্রকল্পে সংগৃহীত সাড়ে তিন লাখ পৃষ্ঠা নথির মধ্যে ২ লাখের বেশি পৃষ্ঠা ১৯৮৮ সালের বন্যায় নষ্ট হয়ে যায় এবং অবশিষ্ট ১ লাখ ১২ হাজার পৃষ্ঠা ডিজিটাইজেশন ছাড়াই পড়ে আছে। মূল দলিল সংরক্ষণ ও ইতিহাস বিকৃতি রোধে স্থায়ী সরকারি মুক্তিযুদ্ধ আর্কাইভ অপরিহার্য।" },
-                    { q: "৬. পার্বত্য চট্টগ্রামের অস্থিরতা কীভাবে দক্ষিণ ও দক্ষিণ-পূর্ব এশিয়ার আঞ্চলিক ভূরাজনীতির সঙ্গে যুক্ত?", a: "মালাক্কা প্রণালি এড়াতে চীনের কিয়াউকফিউ বন্দর প্রকল্প, ভারতের কালাদান প্রকল্প (সিত্তে বন্দর) এবং জাপান-বাংলাদেশের মাতারবাড়ী বন্দর (বিগ-বি) একই ভৌগোলিক বলয়ে অবস্থিত হওয়ায় পার্বত্য অঞ্চলের সংঘাত বড় শক্তিগুলোর ভূরাজনৈতিক হিসাবকে প্রভাবিত করে।" },
-                    { q: "৭. জর্ডানের 'হিউম্যানিটি ইন ওয়ার' সম্মেলনে বাংলাদেশের রাষ্ট্রপতি কী কী আন্তর্জাতিক দাবি উত্থাপন করেছেন?", a: "রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর আন্তর্জাতিক মানবিক আইন (IHL) সমুন্নত রাখা, হাসপাতাল ও শিক্ষাপ্রতিষ্ঠানের সুরক্ষা, যুদ্ধাপরাধের বিচার এবং মিয়ানমারে রোহিঙ্গা গণহত্যায় জড়িতদের জবাবদিহি ও নিরাপদ রোহিঙ্গা প্রত্যাবাসনের দাবি জানান।" },
-                    { q: "৮. সিপ্রির (SIPRI) ২০২৫ সালের প্রতিবেদন অনুযায়ী বৈশ্বিক অস্ত্র বাণিজ্যে কী ধরনের কাঠামোগত পরিবর্তন দেখা যাচ্ছে?", a: "শীর্ষ ১০০ অস্ত্র নির্মাতার বিক্রি ৭.৭% বেড়ে ৭৬,৬০০ কোটি ডলারে পৌঁছেছে। সামরিক খাতে কৃত্রিম বুদ্ধিমত্তার (AI) আধিপত্যের ফলে যুক্তরাষ্ট্রের দুটি এআই কোম্পানি 'অ্যান্ডুরিল ইন্ডাস্ট্রিজ' ও 'প্যালান্টির টেকনোলজিস' প্রথমবারের মতো শীর্ষ ১০০ তালিকায় প্রবেশ করেছে।" },
-                    { q: "৯. ভারতের লাদাখ স্বশাসিত পার্বত্য উন্নয়ন পরিষদ নির্বাচনের রাজনৈতিক তাৎপর্য কী?", a: "বিজেপি লাদাখকে সংবিধানের ষষ্ঠ তফসিলভুক্ত করার প্রতিশ্রুতি রক্ষা না করায় ১০০ আসনের মধ্যে কংগ্রেস ৫০টি ও স্বতন্ত্ররা ২৩টি আসনে জয়ী হয়। সোনম ওয়াংচুকের নেতৃত্বে চলা পরিবেশ ও ভূমির অধিকার রক্ষার আন্দোলনের প্রতি এটি জনগণের সমর্থনের প্রতিফলন।" },
-                    { q: "১০. নভেম্বরে মূল্যস্ফীতি ৫২ মাসের সর্বনিম্ন (৭.৯৭%) হওয়ার পরও সাধারণ মানুষ কেন স্বস্তি পাচ্ছে না?", a: "মূল্যস্ফীতি কমা মানে পণ্যের দাম কমা নয়, বরং দাম বাড়ার গতি সামান্য কমা। নভেম্বরে মূল্যস্ফীতি ৭.৯৭% হলেও জাতীয় গড় মজুরি বৃদ্ধির হার ছিল ৭.৭১%—অর্থাৎ আয়ের চেয়ে ব্যয় বেশি বাড়ায় প্রকৃত আয় কমেছে।" },
-                    { q: "১১. সিপিডির মতে বাংলাদেশের অর্থনীতির 'চতুর্থ ভঙ্গুরতা' কী এবং এর সমাধান কী?", a: "সুদহার, মূল্যস্ফীতি ও বিনিময় হারের পর চতুর্থ ভঙ্গুরতা হলো 'ঋণগ্রস্ততা'। এর সমাধানে ব্যাংকিং খাতের খেলাপি ঋণ কমানো, শোভন কর্মসংস্থান সৃষ্টি এবং নাগরিক নিরাপত্তা নিশ্চিত করা জরুরি।" },
-                    { q: "১২. গ্রামীণ অর্থনীতি ও আর্থিক অন্তর্ভুক্তিতে মোবাইলে আর্থিক সেবার (MFS) প্রভাব কী?", a: "বিআইডিএসের গবেষণায় দেখা গেছে, গ্রামীণ পরিবারে এমএফএস ব্যবহার ৯০%-এ পৌঁছেছে। এর ফলে গ্রামীণ পরিবারের বার্ষিক আয় ১ লাখ টাকার বেশি এবং প্রবাসী আয় প্রায় ৩০ হাজার টাকা বৃদ্ধি পেয়েছে।" },
-                    { q: "১৩. বাংলাদেশ ব্যাংকের আন্তর্জাতিক কার্ড লেনদেন সংক্রান্ত নতুন প্রজ্ঞাপনের মূল দিক ও উপকারিতা কী?", a: "বিদেশে উচ্চশিক্ষার ফি, ভিসা প্রক্রিয়াকরণ, চিকিৎসা, হোটেল বুকিং ও বিমান টিকিট কেনার ক্ষেত্রে আন্তর্জাতিক কার্ডে ৩০০ মার্কিন ডলারের একক লেনদেনসীমা প্রত্যাহার করা হয়েছে।" },
-                    { q: "১৪. বাংলাদেশের রপ্তানি বৈচিত্র্যকরণে তুরস্কের বাজার কীভাবে নতুন সম্ভাবনা তৈরি করেছে?", a: "২০২৬-২৭ অর্থবছরের প্রথম পাঁচ মাসে তুরস্কে সর্বোচ্চ ৬৯.৪৩% প্রবৃদ্ধি অর্জিত হয়েছে (রপ্তানি আয় ৩৬.২৭ কোটি ডলার), যা রপ্তানি বৈচিত্র্যকরণে ইতিবাচক ভূমিকা রাখছে।" },
-                    { q: "১৫. রাষ্ট্রায়ত্ত বন্ধ বস্ত্রকল চালুর ক্ষেত্রে পিপিপি (PPP) মডেলের গুরুত্ব কী?", a: "মাগুরা টেক্সটাইল মিল ৩০ বছরের জন্য প্রাণ-আরএফএল গ্রুপকে ইজারা দেওয়া হয়েছে। এতে রাষ্ট্রীয় মালিকানা অক্ষুণ্ণ রেখেই প্রায় ৫০০ কোটি টাকার বিনিয়োগ ও ৪,০০০ মানুষের কর্মসংস্থান সৃষ্টি হচ্ছে।" },
-                    { q: "১৬. পার্বত্য চট্টগ্রামে গভীর বনভূমি ও কার্বন মজুত হ্রাসের পরিবেশগত ও অর্থনৈতিক ঝুঁকি কী?", a: "তিন দশকে গভীর বনভূমি ৬.২৩% এবং কার্বন মজুত ৫.৪% কমেছে। এর ফলে পাহাড়ধস ও জীববৈচিত্র্য ধ্বংসের পাশাপাশি বৈশ্বিক কার্বন-বাণিজ্য থেকে রাজস্ব আয়ের সম্ভাবনা সংকুচিত হচ্ছে।" },
-                    { q: "১৭. সানেমের (SANEM) গবেষণা অনুযায়ী জলবায়ু ঝুঁকি ও রাজনৈতিক প্রতিনিধিত্ব কীভাবে দারিদ্র্যকে প্রভাবিত করে?", a: "জলবায়ু ঝুঁকিপূর্ণ এলাকায় চরম দারিদ্র্য ১.৫% বেশি। পাশাপাশি ফৌজদারি মামলাগ্রস্ত এমপিদের এলাকার পরিবারগুলোর দারিদ্র্যে প্রবেশের ঝুঁকি ৩.৩০ শতাংশীয় পয়েন্ট বেশি।" },
-                    { q: "১৮. চিকিৎসা খাতে 'অ্যাম্বিয়েন্ট এআই স্ক্রাইব' (Ambient AI Scribe) প্রযুক্তির সুবিধা ও সীমাবদ্ধতা কী?", a: "এটি চিকিৎসক ও রোগীর কথোপকথন শুনে স্বয়ংক্রিয়ভাবে চিকিৎসা-নোট তৈরি করে। তবে খসড়া নোটে তথ্যগত ত্রুটি থাকতে পারে এবং রোগীর গোপনীয়তা রক্ষায় অনুমতি নেওয়া অপরিহার্য।" },
-                    { q: "১৯. বাংলাদেশে বাল্যবিবাহ প্রতিরোধে স্থানীয় কমিটিগুলোর দুর্বলতা ও করণীয় কী?", a: "২০২৫ সালে ২০-২৪ বছর বয়সী নারীদের ৪৭%-এর বিয়ে ১৮ বছরের আগে হয়েছে। এটি রোধে মেয়েদের শিক্ষায় বিনিয়োগ, ডিজিটাল বিবাহনিবন্ধন এবং দুর্যোগপ্রবণ এলাকায় বিশেষ সুরক্ষা জরুরি।" },
-                    { q: "২০. নগর বর্জ্য ব্যবস্থাপনায় ঢাকা দক্ষিণ সিটি করপোরেশনের 'বর্জ্যের বিনিময়ে স্থায়ী বাজার' উদ্যোগের তাৎপর্য কী?", a: "মতিঝিল পার্কে প্লাস্টিক বর্জ্য জমা দিয়ে চাল, ডাল, তেলসহ ১৮ ধরনের নিত্যপণ্য ও বই পড়ার সুযোগ চালু হয়েছে, যা প্লাস্টিক দূষণ কমিয়ে সার্কুলার ইকোনমি গড়ে তুলছে।" }
+                    { q: "১. ১৯৯৬ সালের গঙ্গা পানিবণ্টন চুক্তির মেয়াদ শেষ হওয়ার প্রেক্ষাপটে বাংলাদেশের প্রধান উদ্বেগ ও চুক্তির ১১ অনুচ্ছেদের সুরক্ষা ব্যবস্থা কী?", a: "১২ ডিসেম্বর ২০২৬ ৩০ বছর মেয়াদি গঙ্গা চুক্তির মেয়াদ শেষ হচ্ছে। বাংলাদেশের প্রধান উদ্বেগ হলো শুষ্ক মৌসুমে (১ জানুয়ারি–৩১ মে) ফারাক্কায় পানির নির্ধারিত হিস্যা হারানো। চুক্তির ১১ অনুচ্ছেদে বলা ছিল, নতুন প্রবাহ নির্ধারিত না হওয়া পর্যন্ত ভারত বাংলাদেশকে প্রাপ্য হিস্যার অন্তত ৯০ শতাংশ পানি ছাড়বে; কিন্তু চুক্তির মেয়াদ শেষ হলে নতুন সমঝোতা ছাড়া এই সুরক্ষা কার্যকর থাকবে না।" },
+                    { q: "২. বাংলাদেশ নৌবাহিনীর আধুনিকায়ন ও ব্লু-ইকোনমি রক্ষায় গৃহীত সাম্প্রতিক পদক্ষেপগুলো কী কী?", a: "গভীর সমুদ্রে হাইড্রোগ্রাফিক জরিপের জন্য যুক্তরাষ্ট্র থেকে 'এইচএমএস এন্টারপ্রাইজ' জরিপ জাহাজ সংযুক্ত হচ্ছে এবং জাপান থেকে সংগৃহীত ৫টি বোট যুক্ত হয়েছে। এছাড়া 'মেড ইন বাংলাদেশ' প্রতিরক্ষা শিল্প গড়ে তোলার নীতি গ্রহণ করা হয়েছে।" },
+                    { q: "৩. পার্বত্য চট্টগ্রামে কেএনএফ (KNF) সংকট সমাধানে সরকারের দ্বিমুখী কৌশল ও বম সোশ্যাল কাউন্সিলের ভূমিকা কী?", a: "সরকার একদিকে শান্তিপূর্ণ আলোচনার জন্য কমিটি গঠন করেছে, অন্যদিকে সেনাবাহিনী ও বিজিবির সমন্বয়ে আভিযানিক প্রস্তুতি রেখেছে। পাশাপাশি বম সোশ্যাল কাউন্সিল কেএনএফের সহিংসতা থেকে নিজেদের বিচ্ছিন্ন ঘোষণা করে জিম্মি মুক্তিতে ৪ সদস্যের কমিটি গঠন করেছে।" },
+                    { q: "৪. ২০২৬ সালের মানব উন্নয়ন সূচকে (HDI) বাংলাদেশের অবনতির কারণ ও উত্তরণের উপায় কী?", a: "ইউএনডিপির ২০২৬ সালের সূচকে বাংলাদেশ ৪ ধাপ পিছিয়ে ১৩৪তম (মান ০.৬৮১) হয়েছে। অপরিকল্পিত নগরায়ণ, পরিবেশের অবক্ষয় এবং স্বাস্থ্য-শিক্ষায় গুণগত বিনিয়োগের ঘাটতি এর কারণ। উত্তরণের জন্য পরিবেশ সংরক্ষণ ও স্বাস্থ্য-শিক্ষায় জবাবদিহিমূলক বিনিয়োগ প্রয়োজন।" },
+                    { q: "৫. বাংলাদেশে একটি স্থায়ী সরকারি 'মুক্তিযুদ্ধ আর্কাইভ' প্রতিষ্ঠা কেন জরুরি?", a: "১৯৭৭ সালের প্রকল্পে সংগৃহীত সাড়ে তিন লাখ পৃষ্ঠা নথির মধ্যে ২ লাখের বেশি পৃষ্ঠা ১৯৮৮ সালের বন্যায় নষ্ট হয়ে যায় এবং অবশিষ্ট ১ লাখ ১২ হাজার পৃষ্ঠা ডিজিটাইজেশন ছাড়াই পড়ে আছে। মূল দলিল সংরক্ষণ ও ইতিহাস বিকৃতি রোধে স্থায়ী সরকারি মুক্তিযুদ্ধ আর্কাইভ অপরিহার্য।" },
+                    { q: "৬. পার্বত্য চট্টগ্রামের অস্থিরতা কীভাবে দক্ষিণ ও দক্ষিণ-পূর্ব এশিয়ার আঞ্চলিক ভূরাজনীতির সঙ্গে যুক্ত?", a: "মালাক্কা প্রণালি এড়াতে চীনের কিয়াউকফিউ বন্দর প্রকল্প, ভারতের কালাদান প্রকল্প (সিত্তে বন্দর) এবং জাপান-বাংলাদেশের মাতারবাড়ী বন্দর (বিগ-বি) একই ভৌগোলিক বলয়ে অবস্থিত হওয়ায় পার্বত্য অঞ্চলের সংঘাত বড় শক্তিগুলোর ভূরাজনৈতিক হিসাবকে প্রভাবিত করে।" },
+                    { q: "৭. জর্ডানের 'হিউম্যানিটি ইন ওয়ার' সম্মেলনে বাংলাদেশের রাষ্ট্রপতি কী কী আন্তর্জাতিক দাবি উত্থাপন করেছেন?", a: "রাষ্ট্রপতি মির্জা ফখরুল ইসলাম আলমগীর আন্তর্জাতিক মানবিক আইন (IHL) সমুন্নত রাখা, হাসপাতাল ও শিক্ষাপ্রতিষ্ঠানের সুরক্ষা, যুদ্ধাপরাধের বিচার এবং মিয়ানমারে রোহিঙ্গা গণহত্যায় জড়িতদের জবাবদিহি ও নিরাপদ রোহিঙ্গা প্রত্যাবাসনের দাবি জানান।" },
+                    { q: "৮. সিপ্রির (SIPRI) ২০২৫ সালের প্রতিবেদন অনুযায়ী বৈশ্বিক অস্ত্র বাণিজ্যে কী ধরনের কাঠামোগত পরিবর্তন দেখা যাচ্ছে?", a: "শীর্ষ ১০০ অস্ত্র নির্মাতার বিক্রি ৭.৭% বেড়ে ৭৬,৬০০ কোটি ডলারে পৌঁছেছে। সামরিক খাতে কৃত্রিম বুদ্ধিমত্তার (AI) আধিপত্যের ফলে যুক্তরাষ্ট্রের দুটি এআই কোম্পানি 'অ্যান্ডুরিল ইন্ডাস্ট্রিজ' ও 'প্যালান্টির টেকনোলজিস' প্রথমবারের মতো শীর্ষ ১০০ তালিকায় প্রবেশ করেছে।" },
+                    { q: "৯. ভারতের লাদাখ স্বশাসিত পার্বত্য উন্নয়ন পরিষদ নির্বাচনের রাজনৈতিক তাৎপর্য কী?", a: "বিজেপি লাদাখকে সংবিধানের ষষ্ঠ তফসিলভুক্ত করার প্রতিশ্রুতি রক্ষা না করায় ১০০ আসনের মধ্যে কংগ্রেস ৫০টি ও স্বতন্ত্ররা ২৩টি আসনে জয়ী হয়। সোনম ওয়াংচুকের নেতৃত্বে চলা পরিবেশ ও ভূমির অধিকার রক্ষার আন্দোলনের প্রতি এটি জনগণের সমর্থনের প্রতিফলন।" },
+                    { q: "১০. নভেম্বরে মূল্যস্ফীতি ৫২ মাসের সর্বনিম্ন (৭.৯৭%) হওয়ার পরও সাধারণ মানুষ কেন স্বস্তি পাচ্ছে না?", a: "মূল্যস্ফীতি কমা মানে পণ্যের দাম কমা নয়, বরং দাম বাড়ার গতি সামান্য কমা। নভেম্বরে মূল্যস্ফীতি ৭.৯৭% হলেও জাতীয় গড় মজুরি বৃদ্ধির হার ছিল ৭.৭১%—অর্থাৎ আয়ের চেয়ে ব্যয় বেশি বাড়ায় প্রকৃত আয় কমেছে।" },
+                    { q: "১১. সিপিডির মতে বাংলাদেশের অর্থনীতির 'চতুর্থ ভঙ্গুরতা' কী এবং এর সমাধান কী?", a: "সুদহার, মূল্যস্ফীতি ও বিনিময় হারের পর চতুর্থ ভঙ্গুরতা হলো 'ঋণগ্রস্ততা'। এর সমাধানে ব্যাংকিং খাতের খেলাপি ঋণ কমানো, শোভন কর্মসংস্থান সৃষ্টি এবং নাগরিক নিরাপত্তা নিশ্চিত করা জরুরি।" },
+                    { q: "১২. গ্রামীণ অর্থনীতি ও আর্থিক অন্তর্ভুক্তিতে মোবাইলে আর্থিক সেবার (MFS) প্রভাব কী?", a: "বিআইডিএসের গবেষণায় দেখা গেছে, গ্রামীণ পরিবারে এমএফএস ব্যবহার ৯০%-এ পৌঁছেছে। এর ফলে গ্রামীণ পরিবারের বার্ষিক আয় ১ লাখ টাকার বেশি এবং প্রবাসী আয় প্রায় ৩০ হাজার টাকা বৃদ্ধি পেয়েছে।" },
+                    { q: "১৩. বাংলাদেশ ব্যাংকের আন্তর্জাতিক কার্ড লেনদেন সংক্রান্ত নতুন প্রজ্ঞাপনের মূল দিক ও উপকারিতা কী?", a: "বিদেশে উচ্চশিক্ষার ফি, ভিসা প্রক্রিয়াকরণ, চিকিৎসা, হোটেল বুকিং ও বিমান টিকিট কেনার ক্ষেত্রে আন্তর্জাতিক কার্ডে ৩০০ মার্কিন ডলারের একক লেনদেনসীমা প্রত্যাহার করা হয়েছে।" },
+                    { q: "১৪. বাংলাদেশের রপ্তানি বৈচিত্র্যকরণে তুরস্কের বাজার কীভাবে নতুন সম্ভাবনা তৈরি করেছে?", a: "২০২৬-২৭ অর্থবছরের প্রথম পাঁচ মাসে তুরস্কে সর্বোচ্চ ৬৯.৪৩% প্রবৃদ্ধি অর্জিত হয়েছে (রপ্তানি আয় ৩৬.২৭ কোটি ডলার), যা রপ্তানি বৈচিত্র্যকরণে ইতিবাচক ভূমিকা রাখছে।" },
+                    { q: "১৫. রাষ্ট্রায়ত্ত বন্ধ বস্ত্রকল চালুর ক্ষেত্রে পিপিপি (PPP) মডেলের গুরুত্ব কী?", a: "মাগুরা টেক্সটাইল মিল ৩০ বছরের জন্য প্রাণ-আরএফএল গ্রুপকে ইজারা দেওয়া হয়েছে। এতে রাষ্ট্রীয় মালিকানা অক্ষুণ্ণ রেখেই প্রায় ৫০০ কোটি টাকার বিনিয়োগ ও ৪,০০০ মানুষের কর্মসংস্থান সৃষ্টি হচ্ছে।" },
+                    { q: "১৬. পার্বত্য চট্টগ্রামে গভীর বনভূমি ও কার্বন মজুত হ্রাসের পরিবেশগত ও অর্থনৈতিক ঝুঁকি কী?", a: "তিন দশকে গভীর বনভূমি ৬.২৩% এবং কার্বন মজুত ৫.৪% কমেছে। এর ফলে পাহাড়ধস ও জীববৈচিত্র্য ধ্বংসের পাশাপাশি বৈশ্বিক কার্বন-বাণিজ্য থেকে রাজস্ব আয়ের সম্ভাবনা সংকুচিত হচ্ছে।" },
+                    { q: "১৭. সানেমের (SANEM) গবেষণা অনুযায়ী জলবায়ু ঝুঁকি ও রাজনৈতিক প্রতিনিধিত্ব কীভাবে দারিদ্র্যকে প্রভাবিত করে?", a: "জলবায়ু ঝুঁকিপূর্ণ এলাকায় চরম দারিদ্র্য ১.৫% বেশি। পাশাপাশি ফৌজদারি মামলাগ্রস্ত এমপিদের এলাকার পরিবারগুলোর দারিদ্র্যে প্রবেশের ঝুঁকি ৩.৩০ শতাংশীয় পয়েন্ট বেশি।" },
+                    { q: "১৮. চিকিৎসা খাতে 'অ্যাম্বিয়েন্ট এআই স্ক্রাইব' (Ambient AI Scribe) প্রযুক্তির সুবিধা ও সীমাবদ্ধতা কী?", a: "এটি চিকিৎসক ও রোগীর কথোপকথন শুনে স্বয়ংক্রিয়ভাবে চিকিৎসা-নোট তৈরি করে। তবে খসড়া নোটে তথ্যগত ত্রুটি থাকতে পারে এবং রোগীর গোপনীয়তা রক্ষায় অনুমতি নেওয়া অপরিহার্য।" },
+                    { q: "১৯. বাংলাদেশে বাল্যবিবাহ প্রতিরোধে স্থানীয় কমিটিগুলোর দুর্বলতা ও করণীয় কী?", a: "২০২৫ সালে ২০-২৪ বছর বয়সী নারীদের ৪৭%-এর বিয়ে ১৮ বছরের আগে হয়েছে। এটি রোধে মেয়েদের শিক্ষায় বিনিয়োগ, ডিজিটাল বিবাহনিবন্ধন এবং দুর্যোগপ্রবণ এলাকায় বিশেষ সুরক্ষা জরুরি।" },
+                    { q: "২০. নগর বর্জ্য ব্যবস্থাপনায় ঢাকা দক্ষিণ সিটি করপোরেশনের 'বর্জ্যের বিনিময়ে স্থায়ী বাজার' উদ্যোগের তাৎপর্য কী?", a: "মতিঝিল পার্কে প্লাস্টিক বর্জ্য জমা দিয়ে চাল, ডাল, তেলসহ ১৮ ধরনের নিত্যপণ্য ও বই পড়ার সুযোগ চালু হয়েছে, যা প্লাস্টিক দূষণ কমিয়ে সার্কুলার ইকোনমি গড়ে তুলছে।" }
                 ]
             }
         };
@@ -588,8 +607,20 @@
 
         function handleDateChange(val) {
             if (val !== '2026-12-08') {
-                showToast('নির্বাচিত তারিখের আর্কাইভ খালি; ৮ ডিসেম্বর ২০২৬-এর কনটেন্ট সক্রিয় আছে।', 'info');
+                showToast('নির্বাচিত তারিখের আর্কাইভ খালি; ৮ ডিসেম্বর ২০২৬-এর কনটেন্ট সক্রিয় আছে।', 'info');
             }
+        }
+
+        // =========================================================================
+        // DATE & NEWSPAPER SELECTION
+        // =========================================================================
+        function handlePaperChange(key) {
+            if (key === 'daily_star') {
+                showToast('দ্য ডেইলি স্টারের আর্কাইভ নমুনা এখনো যুক্ত হয়নি।', 'info');
+                document.getElementById('newspaper-select').value = activePaperKey;
+                return;
+            }
+            if (key !== activePaperKey) switchNewspaper(key);
         }
 
         // =========================================================================
@@ -600,24 +631,23 @@
             activeOverviewIdx = 0;
             const data = COMBINED_DATA[paperKey];
 
-            document.getElementById('banner-paper-badge').textContent = `সক্রিয় পত্রিকা: ${data.name} | ${data.date}`;
-            document.getElementById('banner-title').textContent = `${data.name} ভিত্তিক বিসিএস প্রস্তুতি ও পূর্ণাঙ্গ মডেল টেস্ট`;
-            document.getElementById('overview-subtitle').textContent = `সূত্র: ${data.name} | ${data.date}`;
-            document.getElementById('mcq-paper-label').textContent = `${data.name} সেট`;
-            document.getElementById('written-subtitle').textContent = `সূত্র: ${data.name} | ${data.date}`;
+            document.getElementById('banner-paper-badge').textContent = `আজকের পাঠ: ${data.name} | ${data.date}`;
+            document.getElementById('pdf-source').textContent = data.name;
+            document.getElementById('footer-source').textContent = data.name;
+            document.getElementById('newspaper-select').value = paperKey;
 
             // Populate Category Filter for MCQs
             const cats = [...new Set(data.mcqs.map(m => m.category))];
             const catSelect = document.getElementById('mcq-category-filter');
             catSelect.innerHTML = `<option value="all">সকল প্রশ্ন (${toBn(data.mcqs.length)}টি)</option>` +
-                cats.map(c => `<option value="${c}">${c}</option>`).join('');
+                cats.map(c => `<option value="${c}">${c} (${toBn(data.mcqs.filter(m => m.category === c).length)}টি)</option>`).join('');
 
             resetQuiz(true);
             renderOverviewTabs();
             renderWrittenQA();
 
             if (!isInit) {
-                showToast(`${data.name}-এর ৫০টি MCQ ও ২০টি লিখিত প্রশ্নোত্তর লোড হয়েছে!`, 'success');
+                showToast(`${data.name}-এর ৫০টি MCQ ও ২০টি লিখিত প্রশ্নোত্তর লোড হয়েছে!`, 'success');
             }
         }
 
@@ -627,9 +657,10 @@
         function renderOverviewTabs() {
             const sections = COMBINED_DATA[activePaperKey].overview;
             const tabContainer = document.getElementById('overview-tabs');
+            const tabIcons = ['fa-file-lines text-blue-600', 'fa-pen-nib text-purple-600', 'fa-globe text-emerald-600', 'fa-chart-line text-orange-500'];
             tabContainer.innerHTML = sections.map((sec, idx) => `
                 <button onclick="selectOverviewTab(${idx})" class="tab-btn px-5 py-3.5 whitespace-nowrap transition ${idx === activeOverviewIdx ? 'tab-active' : 'hover:bg-white/60'}">
-                    ${sec.title}
+                    <i class="fa-solid ${tabIcons[idx % tabIcons.length]} mr-2"></i>${sec.title}
                 </button>
             `).join('');
             renderOverviewItems();
@@ -749,7 +780,7 @@
             const btn = document.getElementById('start-timer-btn');
             btn.innerHTML = '<i class="fa-solid fa-hourglass-half animate-spin"></i> চলছে...';
             btn.classList.replace('bg-emerald-600', 'bg-slate-700');
-            if (!silent) showToast('৩০ মিনিটের টাইমার শুরু হয়েছে!', 'success');
+            if (!silent) showToast('৩০ মিনিটের টাইমার শুরু হয়েছে!', 'success');
 
             timerInterval = setInterval(() => {
                 timeRemaining--;
@@ -786,9 +817,7 @@
             document.getElementById('correct-total').textContent = toBn(correct);
             document.getElementById('wrong-total').textContent = toBn(wrong);
             document.getElementById('skipped-total').textContent = toBn(skipped);
-            document.getElementById('performance-remark').textContent = score >= 40
-                ? 'অসাধারণ প্রস্তুতি! বিসিএস প্রিলিমিনারি মান অত্যন্ত শক্তিশালী।'
-                : 'ভুল উত্তরগুলোর ব্যাখ্যা দেখে নিলে প্রস্তুতি আরও শাণিত হবে।';
+            document.getElementById('performance-remark').textContent = 'ব্যাখ্যাসহ সঠিক উত্তরগুলো নিচে সবুজ রঙে চিহ্নিত করা হয়েছে।';
 
             const box = document.getElementById('quiz-result-box');
             box.classList.remove('hidden');
@@ -811,11 +840,11 @@
             document.getElementById('quiz-result-box').classList.add('hidden');
 
             const btn = document.getElementById('start-timer-btn');
-            btn.innerHTML = '<i class="fa-solid fa-play"></i> টাইমার শুরু';
+            btn.innerHTML = '<i class="fa-solid fa-play"></i> টাইমার শুরু করুন';
             btn.className = 'bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition flex items-center gap-2';
 
             renderMCQs('all');
-            if (!silent) showToast('পরীক্ষা রিসেট করা হয়েছে।', 'info');
+            if (!silent) showToast('পরীক্ষা রিসেট করা হয়েছে।', 'info');
         }
 
         // =========================================================================
@@ -876,7 +905,7 @@
                 html += `
                     <div style="text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 16px;">
                         <h1 style="font-size: 20px; font-weight: 700; margin: 0;">বিসিএস ডেইলি প্র্যাকটিস শিট — ${d.name}</h1>
-                        <p style="font-size: 13px; margin: 4px 0 0 0; color: #475569;">তারিখ: ${d.date} | ডান পাশের কলামে সঠিক উত্তর দেওয়া হয়েছে</p>
+                        <p style="font-size: 13px; margin: 4px 0 0 0; color: #475569;">তারিখ: ${d.date} | ডান পাশের কলামে সঠিক উত্তর দেওয়া হয়েছে</p>
                     </div>
                     <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
                         <thead>
@@ -947,6 +976,11 @@
                 showToast('অনুগ্রহ করে শুধুমাত্র PDF ফাইল আপলোড করুন।', 'info');
                 return;
             }
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('ফাইলের আকার সর্বোচ্চ ১০ MB হতে পারবে।', 'info');
+                event.target.value = '';
+                return;
+            }
             const reader = new FileReader();
             reader.onload = (e) => {
                 const tx = db.transaction('pdfs', 'readwrite');
@@ -958,7 +992,7 @@
                 });
                 tx.oncomplete = () => {
                     loadSavedPDFs();
-                    showToast(`"${file.name}" স্থায়ীভাবে সংরক্ষিত হয়েছে!`, 'success');
+                    showToast(`"${file.name}" স্থায়ীভাবে সংরক্ষিত হয়েছে!`, 'success');
                 };
             };
             reader.readAsArrayBuffer(file);
@@ -972,7 +1006,7 @@
                 const items = e.target.result;
                 const container = document.getElementById('uploaded-files-container');
                 if (!items.length) {
-                    container.innerHTML = '<p class="text-xs text-slate-400">এখনো কোনো ব্যক্তিগত PDF আপলোড করা হয়নি।</p>';
+                    container.innerHTML = '<p class="text-xs text-slate-400">এখনো কোনো ব্যক্তিগত PDF আপলোড করা হয়নি।</p>';
                     return;
                 }
                 container.innerHTML = items.map(item => `
